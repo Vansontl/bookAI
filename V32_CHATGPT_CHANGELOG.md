@@ -11,3 +11,6 @@ Base: b9b0545cd5b2753e4af8c7604b4dcad0ead73763. This branch is an independent so
 
 ## Evidence and limitations
 Source review and patch-anchor validation only at this commit. Full Python/Node/browser tests, local GPU rendering and subjective Lipsync review NOT RUN by ChatGPT. Run pytest and npm build in the existing V3.1 installation before merging. 38 preview-only Blender groups remain, and physical/technical expert review is pending. Signed audio URL is a time-limited bearer capability; avoid logging query parameters. No user content, secrets or new video assets added. Existing query JWTs on non-TTS routes remain a production hardening item. No production deployment or merge performed.
+
+## Playback reliability follow-up
+Abort stale frontend requests, resolve stopped playback promises, await prerender completion, initialize reading cues before playback, prevent auto-turn after interruption and avoid unrelated simulation selection in Smart Classroom. Unknown 2D diagrams show an explicit unavailable state. Correct README setup commands. Full browser verification remains pending.

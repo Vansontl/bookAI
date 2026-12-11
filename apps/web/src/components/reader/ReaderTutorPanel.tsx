@@ -81,7 +81,17 @@ export const ReaderTutorPanel: React.FC<ReaderTutorPanelProps> = ({
     if (idx >= 0) setActiveChunkIdx(idx);
   }, [tutor.subtitle, listenChunks]);
 
+  const readingRun = useRef(0);
+  useEffect(() => {
+    readingRun.current += 1;
+    void tutor.interrupt();
+    setIsReadingPage(false);
+    setListenChunks([]);
+    setActiveChunkIdx(-1);
+  }, [bookId, currentPage]);
+
   const readVerbatimPageOrSnippet = async (customText?: string) => {
+    const run = ++readingRun.current;
     setIsReadingPage(true);
     try {
       let textToRead = customText;
@@ -94,21 +104,24 @@ export const ReaderTutorPanel: React.FC<ReaderTutorPanelProps> = ({
         setIsReadingPage(false);
         return;
       }
+      if (run !== readingRun.current) return;
       setListenOriginal(textToRead);
+      setListenChunks([]);
+      setActiveChunkIdx(-1);
       const res = await tutor.speakText(textToRead, {
         mode: "viseme",
         bookId,
         rate,
         speakingState: "speaking",
+        onReady: (payload) => { if (run === readingRun.current) setListenChunks(payload.chunks || []); },
       });
-      setListenChunks(res?.chunks || []);
-      if (!customText && autoTurnPage && currentPage < totalPages && tutor.state !== "interrupted") {
+      if (res && run === readingRun.current && !customText && autoTurnPage && currentPage < totalPages) {
         onJumpToPage(currentPage + 1);
       }
     } catch {
       // Handled by tutor error state
     } finally {
-      setIsReadingPage(false);
+      if (run === readingRun.current) setIsReadingPage(false);
     }
   };
 
@@ -121,6 +134,7 @@ export const ReaderTutorPanel: React.FC<ReaderTutorPanelProps> = ({
   }, [pendingSnippetToRead?.id]);
 
   const handleStopReading = async () => {
+    readingRun.current += 1;
     setIsReadingPage(false);
     setActiveChunkIdx(-1);
     await tutor.interrupt();

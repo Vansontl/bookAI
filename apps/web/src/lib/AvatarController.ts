@@ -94,6 +94,7 @@ export class AvatarController {
   private audioEl: HTMLAudioElement | null = null;
   private rafId: number | null = null;
   private playToken = 0;
+  private finishPlayback: ((ok: boolean) => void) | null = null;
   private state: AvatarStateName = "idle";
   private curViseme = 0;
   private prevViseme = 0;
@@ -202,6 +203,8 @@ export class AvatarController {
 
   stop(nextState: AvatarStateName = "idle") {
     this.playToken += 1;
+    const finish = this.finishPlayback;
+    this.finishPlayback = null;
     this.isSpeaking = false;
     if (this.rafId !== null) {
       cancelAnimationFrame(this.rafId);
@@ -216,6 +219,7 @@ export class AvatarController {
       }
       this.audioEl = null;
     }
+    finish?.(false);
     this.onPrerenderedUrlChange?.(null);
     this.onSubtitleCue?.(null, 0);
     this.curViseme = 0;
@@ -345,6 +349,12 @@ export class AvatarController {
     this.rafId = requestAnimationFrame(() => this.renderLoop(token));
   }
 
+  completePrerender(ok = true) {
+    this.finishPlayback?.(ok);
+    this.finishPlayback = null;
+    this.stop(ok ? "idle" : "error");
+  }
+
   async playPayload(
     payload: AvatarSpeakPayload,
     token?: string | null,
@@ -361,7 +371,7 @@ export class AvatarController {
     if (payload.mode === "prerender" && payload.video_url) {
       this.onPrerenderedUrlChange?.(withToken(payload.video_url, token));
       this.isSpeaking = true;
-      return true;
+      return await new Promise<boolean>((resolve) => { this.finishPlayback = resolve; });
     }
 
     // Mode C: Offline Viseme Bank synchronized strictly to single Audio element clock
@@ -376,7 +386,13 @@ export class AvatarController {
       const audio = new Audio(audioSrc);
       this.audioEl = audio;
       this.isSpeaking = true;
+      let settled = false;
       const done = (ok: boolean) => {
+        if (settled) return;
+        settled = true;
+        if (this.finishPlayback === done) this.finishPlayback = null;
+        audio.onended = null;
+        audio.onerror = null;
         if (this.audioEl === audio) this.audioEl = null;
         if (myToken === this.playToken) {
           this.isSpeaking = false;
@@ -386,6 +402,7 @@ export class AvatarController {
         }
         resolve(ok);
       };
+      this.finishPlayback = done;
       audio.onended = () => done(true);
       audio.onerror = () => done(false);
       this.renderLoop(myToken);

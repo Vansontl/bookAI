@@ -17,6 +17,8 @@ export function useAvatarTutor(initialPlacement: AvatarPlacement = "sidebar") {
   const [subtitle, setSubtitle] = useState<string>("");
   const [prerenderedUrl, setPrerenderedUrl] = useState<string | null>(null);
   const activeStreamIdRef = useRef<string | null>(null);
+  const requestRef = useRef<AbortController | null>(null);
+  const generationRef = useRef(0);
 
   useEffect(() => {
     const ctrl = controllerRef.current!;
@@ -26,6 +28,8 @@ export function useAvatarTutor(initialPlacement: AvatarPlacement = "sidebar") {
     ctrl.attach(videoARef.current, videoBRef.current, canvasRef.current);
     ctrl.preloadVisemeBank().catch(() => undefined);
     return () => {
+      generationRef.current += 1;
+      requestRef.current?.abort();
       ctrl.stop("idle");
     };
   }, []);
@@ -40,13 +44,16 @@ export function useAvatarTutor(initialPlacement: AvatarPlacement = "sidebar") {
   }, []);
 
   const interrupt = useCallback(async () => {
+    generationRef.current += 1;
+    requestRef.current?.abort();
+    requestRef.current = null;
     const sid = activeStreamIdRef.current;
     activeStreamIdRef.current = null;
     controllerRef.current?.stop("interrupted");
     if (sid) {
       await apiFetch(`/avatar/stream/${sid}/cancel`, { method: "POST" }).catch(() => undefined);
     }
-    setTimeout(() => controllerRef.current?.setState("idle"), 450);
+    // No delayed state reset: it can overwrite the next question.
   }, []);
 
   const speakText = useCallback(
@@ -57,15 +64,22 @@ export function useAvatarTutor(initialPlacement: AvatarPlacement = "sidebar") {
         bookId?: string;
         rate?: number;
         speakingState?: AvatarStateName;
+        onReady?: (payload: AvatarSpeakPayload) => void;
       }
     ) => {
       const ctrl = controllerRef.current!;
+      requestRef.current?.abort();
+      const request = new AbortController();
+      requestRef.current = request;
+      const generation = ++generationRef.current;
+      ctrl.stop("preparing");
       reattach();
       ctrl.setState("preparing");
       setSubtitle("Đang chuẩn bị giọng giảng tiếng Việt...");
       try {
         const res = await apiFetch<AvatarSpeakPayload>("/avatar/speak", {
           method: "POST",
+          signal: request.signal,
           body: JSON.stringify({
             text,
             mode: opts?.mode || "viseme",
@@ -73,12 +87,17 @@ export function useAvatarTutor(initialPlacement: AvatarPlacement = "sidebar") {
             rate: opts?.rate || 1.0,
           }),
         });
+        if (request.signal.aborted || generation !== generationRef.current) return null;
+        opts?.onReady?.(res);
         setSubtitle(res.spoken_text);
-        await ctrl.playPayload(res, getAuthToken(), opts?.speakingState || "speaking");
-        return res;
+        const completed = await ctrl.playPayload(res, getAuthToken(), opts?.speakingState || "speaking");
+        return completed && generation === generationRef.current ? res : null;
       } catch (err) {
+        if (request.signal.aborted || generation !== generationRef.current) return null;
         ctrl.setState("error");
         throw err;
+      } finally {
+        if (requestRef.current === request) requestRef.current = null;
       }
     },
     [reattach]
@@ -87,21 +106,32 @@ export function useAvatarTutor(initialPlacement: AvatarPlacement = "sidebar") {
   const playStreamAnswer = useCallback(
     async (text: string, bookId?: string) => {
       const ctrl = controllerRef.current!;
+      requestRef.current?.abort();
+      const request = new AbortController();
+      requestRef.current = request;
+      const generation = ++generationRef.current;
+      ctrl.stop("thinking");
       reattach();
-      ctrl.setState("thinking");
-      const res = await apiFetch<{ session_id: string; segments: AvatarSpeakPayload[] }>("/avatar/stream", {
-        method: "POST",
-        body: JSON.stringify({ text, book_id: bookId, use_musetalk_chunks: false }),
-      });
-      activeStreamIdRef.current = res.session_id;
-      await ctrl.playStream(res.segments, getAuthToken());
-      activeStreamIdRef.current = null;
+      try {
+        const res = await apiFetch<{ session_id: string; segments: AvatarSpeakPayload[] }>("/avatar/stream", {
+          method: "POST", signal: request.signal,
+          body: JSON.stringify({ text, book_id: bookId, use_musetalk_chunks: false }),
+        });
+        if (generation !== generationRef.current || request.signal.aborted) return;
+        activeStreamIdRef.current = res.session_id;
+        await ctrl.playStream(res.segments, getAuthToken());
+      } catch (err) {
+        if (!request.signal.aborted && generation === generationRef.current) throw err;
+      } finally {
+        if (generation === generationRef.current) activeStreamIdRef.current = null;
+        if (requestRef.current === request) requestRef.current = null;
+      }
     },
     [reattach]
   );
 
   const handlePrerenderEnded = useCallback(() => {
-    controllerRef.current?.stop("idle");
+    controllerRef.current?.completePrerender();
   }, []);
 
   return {

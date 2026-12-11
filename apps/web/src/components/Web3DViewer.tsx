@@ -223,6 +223,7 @@ const Engineering2DCrossSection: React.FC<{ simulation: SimulationItem; stageIdx
   const s = simulation.slug;
   const ch = simulation.chapter_number || 1;
   const curStep = simulation.steps?.[stageIdx - 1];
+  if (!resolveSimulationSceneComponent(s)) return <div className="flex h-full flex-col items-center justify-center gap-2 bg-slate-50 p-6 text-center text-slate-700"><strong>{simulation.title}</strong><p>{curStep?.title}</p><p className="text-sm">Chưa có sơ đồ 2D được xác định cho học liệu này. Hãy chọn video hoặc GLB nếu có.</p></div>;
 
   return (
     <div className="h-full w-full flex flex-col items-center justify-center p-3 bg-slate-50 text-slate-800">
@@ -428,13 +429,13 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
       setStageIdx(externalStageIdx);
       setIsPlaying(false);
     }
-  }, [externalStageIdx]);
+  }, [externalStageIdx, simulation.slug]);
 
   useEffect(() => {
     if (externalCameraPreset) {
       setPreset(externalCameraPreset);
     }
-  }, [externalCameraPreset]);
+  }, [externalCameraPreset, simulation.slug]);
 
   const controlsRef = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);

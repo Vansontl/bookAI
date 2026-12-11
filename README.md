@@ -1,5 +1,5 @@
 # TLU SMARTBOOK STUDIO
-**Intelligent Interactive Textbook and Virtual Learning Platform — Version 2.0**
+**Intelligent Interactive Textbook and Virtual Learning Platform — Version 3.2 (candidate)**
 
 > *Đọc để hiểu – Quan sát để nhớ – Thực hành để vận dụng.*
 
@@ -40,4 +40,7 @@ Repository công khai chứa **toàn bộ mã nguồn nền tảng** cùng **h�
 Để triển khai đầy đủ với bộ giáo trình trên máy cá nhân / máy trường:
 1. Sao chép `.env.example` thành `.env` và cấu hình `JWT_SECRET_KEY`, `BLENDER_EXECUTABLE` cùng mật khẩu khởi tạo (`SEED_*_PASSWORD`).
 2. Đặt 6 tệp `.docx` gốc hợp lệ vào `source_documents/foundation_engineering/`.
-3. Chạy lần lượt `scripts/extract_and_convert.py`, `scripts/seed_foundation_book.py`, `scripts/seed_content_data.py` và `scripts/pregenerate_book_audio.py`.
+3. Chạy lần lượt `scripts/convert_docx_to_pdf.py`, `scripts/run_inventory_and_verify_pdf.py`, `scripts/seed_foundation_book.py`, `scripts/seed_content_data.py` và `scripts/pregenerate_book_audio.py`.
+
+## V3.2 – bản nâng cấp độc lập ChatGPT
+Xem [V32_CHATGPT_CHANGELOG.md](V32_CHATGPT_CHANGELOG.md). Chưa merge vào main; cần chạy kiểm thử tại môi trường triển khai V3.1 trước khi sử dụng chính thức.
