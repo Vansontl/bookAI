@@ -3,7 +3,7 @@
 > Tài liệu ghi nhận trung thực các giới hạn kỹ thuật hiện tại của hệ thống TLU SmartBook Studio V3.0 mà không che giấu hoặc tự động gắn nhãn hoàn tất giả.
 
 ## 1. Tài nguyên Đồ họa Blender & Video
-- **44 mô hình nền còn lại chưa nâng cấp Full HD có thuyết minh:** Trên tổng số `45` mô hình quy trình Chương 1–6, cảnh chủ lực **Ch.4 Mục 4.2 (`ch4_coc_khoan_nhoi`)** đã được nâng cấp lên chuẩn `1920×1080 @ 24 fps` PBR có thuyết minh tiếng Việt Piper và phiên bản bài giảng Avatar PiP (`ch4_coc_khoan_nhoi_lecture.mp4`). `44` mô hình còn lại vẫn giữ nguyên video baseline `960×540 @ 24 fps` không thoại (`quality_tier: "preview"`, `review_status: "pending_review"` trong `SIMULATION_MANIFESTS.json`).
+- **44 mô hình nền còn giữ độ phân giải hình `960×540` (nhưng đã bổ sung đủ thoại tiếng Việt):** Toàn bộ **`46/46` tệp `.mp4`** trên hệ thống (`44` video mô phỏng quy trình + `ch4_coc_khoan_nhoi.mp4` + `ch4_coc_khoan_nhoi_lecture.mp4`) hiện đã được tổng hợp giọng thuyết minh Piper tiếng Việt `aac` đồng bộ từng giai đoạn và phụ đề `.vtt`/`.srt`. Tuy nhiên `44` cảnh ngoài Chương 4 Mục 4.2 vẫn giữ độ phân giải hình `960×540 @ 24 fps` (`quality_tier: "preview"`, `review_status: "pending_review"` trong `SIMULATION_MANIFESTS.json`), còn cảnh chủ lực Ch.4 Mục 4.2 đã ở mức Full HD `1920×1080 @ 24 fps` PBR + Avatar PiP.
 - **Tốc độ kết xuất Blender & MuseTalk trên GPU đơn (RTX A3000 6GB):** Render 1 cảnh Full HD `180` khung hình mất `143.39s` và tổng hợp `78.5s` MuseTalk PiP mất `166.65s`. Vì vậy không thể dùng MuseTalk Full Lecture realtime trên máy có 1 GPU; hệ thống giải quyết bằng **Pre-rendered Cache** cho bài giảng dài và **Viseme Bank + Piper Phoneme Alignments** cho tương tác tức thì.
 
 ## 2. Chuyên môn Giáo trình & Dữ liệu Bổ trợ

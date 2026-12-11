@@ -1,2 +1,3 @@
-[0.0s - 2.5s] Giai đoạn 1: Nhận diện đất 3 pha & Móng nông. Quan sát 3 pha hạt rắn - nước - khí và vùng truyền ứng suất dưới móng đơn, băng, bè.
-[2.5s - 5.0s] Giai đoạn 2: Truyền tải trọng sâu qua Đài cọc ngàm tầng chịu lực. Hiểu ma sát thành và sức kháng mũi cọc xuyên qua bùn sét yếu xuống lớp cát/đá chịu lực.
+[0.00s - 7.59s] Bước 1: Cấu tạo 3 pha của đất tự nhiên — Nhận diện bộ khung hạt rắn, nước và không khí
+[7.59s - 13.48s] Bước 2: Phân loại nền yếu & nền thấm — Phân biệt nguy cơ lún cố kết và nguy cơ xói ngầm
+[13.48s - 19.92s] Bước 3: Truyền tải trọng móng nông vs móng sâu — So sánh vùng ảnh hưởng ứng suất dưới móng đơn, băng, bè và móng cọc

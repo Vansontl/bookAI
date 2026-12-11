@@ -1,4 +1,4 @@
-[0.0s - 2.5s] Giai đoạn 1: Trải đệm cát, cắm bấc thấm PVD & đặt ống thu ngang đục lỗ. Tạo mạng đường dẫn thu nước liên thông giữa bấc đứng và các tuyến ống lọc nằm ngang
-[2.5s - 5.0s] Giai đoạn 2: Đào rãnh khóa biên ngập bùn & phủ vải địa đệm + màng kín khí HDPE/PVC. Cách ly hoàn toàn bãi xử lý với áp suất khí quyển và rò rỉ nước ngầm ngang
-[5.0s - 7.5s] Giai đoạn 3: Khởi động trạm bơm chân không tạo áp suất âm 70–85 kPa. Giảm áp lực nước lỗ rỗng âm nhanh chóng làm tăng ứng suất hiệu quả đẳng hướng
-[7.5s - 10.0s] Giai đoạn 4: Quan trắc độ cố kết & kết hợp đắp thêm đất nhẹ nếu cần. Đạt độ lún cố kết mục tiêu U ≥ 85–90% trước khi cắt bơm
+[0.00s - 10.74s] Bước 1: Trải đệm cát, cắm bấc thấm PVD & đặt ống thu ngang đục lỗ — Tạo mạng đường dẫn thu nước liên thông giữa bấc đứng và các tuyến ống lọc nằm ngang
+[10.74s - 20.25s] Bước 2: Đào rãnh khóa biên ngập bùn & phủ vải địa đệm + màng kín khí HDPE/PVC — Cách ly hoàn toàn bãi xử lý với áp suất khí quyển và rò rỉ nước ngầm ngang
+[20.25s - 28.89s] Bước 3: Khởi động trạm bơm chân không tạo áp suất âm 70–85 kPa — Giảm áp lực nước lỗ rỗng âm nhanh chóng làm tăng ứng suất hiệu quả đẳng hướng
+[28.89s - 37.70s] Bước 4: Quan trắc độ cố kết & kết hợp đắp thêm đất nhẹ nếu cần — Đạt độ lún cố kết mục tiêu U ≥ 85–90% trước khi cắt bơm

@@ -1,4 +1,4 @@
-[0.0s - 2.5s] Giai đoạn 1: Đào tới tầng lắp neo & khoan lỗ xiên 15°–30° xuyên qua tường vây. Tạo lỗ neo sâu vượt ra ngoài lăng thể trượt chủ động của hố móng
-[2.5s - 5.0s] Giai đoạn 2: Thổi rửa lỗ, luồn bó cáp neo 3 vùng & bơm vữa tạo Bầu neo áp lực cao. Tạo vùng bám dính vữa–cáp–đất lớn ở phần bầu neo trong khi chiều dài tự do trượt tự do
-[5.0s - 7.5s] Giai đoạn 3: Lắp đặt dầm văng bản đệm & Kích thủy lực căng kéo thử tải 125%. Kiểm tra sức chịu nhổ thực tế của bầu neo và tạo lực nén giữ trước cho tường chắn
-[7.5s - 10.0s] Giai đoạn 4: Khóa nêm neo ở lực thiết kế P0 & tiếp tục đào các tầng dưới. Duy trì lực neo ổn định giữ thành hố mở thông thoáng cho máy đào thi công nhanh bên trong
+[0.00s - 10.29s] Bước 1: Đào tới tầng lắp neo & khoan lỗ xiên 15°–30° xuyên qua tường vây — Tạo lỗ neo sâu vượt ra ngoài lăng thể trượt chủ động của hố móng
+[10.29s - 20.19s] Bước 2: Thổi rửa lỗ, luồn bó cáp neo 3 vùng & bơm vữa tạo Bầu neo áp lực cao — Tạo vùng bám dính vữa–cáp–đất lớn ở phần bầu neo trong khi chiều dài tự do trượt tự do
+[20.19s - 29.67s] Bước 3: Lắp đặt dầm văng bản đệm & Kích thủy lực căng kéo thử tải 125% — Kiểm tra sức chịu nhổ thực tế của bầu neo và tạo lực nén giữ trước cho tường chắn
+[29.67s - 39.13s] Bước 4: Khóa nêm neo ở lực thiết kế P0 & tiếp tục đào các tầng dưới — Duy trì lực neo ổn định giữ thành hố mở thông thoáng cho máy đào thi công nhanh bên trong

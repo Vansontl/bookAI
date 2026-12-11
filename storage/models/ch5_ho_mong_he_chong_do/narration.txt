@@ -1,2 +1,3 @@
-[0.0s - 2.5s] Giai đoạn 1: Đóng/ép tường cừ vây kín hố móng. Ngăn đất lở và cắt dòng nước ngầm chảy vào hố đào.
-[2.5s - 5.0s] Giai đoạn 2: Đào phân lớp & Lắp hệ giằng chống + Neo đất. Khống chế chuyển vị ngang tường vây không làm nứt lún nhà kế bên.
+[0.00s - 9.39s] Bước 1: Hiện trạng công trường đô thị & điều kiện địa chất — Nhận diện đất yếu, mực nước ngầm (2,5 m) và công trình lân cận
+[9.39s - 14.63s] Bước 2: Thi công kết cấu chắn giữ thẳng đứng — Ngăn sạt thành đất và chặn dòng thấm ngầm vào hố
+[14.63s - 20.49s] Bước 3: Đào từng đợt & lắp hệ giằng chống / neo đất / bịt đáy — Khống chế chuyển vị thành hố và chống đẩy bục đáy

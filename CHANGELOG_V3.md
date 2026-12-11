@@ -18,5 +18,6 @@ Phát triển trên nhánh riêng `upgrade/v3-smart-learning` xuất phát từ 
 - **Smart Classroom Engine (`/classroom`) & Nâng cấp Blender Flagship Chương 4:**
   - Nạp 7 `SmartLesson` bao phủ cả 6 chương; đồng bộ chuyển phân đoạn bài giảng với `Web3DViewer` (`THREE.AnimationMixer` trong `SimulationRegistry.ts`).
   - Nâng cấp cảnh **Ch.4 Mục 4.2 Cọc khoan nhồi (`ch4_coc_khoan_nhoi`)** lên Full HD `1920×1080 @ 24 fps` PBR có thuyết minh Piper + phụ đề `.vtt`/`.srt` và phiên bản ghép PiP Minh Anh `ch4_coc_khoan_nhoi_lecture.mp4`.
+  - Tổng hợp giọng đọc tiếng Việt chuyên ngành (Piper `vi_VN-vais1000-medium` + từ điển phát âm mở rộng) cùng phụ đề `.vtt`/`.srt` & `mov_text` cho **100% (`44/44`) video mô phỏng còn lại** (`scripts/add_voice_to_all_videos.py`), nâng tổng số video có thoại trên hệ thống lên **`46/46`**.
 - **Author Studio 7 Bước & Virtual Lab Cải tiến:**
   - Bổ sung công cụ vẽ hotspot đa giác (polygon) & chữ nhật + tinh chỉnh vị trí trên trang sách, lọc mô phỏng theo chủ đề và ẩn tab trống trong `VirtualLabSimsWorkspace.tsx`.

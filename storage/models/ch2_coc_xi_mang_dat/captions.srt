@@ -1,7 +1,15 @@
 1
-00:00:00,000 --> 00:00:02,500
-Giai đoạn 1: Khoan hạ cần trộn / Cần phụt & Bơm vữa từ trạm trộn — Đưa cánh trộn hoặc vòi phụt tới đáy tầng đất cần gia cố.
+00:00:00,000 --> 00:00:08,852
+Bước 1: Định vị tim cọc & lắp trạm vữa — Chuẩn bị mặt bằng và định lượng chất kết dính
 
 2
-00:00:02,500 --> 00:00:05,000
-Giai đoạn 2: Xoay trộn tạo hàng cọc liên tục & Phụt tia cao áp — Hình thành tường cọc xi măng đất hoặc khối gia cố đồng nhất.
+00:00:08,852 --> 00:00:13,617
+Bước 2: Khoan xuống cắt tơi đất tại chỗ — Phá vỡ kết cấu đất nguyên trạng đến cao trình đáy cọc
+
+3
+00:00:13,617 --> 00:00:17,953
+Bước 3: Phụt vữa & rút cần tạo thân cọc — Hòa trộn đồng đều chất kết dính với đất
+
+4
+00:00:17,953 --> 00:00:22,869
+Bước 4: Hình thành cọc & kiểm tra cường độ — Xác nhận độ đồng nhất và sức chịu tải soilcrete

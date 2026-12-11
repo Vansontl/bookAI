@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:09,851
+Bước 1: Định vị & hạ đầu rung Vibroflot kết hợp tia nước mũi — Xuyên nhanh xuống tầng cát rời cần xử lý nhờ hóa lỏng cục bộ quanh đầu rung
+
+2
+00:00:09,851 --> 00:00:16,695
+Bước 2: Giữ rung tại đáy & chuyển sang tia nước biên (hoặc khí nén) — Khởi tạo vùng hạt cát tái sắp xếp chặt từ đáy hố rung lên
+
+3
+00:00:16,695 --> 00:00:24,850
+Bước 3: Lèn bù cát/sỏi & kéo rút đầu rung từng phân đoạn 0,5 m — Bù phần thể tích đất cát giảm rỗng và tạo cột cát nén chặt tới mặt đất
+
+4
+00:00:24,850 --> 00:00:32,181
+Bước 4: Lu là lớp mặt 1,0 m & thí nghiệm CPT/SPT nghiệm thu — Đầm chặt lại tầng cát mặt bị xáo trộn bởi nước tràn

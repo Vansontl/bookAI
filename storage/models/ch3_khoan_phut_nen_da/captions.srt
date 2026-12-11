@@ -1,15 +1,15 @@
 1
-00:00:00,000 --> 00:00:02,500
-Giai đoạn 1: Đổ tầng phản áp bê tông (≥ 0,6 m) & định vị mạng lưới lỗ hoa mai — Tạo nắp đè trọng lực chống nứt trồi đá tầng mặt và trào vữa khi bơm áp lực cao
+00:00:00,000 --> 00:00:11,743
+Bước 1: Đổ tầng phản áp bê tông (≥ 0,6 m) & định vị mạng lưới lỗ hoa mai — Tạo nắp đè trọng lực chống nứt trồi đá tầng mặt và trào vữa khi bơm áp lực cao
 
 2
-00:00:02,500 --> 00:00:05,000
-Giai đoạn 2: Khoan tạo lỗ xuyên tầng phản áp xuống phân đoạn đá nứt nẻ — Mở lỗ khoan đường kính Ø59–76 mm đúng chiều sâu từng đoạn phụt (3–5 m/đoạn)
+00:00:11,743 --> 00:00:21,118
+Bước 2: Khoan tạo lỗ xuyên tầng phản áp xuống phân đoạn đá nứt nẻ — Mở lỗ khoan đường kính Ø59–76 mm đúng chiều sâu từng đoạn phụt (3–5 m/đoạn)
 
 3
-00:00:05,000 --> 00:00:07,500
-Giai đoạn 3: Rửa khe nứt & Thí nghiệm ép nước Lugeon (Lu) — Đẩy sạch đất sét lấp khe nứt và đo độ thấm đơn vị q trước khi chọn nồng độ vữa
+00:00:21,118 --> 00:00:28,414
+Bước 3: Rửa khe nứt & Thí nghiệm ép nước Lugeon (Lu) — Đẩy sạch đất sét lấp khe nứt và đo độ thấm đơn vị q trước khi chọn nồng độ vữa
 
 4
-00:00:07,500 --> 00:00:10,000
-Giai đoạn 4: Phụt vữa từng phân đoạn (Một chiều / Tuần hoàn, Trên xuống / Dưới lên) — Điền đầy vữa xi măng đóng rắn vào hệ thống khe nứt đá đạt tiêu chuẩn dừng phụt
+00:00:28,414 --> 00:00:36,163
+Bước 4: Phụt vữa từng phân đoạn (Một chiều / Tuần hoàn, Trên xuống / Dưới lên) — Điền đầy vữa xi măng đóng rắn vào hệ thống khe nứt đá đạt tiêu chuẩn dừng phụt

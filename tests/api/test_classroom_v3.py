@@ -100,3 +100,23 @@ def test_classroom_seeded_lessons_across_all_6_chapters_and_rbac():
     # SimulationManifest table covers all 45 simulations
     r_mf = client.get("/api/v1/classroom/simulations/manifests", headers=adm_hdr)
     assert r_mf.status_code == 200 and r_mf.json()["total"] >= 45
+
+
+def test_all_videos_on_disk_have_voice_audio_and_vtt():
+    import json
+    import shutil
+    import subprocess
+
+    videos_dir = ROOT_DIR / "storage" / "videos"
+    mp4s = sorted(videos_dir.glob("*.mp4"))
+    assert len(mp4s) >= 46
+    ffprobe = shutil.which("ffprobe")
+    for mp4 in mp4s:
+        assert mp4.with_suffix(".vtt").is_file(), f"Missing .vtt for {mp4.name}"
+        if ffprobe:
+            out = subprocess.check_output(
+                [ffprobe, "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_name", "-of", "json", str(mp4)],
+                text=True,
+            )
+            streams = json.loads(out).get("streams", [])
+            assert len(streams) >= 1 and streams[0].get("codec_name") == "aac", f"Missing AAC voice track in {mp4.name}"

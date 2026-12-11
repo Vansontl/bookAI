@@ -1,4 +1,4 @@
-[0.0s - 2.5s] Giai đoạn 1: Chế tạo, vận chuyển & móc cẩu cọc tại điểm chuẩn 0,21L. Triệt tiêu mômen uốn cực đại, ngăn ngừa rạn nứt thân cọc trước khi hạ
-[2.5s - 5.0s] Giai đoạn 2: Dựng đoạn cọc C1 vào giá búa & căn thẳng đứng bằng 2 máy kinh vĩ. Giữ thân cọc đồng trục với búa đóng, tránh lực xiên gây vỡ đầu cọc
-[5.0s - 7.5s] Giai đoạn 3: Đóng hạ đốt mũi C1 & hàn nối bản mã đối xứng (cách mặt đất ~0,5 m). Đưa cọc xuống sâu và nối tiếp đốt cọc C2 đồng trục liên tục
-[7.5s - 10.0s] Giai đoạn 4: Đóng đạt độ chối thiết kế e & kiểm tra hiện tượng Chối giả tạo. Bảo đảm mũi cọc ngàm chặt vào tầng đất chịu lực đúng sức kháng thiết kế
+[0.00s - 11.28s] Bước 1: Chế tạo, vận chuyển & móc cẩu cọc tại điểm chuẩn 0,21L — Triệt tiêu mômen uốn cực đại, ngăn ngừa rạn nứt thân cọc trước khi hạ
+[11.28s - 19.25s] Bước 2: Dựng đoạn cọc C1 vào giá búa & căn thẳng đứng bằng 2 máy kinh vĩ — Giữ thân cọc đồng trục với búa đóng, tránh lực xiên gây vỡ đầu cọc
+[19.25s - 28.09s] Bước 3: Đóng hạ đốt mũi C1 & hàn nối bản mã đối xứng (cách mặt đất ~0,5 m) — Đưa cọc xuống sâu và nối tiếp đốt cọc C2 đồng trục liên tục
+[28.09s - 35.71s] Bước 4: Đóng đạt độ chối thiết kế e & kiểm tra hiện tượng Chối giả tạo — Bảo đảm mũi cọc ngàm chặt vào tầng đất chịu lực đúng sức kháng thiết kế

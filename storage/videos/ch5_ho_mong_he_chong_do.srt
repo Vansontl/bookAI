@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:09,386
+Bước 1: Hiện trạng công trường đô thị & điều kiện địa chất — Nhận diện đất yếu, mực nước ngầm (2,5 m) và công trình lân cận
+
+2
+00:00:09,386 --> 00:00:14,627
+Bước 2: Thi công kết cấu chắn giữ thẳng đứng — Ngăn sạt thành đất và chặn dòng thấm ngầm vào hố
+
+3
+00:00:14,627 --> 00:00:20,495
+Bước 3: Đào từng đợt & lắp hệ giằng chống / neo đất / bịt đáy — Khống chế chuyển vị thành hố và chống đẩy bục đáy

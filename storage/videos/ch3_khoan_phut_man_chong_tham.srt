@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:08,597
+Bước 1: Hiện trạng thấm trước xử lý — Nhận diện nguy cơ mất nước, áp lực đẩy ngược và xói ngầm
+
+2
+00:00:08,597 --> 00:00:13,687
+Bước 2: Khoan tạo lỗ & tạo tầng phản áp / vữa áo — Chuẩn bị lỗ khoan ổn định chịu áp lực phụt
+
+3
+00:00:13,687 --> 00:00:18,917
+Bước 3: Phụt vữa từng đợt (Phụt 1 chiều / Tuần hoàn / Tampon kép) — Khép kín dần màn chống thấm từ biên vào tim
+
+4
+00:00:18,917 --> 00:00:25,377
+Bước 4: Hình thành màn chống thấm & kiểm tra sau 28 ngày — Kéo dài đường thấm, giảm áp lực đẩy ngược

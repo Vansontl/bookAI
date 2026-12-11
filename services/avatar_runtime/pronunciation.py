@@ -130,12 +130,34 @@ def normalize_for_speech(original_text: str, *, printed_page: int | None = None)
 
     s = " ".join(rebuilt)
     # Chapter/section/figure/table refs
-    s = re.sub(r"\bHình\s+(\d+)\.(\d+)", r"Hình \1 chấm \2", s)
+    s = re.sub(r"\bHình\s+(\d+)\.(\d+)([a-z]?)", lambda m: f"Hình {m.group(1)} chấm {m.group(2)}" + (f" {m.group(3)}" if m.group(3) else ""), s)
     s = re.sub(r"\bBảng\s+(\d+)\.(\d+)", r"Bảng \1 chấm \2", s)
-    s = re.sub(r"\bMục\s+(\d+)\.(\d+)(?:\.(\d+))?", lambda m: f"Mục {m.group(1)} chấm {m.group(2)}" + (f" chấm {m.group(3)}" if m.group(3) else ""), s)
+    s = re.sub(r"\bMục\s+(\d+)\.(\d+)(?:\.(\d+))?(?:\.(\d+))?", lambda m: f"Mục {m.group(1)} chấm {m.group(2)}" + (f" chấm {m.group(3)}" if m.group(3) else "") + (f" chấm {m.group(4)}" if m.group(4) else ""), s)
+    s = re.sub(r"\bB([1-6])\s*:", lambda m: f"Bước {num_to_vi(int(m.group(1)))}:", s)
+
+    # Geotechnical shorthand formulas & ratios
+    s = s.replace("->", " sang ")
+    s = re.sub(r"\b0,21\s*L\b", "không phẩy hai mốt lần chiều dài cọc", s)
+    s = re.sub(r"\bP_đt\b", "tải trọng đối trọng", s)
+    s = re.sub(r"\bP_ep\s*max\b", "lực ép cực đại", s)
+    s = re.sub(r"\bγd\s*/\s*γdmax\b", "dung trọng khô thực tế trên dung trọng khô lớn nhất", s)
+    s = re.sub(r"\bγdmax\b", "dung trọng khô lớn nhất", s)
+    s = re.sub(r"\bγd\b", "dung trọng khô", s)
+    s = re.sub(r"\bcu\b", "lực dính không thoát nước xê u", s)
+    s = re.sub(r"\bK0\b", "hệ số áp lực ngang ca không", s)
+    s = re.sub(r"\bP0\b", "áp lực ban đầu pê không", s)
+    s = re.sub(r"\bQs\b", "ma sát thành quy ét", s)
+    s = re.sub(r"\bQp\b", "sức kháng mũi quy pê", s)
+    s = re.sub(r"\bΔH\b", "chênh lệch cột áp đen ta hát", s)
+    s = re.sub(r"\b1\s*:\s*m\b", "một trên mờ", s)
+    s = re.sub(r"\bB([12])\b", lambda m: f"hầm bê {num_to_vi(int(m.group(1)))}", s)
+    s = re.sub(r"\bC([12])\b", lambda m: f"đoạn xê {num_to_vi(int(m.group(1)))}", s)
+    s = re.sub(r"\bBT\b", "bê tông", s)
+    s = re.sub(r"\bXM\b", "xi măng", s)
 
     # Diameter & pipe specs like D800, D1000, Ø20 (avoid duplicating preceding "đường kính")
     s = re.sub(r"(?:đường kính\s+)?\bD(\d{3,4})\b", lambda m: f"đường kính {num_to_vi(int(m.group(1)))} mi li mét", s, flags=re.I)
+    s = re.sub(r"[Øø](\d+(?:[\.,]\d+)?)\s*m\b", lambda m: f"đường kính {m.group(1)} mét", s)
     s = re.sub(r"[Øø](\d{1,3})\b", lambda m: f"phi {num_to_vi(int(m.group(1)))}", s)
 
     # Units (longest key first)
@@ -146,6 +168,10 @@ def normalize_for_speech(original_text: str, *, printed_page: int | None = None)
         else:
             s = s.replace(u_key, f" {u_spoken} ")
 
+    # Standalone meter unit ("2 m", "0,5 m", "-2,20 m") & numeric ranges ("20–30")
+    s = re.sub(r"(?<=\d)\s*m\b(?![a-zA-Z0-9³²])", " mét", s)
+    s = re.sub(r"(\d+(?:[,\.]\d+)?)\s*[–\-~]\s*(\d+(?:[,\.]\d+)?)", r"\1 đến \2", s)
+
     # Mathematical & engineering symbols
     for sym, spoken in symbols.items():
         if sym in s:
@@ -155,6 +181,9 @@ def normalize_for_speech(original_text: str, *, printed_page: int | None = None)
     for acr in sorted(acronyms.keys(), key=len, reverse=True):
         spoken = acronyms[acr]
         s = re.sub(rf"(?<!\w){re.escape(acr)}(?!\w)", f" {spoken} ", s)
+
+    # Slashes between non-digit words (e.g. cát/đá -> cát, đá)
+    s = re.sub(r"(?<=[^\d\s])/(?=[^\d\s])", ", ", s)
 
     # Decimal numbers e.g. 0.85 or 1,5
     s = re.sub(

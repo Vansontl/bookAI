@@ -1,2 +1,1 @@
-[0.0s - 2.5s] Giai đoạn 1: Đào bóc đất yếu thay thế đệm & Đóng cọc cát/tre. Thay lớp yếu mặt bằng đệm đầm chặt và gia cố cọc tre dưới mực nước ngầm.
-[2.5s - 5.0s] Giai đoạn 2: Đầm nện sâu truyền xung nén & Đầm hoàn thiện bề mặt. Giảm hệ số rỗng đất rời/đất yếu nhờ năng lượng rơi tự do của quả đầm nặng.
+[0.00s - 8.25s] Bước 1: Chọn công nghệ theo loại đất & chiều dày yếu — Hiểu lý do chọn đúng phương pháp

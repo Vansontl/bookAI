@@ -1,11 +1,11 @@
 1
-00:00:00,000 --> 00:00:02,500
-Giai đoạn 1: 1. Siêu âm truyền qua (CSL) kiểm tra độ đồng nhất thân cọc — Phát hiện khuyết tật rỗ tổ ong, lẫn bentonite, thắt eo dọc suốt chiều dài cọc
+00:00:00,000 --> 00:00:12,033
+Bước 1: Siêu âm truyền qua (CSL) kiểm tra độ đồng nhất thân cọc — Phát hiện khuyết tật rỗ tổ ong, lẫn bentonite, thắt eo dọc suốt chiều dài cọc
 
 2
-00:00:02,500 --> 00:00:05,000
-Giai đoạn 2: 2. Thử biến dạng nhỏ PIT (Pile Integrity Test) — Kiểm tra nhanh hàng loạt tính liên tục & vị trí bất thường tiết diện/mũi cọc
+00:00:12,033 --> 00:00:19,202
+Bước 2: Thử biến dạng nhỏ PIT (Pile Integrity Test) — Kiểm tra nhanh hàng loạt tính liên tục & vị trí bất thường tiết diện/mũi cọc
 
 3
-00:00:05,000 --> 00:00:07,500
-Giai đoạn 3: 3. Thử biến dạng lớn PDA (CAPWAP) & Nén tĩnh cọc / Hộp kích Osterberg — Xác định sức chịu tải cực hạn tổng cộng và tách riêng ma sát thân Qs / mũi Qp
+00:00:19,202 --> 00:00:28,774
+Bước 3: Thử biến dạng lớn PDA (CAPWAP) & Nén tĩnh cọc / Hộp kích Osterberg — Xác định sức chịu tải cực hạn tổng cộng và tách riêng ma sát thân Qs / mũi Qp

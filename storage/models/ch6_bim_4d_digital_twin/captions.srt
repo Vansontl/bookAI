@@ -1,7 +1,15 @@
 1
-00:00:00,000 --> 00:00:02,500
-Giai đoạn 1: Phối hợp mô hình BIM 3D/4D & Kiểm tra xung đột — Phát hiện sớm va chạm giữa đài móng/cọc dự kiến và tuyến ống hạ tầng ngầm trước khi khoan.
+00:00:00,000 --> 00:00:11,046
+Bước 1: Tuần 1–2: Khảo sát số GIS/Drone & kiểm tra xung đột BIM — Phát hiện sớm va chạm cọc với hạ tầng ngầm
 
 2
-00:00:02,500 --> 00:00:05,000
-Giai đoạn 2: Đồng bộ dữ liệu quan trắc IoT lên Digital Twin — Theo dõi diễn biến chuyển vị ngang, mực nước ngầm và độ lún trong suốt quá trình thi công.
+00:00:11,046 --> 00:00:17,901
+Bước 2: Tuần 3–8: Thi công tường vây & cọc khoan nhồi (BIM 4D) — Đồng bộ tiến độ thi công và gắn hồ sơ từng cọc
+
+3
+00:00:17,901 --> 00:00:26,300
+Bước 3: Tuần 9–14: Đào đất phân tầng & theo dõi chuyển vị ngang/piezometer — Đối chiếu chuỗi giai đoạn mô phỏng (PLAXIS concept) với quan trắc thực tế
+
+4
+00:00:26,300 --> 00:00:34,699
+Bước 4: Tuần 15–16: Hoàn thiện bản sao số Digital Twin & bàn giao DMS — Lưu trữ toàn bộ dữ liệu thi công phục vụ bảo trì dài hạn

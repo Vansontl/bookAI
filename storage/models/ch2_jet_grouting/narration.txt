@@ -1,4 +1,4 @@
-[0.0s - 2.5s] Giai đoạn 1: Lắp đặt trạm bơm siêu cao áp (200–400 atm) & đào hố thu bùn trào. Chuẩn bị cụm bơm triplex, máy nén khí và hào thu hồi bùn xi măng trào lên cổ hố
-[2.5s - 5.0s] Giai đoạn 2: Khoan dẫn lỗ đường kính nhỏ tới đáy cọc thiết kế. Đưa đầu vòi phun (monitor) qua các lớp địa tầng cứng/chật hẹp xuống cao độ đáy
-[5.0s - 7.5s] Giai đoạn 3: Phụt tia siêu cao áp cắt xói xoay nâng dần từ dưới lên (S / D / T). Phá vỡ cấu trúc đất xung quanh và thay trộn thành khối soilcrete đường kính lớn
-[7.5s - 10.0s] Giai đoạn 4: Hoàn thiện cọc & khoan kiểm tra lõi / cắt mẫu đáy. Xác nhận đường kính vùng gia cố và cường độ soilcrete đạt yêu cầu
+[0.00s - 12.74s] Bước 1: Lắp đặt trạm bơm siêu cao áp (200–400 atm) & đào hố thu bùn trào — Chuẩn bị cụm bơm triplex, máy nén khí và hào thu hồi bùn xi măng trào lên cổ hố
+[12.74s - 19.99s] Bước 2: Khoan dẫn lỗ đường kính nhỏ tới đáy cọc thiết kế — Đưa đầu vòi phun (monitor) qua các lớp địa tầng cứng/chật hẹp xuống cao độ đáy
+[19.99s - 27.70s] Bước 3: Phụt tia siêu cao áp cắt xói xoay nâng dần từ dưới lên (S / D / T) — Phá vỡ cấu trúc đất xung quanh và thay trộn thành khối soilcrete đường kính lớn
+[27.70s - 34.82s] Bước 4: Hoàn thiện cọc & khoan kiểm tra lõi / cắt mẫu đáy — Xác nhận đường kính vùng gia cố và cường độ soilcrete đạt yêu cầu

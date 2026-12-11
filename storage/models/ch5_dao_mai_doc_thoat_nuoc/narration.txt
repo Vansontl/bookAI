@@ -1,3 +1,3 @@
-[0.0s - 2.5s] Giai đoạn 1: Định vị trục móng, rào chắn an toàn & rãnh thoát nước mưa bề mặt. Bảo vệ biên hố đào không xói lở do nước mặt và đảm bảo an toàn người/xe cộ
-[2.5s - 5.0s] Giai đoạn 2: Đào hố mở theo góc mái dốc 1:m hoặc Giật bậc thang (Benching). Đảm bảo hệ số ổn định mái đất tự nhiên không cần tường cừ tốn kém
-[5.0s - 7.5s] Giai đoạn 3: Đào rãnh thu nước chân mái dốc & Hố tụ bơm thoát nước. Thu gom nước thấm qua mái đất giữ hố đào khô ráo sạch sẽ thi công bê tông
+[0.00s - 11.35s] Bước 1: Định vị trục móng, rào chắn an toàn & rãnh thoát nước mưa bề mặt — Bảo vệ biên hố đào không xói lở do nước mặt và đảm bảo an toàn người/xe cộ
+[11.35s - 19.34s] Bước 2: Đào hố mở theo góc mái dốc 1:m hoặc Giật bậc thang (Benching) — Đảm bảo hệ số ổn định mái đất tự nhiên không cần tường cừ tốn kém
+[19.34s - 26.48s] Bước 3: Đào rãnh thu nước chân mái dốc & Hố tụ bơm thoát nước — Thu gom nước thấm qua mái đất giữ hố đào khô ráo sạch sẽ thi công bê tông

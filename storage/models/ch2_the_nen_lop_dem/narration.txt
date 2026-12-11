@@ -1,4 +1,4 @@
-[0.0s - 2.5s] Giai đoạn 1: Đào bóc tầng đất yếu tới cao trình đáy đệm. Loại bỏ hoàn toàn hoặc một phần tầng đất yếu chịu tải kém sát đáy móng
-[2.5s - 5.0s] Giai đoạn 2: Trải vải địa kỹ thuật phân cách & neo mép. Ngăn đất bùn yếu bên dưới trồi lẫn vào hạt cát/đá dăm lớp đệm và tăng gia cường kéo
-[5.0s - 7.5s] Giai đoạn 3: Đắp và đầm chặt từng lớp đệm cát / cấp phối đá dăm (25–30 cm). Tạo tầng đệm cứng hơn phân tán ứng suất đáy móng giảm áp lực xuống lớp yếu bên dưới
-[7.5s - 10.0s] Giai đoạn 4: Nghiệm thu lớp đệm & thi công bê tông lót móng. Xác nhận sức chịu tải quy ước R_đệm đủ đặt móng nông
+[0.00s - 9.15s] Bước 1: Đào bóc tầng đất yếu tới cao trình đáy đệm — Loại bỏ hoàn toàn hoặc một phần tầng đất yếu chịu tải kém sát đáy móng
+[9.15s - 16.86s] Bước 2: Trải vải địa kỹ thuật phân cách & neo mép — Ngăn đất bùn yếu bên dưới trồi lẫn vào hạt cát/đá dăm lớp đệm và tăng gia cường kéo
+[16.86s - 26.56s] Bước 3: Đắp và đầm chặt từng lớp đệm cát / cấp phối đá dăm (25–30 cm) — Tạo tầng đệm cứng hơn phân tán ứng suất đáy móng giảm áp lực xuống lớp yếu bên dưới
+[26.56s - 32.63s] Bước 4: Nghiệm thu lớp đệm & thi công bê tông lót móng — Xác nhận sức chịu tải quy ước R_đệm đủ đặt móng nông

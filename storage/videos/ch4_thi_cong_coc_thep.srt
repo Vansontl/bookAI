@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:10,733
+Bước 1: Gia công mũi tăng cứng, hàn vòng nối & sơn phủ chống ăn mòn — Bảo vệ đầu mũi không bị móp méo khi xuyên tầng sỏi sạn và tăng tuổi thọ vùng dao động nước
+
+2
+00:00:10,733 --> 00:00:18,262
+Bước 2: Dựng khung dẫn hướng định vị cọc thép trên mặt bằng / cầu tạm — Cố định vị trí chính xác và bảo đảm hướng thẳng đứng hoặc cọc xiên theo thiết kế cầu cảng
+
+3
+00:00:18,262 --> 00:00:26,116
+Bước 3: Hạ cọc xuyên tầng đất cứng, nối ống tại chỗ & đạt độ sâu chối — Đưa mũi cọc thép ngàm sâu vào lớp cát cuội sỏi hoặc tầng đá chịu lực
+
+4
+00:00:26,116 --> 00:00:33,412
+Bước 4: Cắt cao độ đầu cọc, lắp cốt thép râu & đổ nút bê tông ngàm đài — Liên kết ngàm chặt cọc thép với bản đài BTCT phía trên

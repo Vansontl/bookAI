@@ -1,3 +1,3 @@
-[0.0s - 2.5s] Giai đoạn 1: Sự cố 1: Trào vữa ngoài ống măng séc theo khe vữa áo. Nhận diện lỗi phụt sớm khi vữa áo chưa đạt cường độ hoặc rửa đáy hố chưa sạch
-[2.5s - 5.0s] Giai đoạn 2: Sự cố 2: Trào vữa lên mặt đất / mái dốc khe nứt. Khắc phục đường thấm ưu tiên hoặc áp lực phụt vượt quá Pcp tầng nông
-[5.0s - 7.5s] Giai đoạn 3: Sự cố 3 & 4: Liên thông giữa các lỗ khoan & Tắc nghẽn dây dẫn. Xử lý hiện tượng thông mạch qua sỏi rỗng lớn hoặc dừng bơm đột ngột
+[0.00s - 10.88s] Bước 1: Sự cố 1: Trào vữa ngoài ống măng séc theo khe vữa áo — Nhận diện lỗi phụt sớm khi vữa áo chưa đạt cường độ hoặc rửa đáy hố chưa sạch
+[10.88s - 17.51s] Bước 2: Sự cố 2: Trào vữa lên mặt đất / mái dốc khe nứt — Khắc phục đường thấm ưu tiên hoặc áp lực phụt vượt quá Pcp tầng nông
+[17.51s - 25.31s] Bước 3: Sự cố 3 & 4: Liên thông giữa các lỗ khoan & Tắc nghẽn dây dẫn — Xử lý hiện tượng thông mạch qua sỏi rỗng lớn hoặc dừng bơm đột ngột

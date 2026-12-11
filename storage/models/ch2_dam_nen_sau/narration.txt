@@ -1,4 +1,4 @@
-[0.0s - 2.5s] Giai đoạn 1: Rải lớp đệm cát sỏi làm việc & định vị lưới điểm đợt 1. Tạo mặt bằng chịu tải cho cẩu nặng và thoát áp lực nước lỗ rỗng thặng dư
-[2.5s - 5.0s] Giai đoạn 2: Nâng quả tạ thép nặng 10–40 tấn & thả rơi tự do đợt 1. Truyền năng lượng xung kích W·H phá vỡ cấu trúc rỗng rời rạc sâu bên dưới
-[5.0s - 7.5s] Giai đoạn 3: San lấp hố đầm, nghỉ chờ tiêu tán áp lực & nện đợt xen kẽ. Nén chặt đồng đều cả vùng đất giữa các điểm lưới chính
-[7.5s - 10.0s] Giai đoạn 4: Đầm là bề mặt năng lượng thấp & kiểm tra SPT/CPT sau xử lý. Làm chặt tầng 1,5 m bề mặt bị xáo động sau các đợt nện sâu
+[0.00s - 8.89s] Bước 1: Rải lớp đệm cát sỏi làm việc & định vị lưới điểm đợt 1 — Tạo mặt bằng chịu tải cho cẩu nặng và thoát áp lực nước lỗ rỗng thặng dư
+[8.89s - 17.23s] Bước 2: Nâng quả tạ thép nặng 10–40 tấn & thả rơi tự do đợt 1 — Truyền năng lượng xung kích W·H phá vỡ cấu trúc rỗng rời rạc sâu bên dưới
+[17.23s - 24.05s] Bước 3: San lấp hố đầm, nghỉ chờ tiêu tán áp lực & nện đợt xen kẽ — Nén chặt đồng đều cả vùng đất giữa các điểm lưới chính
+[24.05s - 32.59s] Bước 4: Đầm là bề mặt năng lượng thấp & kiểm tra SPT/CPT sau xử lý — Làm chặt tầng 1,5 m bề mặt bị xáo động sau các đợt nện sâu

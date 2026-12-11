@@ -1,2 +1,5 @@
-[0.0s - 2.0s] Cắm lưới bấc thấm thẳng đứng PVD xuyên qua lớp bùn sét yếu kết nối lên đệm cát thoát nước.
-[2.0s - 4.0s] Đắp đất gia tải trước từng đợt để ép nước lỗ rỗng thoát ra qua các bấc thấm.
+[0.00s - 8.09s] Bước 1: Chuẩn bị mặt bằng & trải vải địa kỹ thuật — Tạo lớp phân cách giữa nền đất yếu và tầng đệm cát
+[8.09s - 13.32s] Bước 2: Đắp tầng đệm cát thoát nước ngang — Tạo mặt bằng làm việc cho máy cắm bấc và dẫn nước thoát ra ngoài
+[13.32s - 19.03s] Bước 3: Định vị lưới & cắm bấc thấm đứng — Tạo đường thoát nước đứng rút ngắn đường thấm trong tầng đất yếu
+[19.03s - 25.81s] Bước 4: Lắp ống lọc ngang, màng kín khí & gia tải / hút chân không — Tăng ứng suất hữu hiệu ép nước lỗ rỗng thoát ra ngoài
+[25.81s - 30.50s] Bước 5: Đạt độ cố kết & dỡ tải — Bàn giao nền ổn định cho thi công móng công trình

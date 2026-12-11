@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:09,642
+Bước 1: Đắp tường dẫn hướng miệng hào & vận hành trạm trộn Bentonite — Định hướng chính xác tuyến hào, chống sập mép mặt và cấp dung dịch giữ thành
+
+2
+00:00:09,642 --> 00:00:17,020
+Bước 2: Đào hào liên tục tới tầng không thấm kết hợp bơm bù Bentonite — Tạo khe hào liên hoàn không bị sạt vách nhờ áp lực thủy tĩnh của dung dịch
+
+3
+00:00:17,020 --> 00:00:25,315
+Bước 3: Vệ sinh làm sạch đáy hào bằng thổi rửa khí nén (Airlift) — Loại bỏ hoàn toàn lớp cát lắng tụ dưới đáy hào tránh tạo kẽ hở thấm tập trung
+
+4
+00:00:25,315 --> 00:00:33,517
+Bước 4: Trộn vật liệu đất–bentonite / xi măng–bentonite & lấp hào từ một đầu — Đẩy nhẹ dung dịch bentonite lên trên, lấp kín hào bằng hỗn hợp chống thấm dẻo

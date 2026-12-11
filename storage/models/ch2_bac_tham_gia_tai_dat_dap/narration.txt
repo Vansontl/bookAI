@@ -1,4 +1,4 @@
-[0.0s - 2.5s] Giai đoạn 1: Lắp đặt thiết bị quan trắc cố kết tại mặt bằng đã cắm PVD. Kiểm soát độ lún, chuyển vị ngang biên & áp lực nước lỗ rỗng suốt thời gian đắp
-[2.5s - 5.0s] Giai đoạn 2: Đắp gia tải Đợt 1 (bằng đất đắp, tốc độ ≤ 10–15 cm/ngày). Tăng ứng suất hữu hiệu dần để nền bùn kịp cố kết gia tăng cu
-[5.0s - 7.5s] Giai đoạn 3: Đắp gia tải Đợt 2 & Chờ cố kết dưới tải trọng thiết kế + bù. Đạt trước độ lún cố kết lớn để sau khi xây dựng công trình lún dư nằm trong giới hạn
-[7.5s - 10.0s] Giai đoạn 4: Dỡ bỏ phần đất gia tải phụ & Bàn giao nền sau cố kết. Chuyển nền sang trạng thái quá cố kết nhẹ, giảm lún thứ cấp dài hạn
+[0.00s - 11.62s] Bước 1: Lắp đặt thiết bị quan trắc cố kết tại mặt bằng đã cắm PVD — Kiểm soát độ lún, chuyển vị ngang biên & áp lực nước lỗ rỗng suốt thời gian đắp
+[11.62s - 21.30s] Bước 2: Đắp gia tải Đợt 1 (bằng đất đắp, tốc độ ≤ 10–15 cm/ngày) — Tăng ứng suất hữu hiệu dần để nền bùn kịp cố kết gia tăng cu
+[21.30s - 29.89s] Bước 3: Đắp gia tải Đợt 2 & Chờ cố kết dưới tải trọng thiết kế + bù — Đạt trước độ lún cố kết lớn để sau khi xây dựng công trình lún dư nằm trong giới hạn
+[29.89s - 37.05s] Bước 4: Dỡ bỏ phần đất gia tải phụ & Bàn giao nền sau cố kết — Chuyển nền sang trạng thái quá cố kết nhẹ, giảm lún thứ cấp dài hạn

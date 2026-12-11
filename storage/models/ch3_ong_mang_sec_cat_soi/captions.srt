@@ -1,15 +1,15 @@
 1
-00:00:00,000 --> 00:00:02,500
-Giai đoạn 1: Khoan tạo lỗ xuyên tầng cát sỏi bằng vữa khoan / ống vách — Giữ ổn định vách lỗ khoan trong đất cát sỏi rời rạc không bị sạt lấp
+00:00:00,000 --> 00:00:09,758
+Bước 1: Khoan tạo lỗ xuyên tầng cát sỏi bằng vữa khoan / ống vách — Giữ ổn định vách lỗ khoan trong đất cát sỏi rời rạc không bị sạt lấp
 
 2
-00:00:02,500 --> 00:00:05,000
-Giai đoạn 2: Hạ ống măng séc Ø60–70 mm có van cao su 1 chiều mỗi 33–50 cm — Đặt ống dẫn có van đóng mở lặp lại nhiều lần tại các cao trình phụt định sẵn
+00:00:09,758 --> 00:00:19,968
+Bước 2: Hạ ống măng séc Ø60–70 mm có van cao su 1 chiều mỗi 33–50 cm — Đặt ống dẫn có van đóng mở lặp lại nhiều lần tại các cao trình phụt định sẵn
 
 3
-00:00:05,000 --> 00:00:07,500
-Giai đoạn 3: Bơm đẩy vữa áo giòn lấp kín khoảng hở vành ngoài ống măng séc — Khóa chặt thân lỗ chống vữa phụt chạy dọc theo thành lỗ lên trên
+00:00:19,968 --> 00:00:26,742
+Bước 3: Bơm đẩy vữa áo giòn lấp kín khoảng hở vành ngoài ống măng séc — Khóa chặt thân lỗ chống vữa phụt chạy dọc theo thành lỗ lên trên
 
 4
-00:00:07,500 --> 00:00:10,000
-Giai đoạn 4: Hạ bộ Tampon kép phụt từng đốt từ dưới lên & phụt lặp lại khi cần — Cô lập chính xác từng cửa van 50 cm, phá vỡ vữa áo ép vữa xâm nhập lỗ rỗng cát sỏi
+00:00:26,742 --> 00:00:36,360
+Bước 4: Hạ bộ Tampon kép phụt từng đốt từ dưới lên & phụt lặp lại khi cần — Cô lập chính xác từng cửa van 50 cm, phá vỡ vữa áo ép vữa xâm nhập lỗ rỗng cát sỏi

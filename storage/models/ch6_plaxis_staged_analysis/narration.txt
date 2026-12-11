@@ -1,4 +1,4 @@
-[0.0s - 2.5s] Giai đoạn 1: Initial Phase: Khai báo địa tầng, MNN & Khởi tạo ứng suất bản thân (K0). Thiết lập trường ứng suất hữu hiệu tự nhiên và áp lực lỗ rỗng thủy tĩnh ban đầu
-[2.5s - 5.0s] Giai đoạn 2: Phase 1–2: Kích hoạt tường vây, tải trọng nhà kế cận & đào đợt 1. Tính chuyển vị công trình lân cận ngay từ bước hạ tường chắn và đào phần đầu hố
-[5.0s - 7.5s] Giai đoạn 3: Phase 3–4: Kích hoạt Strut / Neo & đào phân tầng tới đáy hố. Xác định mômen uốn cực đại thân tường, lực dọc thanh chống và bụng phình tường vây
-[7.5s - 10.0s] Giai đoạn 4: Phase 5: Kiểm tra Hệ số ổn định tổng thể (Phi–c reduction). Đánh giá biên độ an toàn trượt tổng thể / đẩy trồi đáy hố trước khi phê duyệt biện pháp
+[0.00s - 13.79s] Bước 1: Initial Phase: Khai báo địa tầng, MNN & Khởi tạo ứng suất bản thân (K0) — Thiết lập trường ứng suất hữu hiệu tự nhiên và áp lực lỗ rỗng thủy tĩnh ban đầu
+[13.79s - 22.20s] Bước 2: Phase 1–2: Kích hoạt tường vây, tải trọng nhà kế cận & đào đợt 1 — Tính chuyển vị công trình lân cận ngay từ bước hạ tường chắn và đào phần đầu hố
+[22.20s - 30.69s] Bước 3: Phase 3–4: Kích hoạt Strut / Neo & đào phân tầng tới đáy hố — Xác định mômen uốn cực đại thân tường, lực dọc thanh chống và bụng phình tường vây
+[30.69s - 38.48s] Bước 4: Phase 5: Kiểm tra Hệ số ổn định tổng thể (Phi–c reduction) — Đánh giá biên độ an toàn trượt tổng thể / đẩy trồi đáy hố trước khi phê duyệt biện pháp

@@ -1,4 +1,4 @@
-[0.0s - 2.5s] Giai đoạn 1: Đào hố móng xuống thấp hơn mực nước ngầm (MNN) & chọn vật liệu. Đảm bảo cọc tre/tràm làm việc vĩnh viễn trong đất sét bão hòa nước không bị mục
-[2.5s - 5.0s] Giai đoạn 2: Đóng lưới cọc mật độ 16–40 cọc/m² theo thứ tự từ ngoài vào trong. Nén chặt dần khối đất giữa các cọc hướng vào tâm móng
-[5.0s - 7.5s] Giai đoạn 3: Cắt bằng đầu cọc & rải lớp đệm cát/đá dăm 20–50 cm. San đều lực truyền từ đáy móng xuống từng đầu cọc tre/tràm
-[7.5s - 10.0s] Giai đoạn 4: Đổ bê tông lót & xây dựng kết cấu móng nông phía trên. Khóa kín hệ nền cọc–đệm cát, tiến hành thi công móng băng hoặc móng đơn
+[0.00s - 11.30s] Bước 1: Đào hố móng xuống thấp hơn mực nước ngầm (MNN) & chọn vật liệu — Đảm bảo cọc tre/tràm làm việc vĩnh viễn trong đất sét bão hòa nước không bị mục
+[11.30s - 18.99s] Bước 2: Đóng lưới cọc mật độ 16–40 cọc/m² theo thứ tự từ ngoài vào trong — Nén chặt dần khối đất giữa các cọc hướng vào tâm móng
+[18.99s - 27.03s] Bước 3: Cắt bằng đầu cọc & rải lớp đệm cát/đá dăm 20–50 cm — San đều lực truyền từ đáy móng xuống từng đầu cọc tre/tràm
+[27.03s - 34.75s] Bước 4: Đổ bê tông lót & xây dựng kết cấu móng nông phía trên — Khóa kín hệ nền cọc–đệm cát, tiến hành thi công móng băng hoặc móng đơn

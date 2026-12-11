@@ -1,11 +1,11 @@
 1
-00:00:00,000 --> 00:00:02,500
-Giai đoạn 1: Bố trí mạng cảm biến IoT tại các vị trí xung yếu nền móng — Thu thập liên tục chuyển vị, mực nước ngầm và rung chấn công trường
+00:00:00,000 --> 00:00:12,114
+Bước 1: Bố trí mạng cảm biến IoT tại các vị trí xung yếu nền móng — Thu thập liên tục chuyển vị, mực nước ngầm và rung chấn công trường
 
 2
-00:00:02,500 --> 00:00:05,000
-Giai đoạn 2: Truyền dữ liệu LoRaWAN & Cơ chế Cảnh báo Sớm 3 cấp (Vàng/Cam/Đỏ) — Phát hiện xu hướng gia tốc lún/chuyển vị bất thường trước khi xảy ra sự cố
+00:00:12,114 --> 00:00:20,943
+Bước 2: Truyền dữ liệu LoRaWAN & Cơ chế Cảnh báo Sớm 3 cấp (Vàng/Cam/Đỏ) — Phát hiện xu hướng gia tốc lún/chuyển vị bất thường trước khi xảy ra sự cố
 
 3
-00:00:05,000 --> 00:00:07,500
-Giai đoạn 3: Liên kết hồ sơ số DMS – GIS – BIM cho truy xuất pháp lý vòng đời công trình — Gắn nhật ký khoan, biên bản thí nghiệm, vị trí tọa độ GIS và chuỗi IoT lên từng cọc/tấm tường
+00:00:20,943 --> 00:00:31,479
+Bước 3: Liên kết hồ sơ số DMS – GIS – BIM cho truy xuất pháp lý vòng đời công trình — Gắn nhật ký khoan, biên bản thí nghiệm, vị trí tọa độ GIS và chuỗi IoT lên từng cọc/tấm tường

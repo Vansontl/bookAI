@@ -1,4 +1,4 @@
-[0.0s - 2.5s] Giai đoạn 1: Kiểm tra điều kiện đẩy bục đáy & giữ cột nước cân bằng trong hố vây. Ngăn hiện tượng nước đẩy bục cát chảy làm sập chân cừ khi hạ mực nước bên trong
-[2.5s - 5.0s] Giai đoạn 2: Đào ngập nước đạt cao độ đáy thiết kế & làm sạch bùn bằng gầu ngoạm/thổi khí. Làm phẳng đáy hố móng dưới nước, tạo liên kết ma sát bám sạch vào mặt cừ thép & đầu cọc
-[5.0s - 7.5s] Giai đoạn 3: Bố trí dàn sàn công tác & hệ nhiều ống Tremie đổ bê tông chống phân tầng. Trải đều bê tông dưới nước tạo bản bê tông bịt đáy dày ≥ 1,15 m liền khối kín nước
-[7.5s - 10.0s] Giai đoạn 4: Dưỡng hộ dưới nước đạt ≥ 70–100% cường độ rồi Bơm hút cạn hoàn toàn hố móng. Đưa bản bê tông bịt đáy làm việc chịu uốn chống đẩy nổi thay đất yếu, cho phép thi công bệ móng khô ráo
+[0.00s - 10.91s] Bước 1: Kiểm tra điều kiện đẩy bục đáy & giữ cột nước cân bằng trong hố vây — Ngăn hiện tượng nước đẩy bục cát chảy làm sập chân cừ khi hạ mực nước bên trong
+[10.91s - 20.80s] Bước 2: Đào ngập nước đạt cao độ đáy thiết kế & làm sạch bùn bằng gầu ngoạm/thổi khí — Làm phẳng đáy hố móng dưới nước, tạo liên kết ma sát bám sạch vào mặt cừ thép & đầu cọc
+[20.80s - 30.80s] Bước 3: Bố trí dàn sàn công tác & hệ nhiều ống Tremie đổ bê tông chống phân tầng — Trải đều bê tông dưới nước tạo bản bê tông bịt đáy dày ≥ 1,15 m liền khối kín nước
+[30.80s - 41.77s] Bước 4: Dưỡng hộ dưới nước đạt ≥ 70–100% cường độ rồi Bơm hút cạn hoàn toàn hố móng — Đưa bản bê tông bịt đáy làm việc chịu uốn chống đẩy nổi thay đất yếu, cho phép thi công bệ móng khô ráo

@@ -37,32 +37,32 @@
           "clip_name": "Bước 1: Chuẩn bị hố đào nông & lớp bê tông lót đáy",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 10.385,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Bước 2: So sánh Móng đơn & Móng băng dưới tường / hàng cột",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 10.385,
+          "end_sec": 18.088,
           "camera_preset": "section"
         },
         {
           "clip_name": "Bước 3: Móng bè bản phẳng & Móng bè có sườn tăng cứng",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 18.088,
+          "end_sec": 25.396,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Bước 4: Quan sát vùng ảnh hưởng ứng suất truyền sâu xuống nền",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 25.396,
+          "end_sec": 32.762,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "811ee4ab-783b-4173-9406-30bf8fde9f30",
@@ -100,25 +100,25 @@
           "clip_name": "Cấu tạo 3 pha của đất tự nhiên",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 7.587,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Phân loại nền yếu & nền thấm",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 7.587,
+          "end_sec": 13.479,
           "camera_preset": "section"
         },
         {
           "clip_name": "Truyền tải trọng móng nông vs móng sâu",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 13.479,
+          "end_sec": 19.916,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 3 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "5ed6fcb2-8aee-4523-8184-41e52414e286",
@@ -156,32 +156,32 @@
           "clip_name": "Nhận diện Nền đất yếu (Mục 1.2.2.1)",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 13.264,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Hiện tượng lún lớn & trượt trồi ở Nền đất yếu khi chất tải",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 13.264,
+          "end_sec": 20.247,
           "camera_preset": "section"
         },
         {
           "clip_name": "Nhận diện Nền thấm & dòng chảy dưới công trình thủy lợi (Mục 1.2.2.2)",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 20.247,
+          "end_sec": 29.471,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Nguy cơ Xói ngầm (Piping) & Đẩy ngược (Uplift) cần chống thấm",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 29.471,
+          "end_sec": 37.058,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "7c482e8c-ef7e-4ded-ad15-3ff364fb1fee",
@@ -219,32 +219,32 @@
           "clip_name": "Đào hố móng xuống thấp hơn mực nước ngầm (MNN) & chọn vật liệu",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 11.302,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đóng lưới cọc mật độ 16–40 cọc/m² theo thứ tự từ ngoài vào trong",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 11.302,
+          "end_sec": 18.993,
           "camera_preset": "section"
         },
         {
           "clip_name": "Cắt bằng đầu cọc & rải lớp đệm cát/đá dăm 20–50 cm",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 18.993,
+          "end_sec": 27.032,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đổ bê tông lót & xây dựng kết cấu móng nông phía trên",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 27.032,
+          "end_sec": 34.746,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "336db617-33ad-4373-a042-527f07747c32",
@@ -282,32 +282,32 @@
           "clip_name": "Cân định lượng trạm trộn xi măng & định vị máy khoan trục đôi",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 15.087,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Khoan hạ cần phá tơi cấu trúc đất kết hợp bơm mồi vữa",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 15.087,
+          "end_sec": 23.509,
           "camera_preset": "section"
         },
         {
           "clip_name": "Vừa xoay đảo chiều vừa rút nâng cần bơm phun trộn kỹ",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 23.509,
+          "end_sec": 30.55,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Dưỡng hộ 28 ngày, khoan lấy lõi & thử xuyên cường độ thân cọc",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 30.55,
+          "end_sec": 39.518,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "d55add51-28c6-465b-b435-9a470baadc90",
@@ -345,32 +345,32 @@
           "clip_name": "Rải lớp đệm cát sỏi làm việc & định vị lưới điểm đợt 1",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 8.887,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Nâng quả tạ thép nặng 10–40 tấn & thả rơi tự do đợt 1",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 8.887,
+          "end_sec": 17.228,
           "camera_preset": "section"
         },
         {
           "clip_name": "San lấp hố đầm, nghỉ chờ tiêu tán áp lực & nện đợt xen kẽ",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 17.228,
+          "end_sec": 24.048,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đầm là bề mặt năng lượng thấp & kiểm tra SPT/CPT sau xử lý",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 24.048,
+          "end_sec": 32.587,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "25678151-70eb-4f17-b295-00c86b5571fc",
@@ -408,32 +408,32 @@
           "clip_name": "Lắp đặt trạm bơm siêu cao áp (200–400 atm) & đào hố thu bùn trào",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 12.741,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Khoan dẫn lỗ đường kính nhỏ tới đáy cọc thiết kế",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 12.741,
+          "end_sec": 19.991,
           "camera_preset": "section"
         },
         {
           "clip_name": "Phụt tia siêu cao áp cắt xói xoay nâng dần từ dưới lên (S / D / T)",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 19.991,
+          "end_sec": 27.705,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Hoàn thiện cọc & khoan kiểm tra lõi / cắt mẫu đáy",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 27.705,
+          "end_sec": 34.816,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "71e67c62-e63f-4044-a58c-f9ce01eb8c95",
@@ -471,11 +471,11 @@
           "clip_name": "Chọn công nghệ theo loại đất & chiều dày yếu",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 8.248,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 1 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "b6a70d53-5aac-4a0b-9f96-59ee3b6889f8",
@@ -513,39 +513,39 @@
           "clip_name": "Chuẩn bị mặt bằng & trải vải địa kỹ thuật",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 8.086,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đắp tầng đệm cát thoát nước ngang",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 8.086,
+          "end_sec": 13.316,
           "camera_preset": "section"
         },
         {
           "clip_name": "Định vị lưới & cắm bấc thấm đứng",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 13.316,
+          "end_sec": 19.033,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Lắp ống lọc ngang, màng kín khí & gia tải / hút chân không",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 19.033,
+          "end_sec": 25.807,
           "camera_preset": "section"
         },
         {
           "clip_name": "Đạt độ cố kết & dỡ tải",
           "stage_index": 5,
-          "start_sec": 6.0,
-          "end_sec": 7.5,
+          "start_sec": 25.807,
+          "end_sec": 30.503,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 5 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "30f4e351-1a12-4e8b-a9a9-e1931f7d6f77",
@@ -583,39 +583,39 @@
           "clip_name": "B1: Dọn mặt bằng, đắp lớp đệm cát thoát nước dưới (0,5 m)",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 10.118,
           "camera_preset": "overview"
         },
         {
           "clip_name": "B2: Định vị lưới cọc mốc (Ô vuông / Tam giác) & Lắp cuộn bấc thấm",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 10.118,
+          "end_sec": 17.821,
           "camera_preset": "section"
         },
         {
           "clip_name": "B3: Ép trục tâm xuống hết chiều sâu thiết kế (kiểm tra quả dọi & vạch cm)",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 17.821,
+          "end_sec": 25.965,
           "camera_preset": "overview"
         },
         {
           "clip_name": "B4: Rút trục cắm lên & cắt đầu bấc nhô cao ≥ 20 cm",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 25.965,
+          "end_sec": 33.354,
           "camera_preset": "section"
         },
         {
           "clip_name": "B5: Rải bổ sung cát đệm bảo vệ đầu bấc & nghiệm thu",
           "stage_index": 5,
-          "start_sec": 6.0,
-          "end_sec": 7.5,
+          "start_sec": 33.354,
+          "end_sec": 39.396,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 5 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "a4af5935-e462-408d-9b47-5f86c70ce381",
@@ -653,32 +653,32 @@
           "clip_name": "Lắp đặt thiết bị quan trắc cố kết tại mặt bằng đã cắm PVD",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 11.615,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đắp gia tải Đợt 1 (bằng đất đắp, tốc độ ≤ 10–15 cm/ngày)",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 11.615,
+          "end_sec": 21.303,
           "camera_preset": "section"
         },
         {
           "clip_name": "Đắp gia tải Đợt 2 & Chờ cố kết dưới tải trọng thiết kế + bù",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 21.303,
+          "end_sec": 29.888,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Dỡ bỏ phần đất gia tải phụ & Bàn giao nền sau cố kết",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 29.888,
+          "end_sec": 37.045,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "5e6ecd59-3c8c-41c4-a0f2-59ac166cf983",
@@ -716,32 +716,32 @@
           "clip_name": "Định vị lưới cọc & kiểm tra vật liệu cát hạt trung–thô",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 10.013,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Hạ ống vách thép đường kính 30–80 cm tới đáy tầng yếu",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 10.013,
+          "end_sec": 18.041,
           "camera_preset": "section"
         },
         {
           "clip_name": "Nhồi từng mẻ cát bão hòa & đầm rung vừa rút dần ống vách",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 18.041,
+          "end_sec": 25.453,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Rải lớp đệm cát mặt & nghiệm thu SPT / Thử tải cọc cát",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 25.453,
+          "end_sec": 32.923,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "3ff381fe-bca4-4b65-a9fd-6d7bcd18a78c",
@@ -779,32 +779,32 @@
           "clip_name": "Định vị tim cọc & lắp trạm vữa",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 8.852,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Khoan xuống cắt tơi đất tại chỗ",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 8.852,
+          "end_sec": 13.617,
           "camera_preset": "section"
         },
         {
           "clip_name": "Phụt vữa & rút cần tạo thân cọc",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 13.617,
+          "end_sec": 17.953,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Hình thành cọc & kiểm tra cường độ",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 17.953,
+          "end_sec": 22.869,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "276f0824-510b-4394-8487-33b2e3a158e2",
@@ -842,25 +842,25 @@
           "clip_name": "Kiểm tra nhật ký tự động & mẫu vữa xi măng trong khi thi công",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 13.008,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Khoan lấy lõi liên tục dọc suốt chiều dài cọc sau ≥ 28 ngày",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 13.008,
+          "end_sec": 25.088,
           "camera_preset": "section"
         },
         {
           "clip_name": "Thử xuyên SPT/CPT hoặc Thí nghiệm nén tĩnh cọc xi măng đất đơn/nhóm",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 25.088,
+          "end_sec": 34.01,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 3 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "7e4be4ce-de3c-41db-bbe2-9552b6934edd",
@@ -898,32 +898,32 @@
           "clip_name": "Đào bóc tầng đất yếu tới cao trình đáy đệm",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 9.154,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Trải vải địa kỹ thuật phân cách & neo mép",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 9.154,
+          "end_sec": 16.857,
           "camera_preset": "section"
         },
         {
           "clip_name": "Đắp và đầm chặt từng lớp đệm cát / cấp phối đá dăm (25–30 cm)",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 16.857,
+          "end_sec": 26.557,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Nghiệm thu lớp đệm & thi công bê tông lót móng",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 26.557,
+          "end_sec": 32.634,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "515f1c04-3fa9-492a-8c31-ea3b4b17d2f9",
@@ -961,32 +961,32 @@
           "clip_name": "Chuẩn bị mặt bằng & kiểm tra độ ẩm đất (Wopt)",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 10.396,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Rải đất thành lớp mỏng 20–30 cm & đầm sơ bộ",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 10.396,
+          "end_sec": 18.017,
           "camera_preset": "section"
         },
         {
           "clip_name": "Đầm rung chính thức theo dải chồng mép",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 18.017,
+          "end_sec": 24.21,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Nghiệm thu độ chặt hiện trường K = γd / γdmax",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 24.21,
+          "end_sec": 32.389,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "86097642-b6db-438f-ac33-c0ab3b0eee71",
@@ -1024,32 +1024,32 @@
           "clip_name": "Trải đệm cát, cắm bấc thấm PVD & đặt ống thu ngang đục lỗ",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 10.744,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đào rãnh khóa biên ngập bùn & phủ vải địa đệm + màng kín khí HDPE/PVC",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 10.744,
+          "end_sec": 20.246,
           "camera_preset": "section"
         },
         {
           "clip_name": "Khởi động trạm bơm chân không tạo áp suất âm 70–85 kPa",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 20.246,
+          "end_sec": 28.889,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Quan trắc độ cố kết & kết hợp đắp thêm đất nhẹ nếu cần",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 28.889,
+          "end_sec": 37.695,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "58475ce3-7709-466c-8b07-2305e0b00549",
@@ -1087,32 +1087,32 @@
           "clip_name": "Định vị & hạ đầu rung Vibroflot kết hợp tia nước mũi",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 9.851,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Giữ rung tại đáy & chuyển sang tia nước biên (hoặc khí nén)",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 9.851,
+          "end_sec": 16.695,
           "camera_preset": "section"
         },
         {
           "clip_name": "Lèn bù cát/sỏi & kéo rút đầu rung từng phân đoạn 0,5 m",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 16.695,
+          "end_sec": 24.85,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Lu là lớp mặt 1,0 m & thí nghiệm CPT/SPT nghiệm thu",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 24.85,
+          "end_sec": 32.181,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "aba5d312-1bac-4c81-bdcf-b0abc0b14586",
@@ -1150,32 +1150,32 @@
           "clip_name": "Đắp tường dẫn hướng miệng hào & vận hành trạm trộn Bentonite",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 9.642,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đào hào liên tục tới tầng không thấm kết hợp bơm bù Bentonite",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 9.642,
+          "end_sec": 17.02,
           "camera_preset": "section"
         },
         {
           "clip_name": "Vệ sinh làm sạch đáy hào bằng thổi rửa khí nén (Airlift)",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 17.02,
+          "end_sec": 25.315,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Trộn vật liệu đất–bentonite / xi măng–bentonite & lấp hào từ một đầu",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 25.315,
+          "end_sec": 33.517,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "fcf0359c-e670-4a74-b682-f6886f3f6596",
@@ -1213,32 +1213,32 @@
           "clip_name": "Hiện trạng thấm trước xử lý",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 8.597,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Khoan tạo lỗ & tạo tầng phản áp / vữa áo",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 8.597,
+          "end_sec": 13.687,
           "camera_preset": "section"
         },
         {
           "clip_name": "Phụt vữa từng đợt (Phụt 1 chiều / Tuần hoàn / Tampon kép)",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 13.687,
+          "end_sec": 18.917,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Hình thành màn chống thấm & kiểm tra sau 28 ngày",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 18.917,
+          "end_sec": 25.377,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "5347ef13-a27a-4a16-adf1-adfb9e357092",
@@ -1276,25 +1276,25 @@
           "clip_name": "Sự cố 1: Trào vữa ngoài ống măng séc theo khe vữa áo",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 10.884,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Sự cố 2: Trào vữa lên mặt đất / mái dốc khe nứt",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 10.884,
+          "end_sec": 17.507,
           "camera_preset": "section"
         },
         {
           "clip_name": "Sự cố 3 & 4: Liên thông giữa các lỗ khoan & Tắc nghẽn dây dẫn",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 17.507,
+          "end_sec": 25.314,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 3 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "e912d01a-e375-460d-9281-3a647751e960",
@@ -1332,25 +1332,25 @@
           "clip_name": "Phân biệt Phụt 1 chiều vs Phụt Tuần hoàn (Mục 3.2.3.1 – 3.2.3.2)",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 13.148,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Quy trình Phụt Từ trên xuống (Top-Down) cho đá nứt nẻ mạnh sập thành",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 13.148,
+          "end_sec": 21.199,
           "camera_preset": "section"
         },
         {
           "clip_name": "Quy trình Phụt Từ dưới lên (Bottom-Up) cho đá bền thành hố",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 21.199,
+          "end_sec": 27.787,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 3 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "c643673a-be96-4ab7-9f80-ad1bc3fa3469",
@@ -1388,32 +1388,32 @@
           "clip_name": "Đổ tầng phản áp bê tông (≥ 0,6 m) & định vị mạng lưới lỗ hoa mai",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 11.743,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Khoan tạo lỗ xuyên tầng phản áp xuống phân đoạn đá nứt nẻ",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 11.743,
+          "end_sec": 21.118,
           "camera_preset": "section"
         },
         {
           "clip_name": "Rửa khe nứt & Thí nghiệm ép nước Lugeon (Lu)",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 21.118,
+          "end_sec": 28.414,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Phụt vữa từng phân đoạn (Một chiều / Tuần hoàn, Trên xuống / Dưới lên)",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 28.414,
+          "end_sec": 36.163,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "868c463c-5239-4a88-a286-a8eefd9458b6",
@@ -1451,32 +1451,32 @@
           "clip_name": "Khoan tạo lỗ xuyên tầng cát sỏi bằng vữa khoan / ống vách",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 9.758,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Hạ ống măng séc Ø60–70 mm có van cao su 1 chiều mỗi 33–50 cm",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 9.758,
+          "end_sec": 19.968,
           "camera_preset": "section"
         },
         {
           "clip_name": "Bơm đẩy vữa áo giòn lấp kín khoảng hở vành ngoài ống măng séc",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 19.968,
+          "end_sec": 26.742,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Hạ bộ Tampon kép phụt từng đốt từ dưới lên & phụt lặp lại khi cần",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 26.742,
+          "end_sec": 36.36,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "28ce6d7b-28a7-4668-adc8-0a0a6bb3f3a0",
@@ -1605,25 +1605,25 @@
           "clip_name": "Nhóm 1 (Mục 4.2.8.1): Sập lở vách hố khoan khi khoan",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 15.551,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Nhóm 2 (Mục 4.2.8.2): Kẹt lồng thép, Đẩy trồi lồng thép khi đổ bê tông",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 15.551,
+          "end_sec": 24.589,
           "camera_preset": "section"
         },
         {
           "clip_name": "Nhóm 3 & 4 (Mục 4.2.8.3–4.2.8.4): Tắc ống Tremie, Kẹp bentonite thắt eo & Bùn đáy",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 24.589,
+          "end_sec": 37.087,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 3 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "7ae9163c-76f2-4b59-8ba6-1bde6ff4b1ba",
@@ -1661,32 +1661,32 @@
           "clip_name": "Hình 4.19a: Khoan tạo lỗ khô hoặc Hạ ống vách suốt chiều sâu (Full Casing)",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 11.116,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Hình 4.19b: Hạ lồng cốt thép vào hố khoan sạch",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 11.116,
+          "end_sec": 18.552,
           "camera_preset": "section"
         },
         {
           "clip_name": "Hình 4.19c: Đổ bê tông cọc qua ống dẫn hướng đáy & Rút dần ống vách",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 18.552,
+          "end_sec": 26.104,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Hình 4.19d: Hoàn thiện đầu cọc sau khi rút hết ống vách",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 26.104,
+          "end_sec": 33.203,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "39bfd291-b83c-42a3-aa9e-2b0cae805197",
@@ -1724,25 +1724,25 @@
           "clip_name": "1. Siêu âm truyền qua (CSL) kiểm tra độ đồng nhất thân cọc",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 12.033,
           "camera_preset": "overview"
         },
         {
           "clip_name": "2. Thử biến dạng nhỏ PIT (Pile Integrity Test)",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 12.033,
+          "end_sec": 19.202,
           "camera_preset": "section"
         },
         {
           "clip_name": "3. Thử biến dạng lớn PDA (CAPWAP) & Nén tĩnh cọc / Hộp kích Osterberg",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 19.202,
+          "end_sec": 28.774,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 3 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "f2ea7f2d-f5ad-4067-949c-7e0c30b67bff",
@@ -1780,32 +1780,32 @@
           "clip_name": "Chế tạo, vận chuyển & móc cẩu cọc tại điểm chuẩn 0,21L",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 11.279,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Dựng đoạn cọc C1 vào giá búa & căn thẳng đứng bằng 2 máy kinh vĩ",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 11.279,
+          "end_sec": 19.249,
           "camera_preset": "section"
         },
         {
           "clip_name": "Đóng hạ đốt mũi C1 & hàn nối bản mã đối xứng (cách mặt đất ~0,5 m)",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 19.249,
+          "end_sec": 28.089,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đóng đạt độ chối thiết kế e & kiểm tra hiện tượng Chối giả tạo",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 28.089,
+          "end_sec": 35.71,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "a146cfad-1b25-4f3b-86cb-4b70c578c3f0",
@@ -1843,18 +1843,18 @@
           "clip_name": "Chế tạo, vận chuyển & cẩu lắp (0,21L)",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 8.492,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Hạ cọc (Đóng búa / Ép thủy lực / Búa rung) & Nối hàn",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 8.492,
+          "end_sec": 14.465,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 2 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "9c0d903f-7604-40ac-96af-a16a9b21160b",
@@ -1892,32 +1892,32 @@
           "clip_name": "Đúc chế tạo cọc trên sân bãi phẳng & bảo dưỡng đạt cường độ",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 12.881,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Xếp kho, Vận chuyển trên rơ-moóc kê đúng 2 điểm (0,21L)",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 12.881,
+          "end_sec": 20.769,
           "camera_preset": "section"
         },
         {
           "clip_name": "Cẩu dựng 2 móc (0,21L) vào giá & Căn 2 máy kinh vĩ vuông góc",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 20.769,
+          "end_sec": 30.863,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Hàn nối bản mã cách mặt đất ~50 cm & Kiểm tra đường hàn",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 30.863,
+          "end_sec": 40.458,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "0ab62a41-3046-49ac-aaa0-043cb61b16e0",
@@ -1955,32 +1955,32 @@
           "clip_name": "Đặt dầm sàn dàn ép & xếp đối trọng P_đt ≥ 1,2 × P_ep max",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 12.347,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Định vị đoạn cọc mũi C1 & tăng áp lực kích nhẹ giai đoạn dẫn hướng",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 12.347,
+          "end_sec": 19.852,
           "camera_preset": "section"
         },
         {
           "clip_name": "Ép tuần tự từng hành trình, ghi áp lực mỗi mét & hàn nối đốt cọc C2",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 19.852,
+          "end_sec": 28.124,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đạt lực ép thiết kế (P_ep min ≤ P_ep ≤ P_ep max) & giữ áp 5 giây nghiệm thu",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 28.124,
+          "end_sec": 38.59,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "21b8c8d4-a3b7-4dbb-8b96-bf9283778fc2",
@@ -2018,32 +2018,32 @@
           "clip_name": "Gia công mũi tăng cứng, hàn vòng nối & sơn phủ chống ăn mòn",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 10.733,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Dựng khung dẫn hướng định vị cọc thép trên mặt bằng / cầu tạm",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 10.733,
+          "end_sec": 18.262,
           "camera_preset": "section"
         },
         {
           "clip_name": "Hạ cọc xuyên tầng đất cứng, nối ống tại chỗ & đạt độ sâu chối",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 18.262,
+          "end_sec": 26.116,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Cắt cao độ đầu cọc, lắp cốt thép râu & đổ nút bê tông ngàm đài",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 26.116,
+          "end_sec": 33.412,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "709f56ea-ddf6-4bf9-aa54-f7c09ff173d8",
@@ -2081,25 +2081,25 @@
           "clip_name": "Kiểm tra ngàm kẹp thủy lực búa rung & định vị cọc tại tim",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 9.874,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Bật chế độ khởi động mềm qua tần số cộng hưởng & rung hạ cọc",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 9.874,
+          "end_sec": 17.82,
           "camera_preset": "section"
         },
         {
           "clip_name": "Đóng chốt / rung đạt cao độ cuối hoặc kết hợp búa đóng chốt đáy",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 17.82,
+          "end_sec": 25.023,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 3 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "ac8c18d1-5d1d-4878-9a04-4b7949276085",
@@ -2137,32 +2137,32 @@
           "clip_name": "Thi công tường dẫn hướng BTCT & trạm xử lý Bentonite tuần hoàn",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 11.987,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đào panel xen kẽ (Primary → Secondary) bằng Gầu ngoạm thủy lực",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 11.987,
+          "end_sec": 22.29,
           "camera_preset": "section"
         },
         {
           "clip_name": "Đặt thanh cữ khớp nối Stop-end & hạ lồng cốt thép tường Barrette",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 22.29,
+          "end_sec": 30.782,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đổ bê tông qua Hai ống Tremie song song & Rút dần thanh cừ Stop-end",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 30.782,
+          "end_sec": 39.344,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "84892669-6827-41a5-babc-a350882b225d",
@@ -2200,32 +2200,32 @@
           "clip_name": "Kiểm tra điều kiện đẩy bục đáy & giữ cột nước cân bằng trong hố vây",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 10.907,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đào ngập nước đạt cao độ đáy thiết kế & làm sạch bùn bằng gầu ngoạm/thổi khí",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 10.907,
+          "end_sec": 20.804,
           "camera_preset": "section"
         },
         {
           "clip_name": "Bố trí dàn sàn công tác & hệ nhiều ống Tremie đổ bê tông chống phân tầng",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 20.804,
+          "end_sec": 30.805,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Dưỡng hộ dưới nước đạt ≥ 70–100% cường độ rồi Bơm hút cạn hoàn toàn hố móng",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 30.805,
+          "end_sec": 41.77,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "658c34fb-e47b-4b40-91c5-1b4494e7e963",
@@ -2263,25 +2263,25 @@
           "clip_name": "Hiện trạng công trường đô thị & điều kiện địa chất",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 9.386,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Thi công kết cấu chắn giữ thẳng đứng",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 9.386,
+          "end_sec": 14.627,
           "camera_preset": "section"
         },
         {
           "clip_name": "Đào từng đợt & lắp hệ giằng chống / neo đất / bịt đáy",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 14.627,
+          "end_sec": 20.495,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 3 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "ffeaca89-dd70-45f2-be22-75a140e3fdee",
@@ -2319,25 +2319,25 @@
           "clip_name": "Phương pháp Top-Down: Hạ cột Kingpost & Tường vây Barrette",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 11.279,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đào đất qua lỗ mở sàn tầng trệt -> hầm B1 -> hầm B2 (chống đỡ bằng bản sàn BTCT)",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 11.279,
+          "end_sec": 21.211,
           "camera_preset": "section"
         },
         {
           "clip_name": "Nhận diện Sự cố Mục 5.3.5: Rò khớp cừ chảy cát, Trồi đáy & Lún nhà lân cận",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 21.211,
+          "end_sec": 30.098,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 3 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "4d4b0daf-79d4-463f-a848-b17ca695b189",
@@ -2375,32 +2375,32 @@
           "clip_name": "Đào tới tầng lắp neo & khoan lỗ xiên 15°–30° xuyên qua tường vây",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 10.292,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Thổi rửa lỗ, luồn bó cáp neo 3 vùng & bơm vữa tạo Bầu neo áp lực cao",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 10.292,
+          "end_sec": 20.189,
           "camera_preset": "section"
         },
         {
           "clip_name": "Lắp đặt dầm văng bản đệm & Kích thủy lực căng kéo thử tải 125%",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 20.189,
+          "end_sec": 29.668,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Khóa nêm neo ở lực thiết kế P0 & tiếp tục đào các tầng dưới",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 29.668,
+          "end_sec": 39.135,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "d2fca9e4-55de-40b6-92b7-4903cd71bd5c",
@@ -2438,32 +2438,32 @@
           "clip_name": "Đóng thử nghiệm & ép tĩnh/rung cừ thép Larsen có khung dẫn hướng",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 10.141,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đóng cột chống tạm H-Kingpost đỡ hệ thanh chống nhịp lớn",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 10.141,
+          "end_sec": 17.89,
           "camera_preset": "section"
         },
         {
           "clip_name": "Đào lớp đất đợt 1, lắp Văng biên (Wale) & Giằng chống H-Strut tầng 1",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 17.89,
+          "end_sec": 25.616,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đào đợt 2 sâu tới đáy, lắp tầng giằng chống 2 & quan trắc rò nước khớp",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 25.616,
+          "end_sec": 33.969,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "56a7b7e0-ae5a-4806-823d-0272c78f7cea",
@@ -2501,25 +2501,25 @@
           "clip_name": "Định vị trục móng, rào chắn an toàn & rãnh thoát nước mưa bề mặt",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 11.348,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Đào hố mở theo góc mái dốc 1:m hoặc Giật bậc thang (Benching)",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 11.348,
+          "end_sec": 19.341,
           "camera_preset": "section"
         },
         {
           "clip_name": "Đào rãnh thu nước chân mái dốc & Hố tụ bơm thoát nước",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 19.341,
+          "end_sec": 26.475,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 3 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "28956b97-fbe5-432a-970c-2f6c47e0fbe9",
@@ -2557,32 +2557,32 @@
           "clip_name": "Kiểm tra cọc ván BT DƯL, cẩu bằng đòn treo & dựng khung dẫn hướng 2 tầng",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 12.381,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Lắp đầu nối ống xói, kiểm tra bép phun mũi & kẹp búa rung có đệm đầu",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 12.381,
+          "end_sec": 21.361,
           "camera_preset": "section"
         },
         {
           "clip_name": "Hạ cừ bằng rung kết hợp xói nước & chốt cao độ bằng rung thuần",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 21.361,
+          "end_sec": 30.085,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Làm sạch rãnh khóa mạch & bơm vữa xi măng chống thấm mối nối",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 30.085,
+          "end_sec": 37.753,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "733ad8a0-19ef-4f85-b968-caaf75ef4524",
@@ -2620,32 +2620,32 @@
           "clip_name": "Tuần 1–2: Khảo sát số GIS/Drone & kiểm tra xung đột BIM",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 11.046,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Tuần 3–8: Thi công tường vây & cọc khoan nhồi (BIM 4D)",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 11.046,
+          "end_sec": 17.901,
           "camera_preset": "section"
         },
         {
           "clip_name": "Tuần 9–14: Đào đất phân tầng & theo dõi chuyển vị ngang/piezometer",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 17.901,
+          "end_sec": 26.3,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Tuần 15–16: Hoàn thiện bản sao số Digital Twin & bàn giao DMS",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 26.3,
+          "end_sec": 34.699,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "ebc02c9f-013c-4d11-aa40-7228597f34e7",
@@ -2683,25 +2683,25 @@
           "clip_name": "Bố trí mạng cảm biến IoT tại các vị trí xung yếu nền móng",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 12.114,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Truyền dữ liệu LoRaWAN & Cơ chế Cảnh báo Sớm 3 cấp (Vàng/Cam/Đỏ)",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 12.114,
+          "end_sec": 20.943,
           "camera_preset": "section"
         },
         {
           "clip_name": "Liên kết hồ sơ số DMS – GIS – BIM cho truy xuất pháp lý vòng đời công trình",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 20.943,
+          "end_sec": 31.479,
           "camera_preset": "overview"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 3 giai đoạn + phụ đề VTT/SRT."
     },
     {
       "simulation_id": "b4ff1e82-91b1-42c5-9a5b-4be9335a009c",
@@ -2739,32 +2739,32 @@
           "clip_name": "Initial Phase: Khai báo địa tầng, MNN & Khởi tạo ứng suất bản thân (K0)",
           "stage_index": 1,
           "start_sec": 0.0,
-          "end_sec": 1.5,
+          "end_sec": 13.786,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Phase 1–2: Kích hoạt tường vây, tải trọng nhà kế cận & đào đợt 1",
           "stage_index": 2,
-          "start_sec": 1.5,
-          "end_sec": 3.0,
+          "start_sec": 13.786,
+          "end_sec": 22.197,
           "camera_preset": "section"
         },
         {
           "clip_name": "Phase 3–4: Kích hoạt Strut / Neo & đào phân tầng tới đáy hố",
           "stage_index": 3,
-          "start_sec": 3.0,
-          "end_sec": 4.5,
+          "start_sec": 22.197,
+          "end_sec": 30.689,
           "camera_preset": "overview"
         },
         {
           "clip_name": "Phase 5: Kiểm tra Hệ số ổn định tổng thể (Phi–c reduction)",
           "stage_index": 4,
-          "start_sec": 4.5,
-          "end_sec": 6.0,
+          "start_sec": 30.689,
+          "end_sec": 38.485,
           "camera_preset": "section"
         }
       ],
-      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+      "audit_notes": "Video Blender 960x540 @ 24fps + Thuyết minh Piper tiếng Việt 4 giai đoạn + phụ đề VTT/SRT."
     }
   ]
 }

@@ -1,11 +1,11 @@
 1
-00:00:00,000 --> 00:00:02,500
-Giai đoạn 1: Kiểm tra ngàm kẹp thủy lực búa rung & định vị cọc tại tim — Kẹp cứng đầu cọc tránh trượt dập đầu hoặc tuột cọc khi búa rung tần số cao
+00:00:00,000 --> 00:00:09,874
+Bước 1: Kiểm tra ngàm kẹp thủy lực búa rung & định vị cọc tại tim — Kẹp cứng đầu cọc tránh trượt dập đầu hoặc tuột cọc khi búa rung tần số cao
 
 2
-00:00:02,500 --> 00:00:05,000
-Giai đoạn 2: Bật chế độ khởi động mềm qua tần số cộng hưởng & rung hạ cọc — Triệt tiêu ma sát dính bám dọc thân cọc bằng dao động dọc trục tần số cao
+00:00:09,874 --> 00:00:17,820
+Bước 2: Bật chế độ khởi động mềm qua tần số cộng hưởng & rung hạ cọc — Triệt tiêu ma sát dính bám dọc thân cọc bằng dao động dọc trục tần số cao
 
 3
-00:00:05,000 --> 00:00:07,500
-Giai đoạn 3: Đóng chốt / rung đạt cao độ cuối hoặc kết hợp búa đóng chốt đáy — Khôi phục chặt lại nền cát xung quanh mũi cọc đảm bảo sức kháng mũi thiết kế
+00:00:17,820 --> 00:00:25,023
+Bước 3: Đóng chốt / rung đạt cao độ cuối hoặc kết hợp búa đóng chốt đáy — Khôi phục chặt lại nền cát xung quanh mũi cọc đảm bảo sức kháng mũi thiết kế

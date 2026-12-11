@@ -1,4 +1,4 @@
-[0.0s - 2.5s] Giai đoạn 1: Gia công mũi tăng cứng, hàn vòng nối & sơn phủ chống ăn mòn. Bảo vệ đầu mũi không bị móp méo khi xuyên tầng sỏi sạn và tăng tuổi thọ vùng dao động nước
-[2.5s - 5.0s] Giai đoạn 2: Dựng khung dẫn hướng định vị cọc thép trên mặt bằng / cầu tạm. Cố định vị trí chính xác và bảo đảm hướng thẳng đứng hoặc cọc xiên theo thiết kế cầu cảng
-[5.0s - 7.5s] Giai đoạn 3: Hạ cọc xuyên tầng đất cứng, nối ống tại chỗ & đạt độ sâu chối. Đưa mũi cọc thép ngàm sâu vào lớp cát cuội sỏi hoặc tầng đá chịu lực
-[7.5s - 10.0s] Giai đoạn 4: Cắt cao độ đầu cọc, lắp cốt thép râu & đổ nút bê tông ngàm đài. Liên kết ngàm chặt cọc thép với bản đài BTCT phía trên
+[0.00s - 10.73s] Bước 1: Gia công mũi tăng cứng, hàn vòng nối & sơn phủ chống ăn mòn — Bảo vệ đầu mũi không bị móp méo khi xuyên tầng sỏi sạn và tăng tuổi thọ vùng dao động nước
+[10.73s - 18.26s] Bước 2: Dựng khung dẫn hướng định vị cọc thép trên mặt bằng / cầu tạm — Cố định vị trí chính xác và bảo đảm hướng thẳng đứng hoặc cọc xiên theo thiết kế cầu cảng
+[18.26s - 26.12s] Bước 3: Hạ cọc xuyên tầng đất cứng, nối ống tại chỗ & đạt độ sâu chối — Đưa mũi cọc thép ngàm sâu vào lớp cát cuội sỏi hoặc tầng đá chịu lực
+[26.12s - 33.41s] Bước 4: Cắt cao độ đầu cọc, lắp cốt thép râu & đổ nút bê tông ngàm đài — Liên kết ngàm chặt cọc thép với bản đài BTCT phía trên

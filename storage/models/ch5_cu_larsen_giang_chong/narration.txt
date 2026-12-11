@@ -1,4 +1,4 @@
-[0.0s - 2.5s] Giai đoạn 1: Đóng thử nghiệm & ép tĩnh/rung cừ thép Larsen có khung dẫn hướng. Khóa kín chu vi hố đào cắt dòng nước ngầm và chống trượt sập thành đất
-[2.5s - 5.0s] Giai đoạn 2: Đóng cột chống tạm H-Kingpost đỡ hệ thanh chống nhịp lớn. Chống oằn võng các thanh giằng ngang dài và làm gối đỡ cho tầng sàn/dầm văng
-[5.0s - 7.5s] Giai đoạn 3: Đào lớp đất đợt 1, lắp Văng biên (Wale) & Giằng chống H-Strut tầng 1. Tiếp nhận lực xô ngang đất–nước ngay từ giai đoạn đầu giảm chuyển vị đỉnh cừ
-[7.5s - 10.0s] Giai đoạn 4: Đào đợt 2 sâu tới đáy, lắp tầng giằng chống 2 & quan trắc rò nước khớp. Khống chế chuyển vị bụng tường vây đạt ngưỡng an toàn nhà dân xung quanh
+[0.00s - 10.14s] Bước 1: Đóng thử nghiệm & ép tĩnh/rung cừ thép Larsen có khung dẫn hướng — Khóa kín chu vi hố đào cắt dòng nước ngầm và chống trượt sập thành đất
+[10.14s - 17.89s] Bước 2: Đóng cột chống tạm H-Kingpost đỡ hệ thanh chống nhịp lớn — Chống oằn võng các thanh giằng ngang dài và làm gối đỡ cho tầng sàn/dầm văng
+[17.89s - 25.62s] Bước 3: Đào lớp đất đợt 1, lắp Văng biên (Wale) & Giằng chống H-Strut tầng 1 — Tiếp nhận lực xô ngang đất–nước ngay từ giai đoạn đầu giảm chuyển vị đỉnh cừ
+[25.62s - 33.97s] Bước 4: Đào đợt 2 sâu tới đáy, lắp tầng giằng chống 2 & quan trắc rò nước khớp — Khống chế chuyển vị bụng tường vây đạt ngưỡng an toàn nhà dân xung quanh

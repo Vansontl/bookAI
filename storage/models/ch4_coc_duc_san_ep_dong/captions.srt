@@ -1,7 +1,7 @@
 1
-00:00:00,000 --> 00:00:02,500
-Giai đoạn 1: Cẩu dựng đoạn cọc mũi & Kiểm tra độ thẳng đứng — Định vị cọc theo tim móng, kiểm tra sai lệch hai phương vuông góc bằng máy kinh vĩ.
+00:00:00,000 --> 00:00:08,492
+Bước 1: Chế tạo, vận chuyển & cẩu lắp (0,21L) — Tránh nứt gãy cọc trước khi hạ
 
 2
-00:00:02,500 --> 00:00:05,000
-Giai đoạn 2: Hàn nối bản mã & Hạ cọc đạt độ chối / lực ép thiết kế — Nối tiếp các đốt cọc đảm bảo đồng trục và đạt độ chối hoặc P_ep max.
+00:00:08,492 --> 00:00:14,465
+Bước 2: Hạ cọc (Đóng búa / Ép thủy lực / Búa rung) & Nối hàn — Đưa cọc tới độ sâu và độ chối / lực ép thiết kế

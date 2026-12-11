@@ -1,4 +1,4 @@
-[0.0s - 2.5s] Giai đoạn 1: Đúc chế tạo cọc trên sân bãi phẳng & bảo dưỡng đạt cường độ. Đảm bảo kích thước hình học, bê tông mác thiết kế và độ thẳng trục cọc
-[2.5s - 5.0s] Giai đoạn 2: Xếp kho, Vận chuyển trên rơ-moóc kê đúng 2 điểm (0,21L). Triệt tiêu mô-men uốn vượt khả năng kháng nứt của cọc đúc sẵn
-[5.0s - 7.5s] Giai đoạn 3: Cẩu dựng 2 móc (0,21L) vào giá & Căn 2 máy kinh vĩ vuông góc. Đưa cọc vào tim hố thẳng đứng chuẩn ±0,5–1% trước khi hạ đoạn C1
-[7.5s - 10.0s] Giai đoạn 4: Hàn nối bản mã cách mặt đất ~50 cm & Kiểm tra đường hàn. Truyền trọn lực dọc & mô-men giữa đoạn cọc dưới (C1) và đoạn trên (C2)
+[0.00s - 12.88s] Bước 1: Đúc chế tạo cọc trên sân bãi phẳng & bảo dưỡng đạt cường độ — Đảm bảo kích thước hình học, bê tông mác thiết kế và độ thẳng trục cọc
+[12.88s - 20.77s] Bước 2: Xếp kho, Vận chuyển trên rơ-moóc kê đúng 2 điểm (0,21L) — Triệt tiêu mô-men uốn vượt khả năng kháng nứt của cọc đúc sẵn
+[20.77s - 30.86s] Bước 3: Cẩu dựng 2 móc (0,21L) vào giá & Căn 2 máy kinh vĩ vuông góc — Đưa cọc vào tim hố thẳng đứng chuẩn ±0,5–1% trước khi hạ đoạn C1
+[30.86s - 40.46s] Bước 4: Hàn nối bản mã cách mặt đất ~50 cm & Kiểm tra đường hàn — Truyền trọn lực dọc & mô-men giữa đoạn cọc dưới (C1) và đoạn trên (C2)
