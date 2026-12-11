@@ -45,18 +45,21 @@ def test_classroom_seeded_lessons_across_all_6_chapters_and_rbac():
     r_list = client.get("/api/v1/classroom/lessons", headers=st_hdr, params={"book_id": "cong-nghe-xu-ly-nen-mong"})
     assert r_list.status_code == 200, r_list.text
     items = r_list.json()["items"]
+    assert len(items) >= 18
     chapters_covered = {it["chapter_number"] for it in items if it.get("chapter_number")}
-    assert {1, 2, 3, 4, 5, 6}.issubset(chapters_covered)
+    assert chapters_covered == {1, 2, 3, 4, 5, 6}
 
-    # Check Flagship Ch.4 lesson timeline synchronization events
+    # Check Flagship Ch.4 lesson timeline synchronization events & book excerpts
     r_ch4 = client.get("/api/v1/classroom/lessons/ch4-coc-khoan-nhoi-v3", headers=st_hdr)
     assert r_ch4.status_code == 200, r_ch4.text
     ch4 = r_ch4.json()
     assert len(ch4["segments"]) >= 6
+    assert any(s.get("book_excerpt") for s in ch4["segments"])
     assert any(ev["event_type"] == "SET_SIMULATION_STAGE" for ev in ch4["events"])
+    assert any(ev["event_type"] == "HIGHLIGHT_TEXT" for ev in ch4["events"])
     assert any(ev["event_type"] == "ASK_QUESTION" for ev in ch4["events"])
 
-    # Draft creation by admin must stay hidden from students
+    # Draft creation by admin must stay hidden from students and be cleaned up cleanly
     slug = f"draft-lesson-{os.getpid()}"
     r_cr = client.post(
         "/api/v1/classroom/lessons",
@@ -78,28 +81,34 @@ def test_classroom_seeded_lessons_across_all_6_chapters_and_rbac():
     )
     assert r_cr.status_code == 201, r_cr.text
     lid = r_cr.json()["id"]
+    try:
+        # Student cannot access unpublished lesson (403)
+        assert client.get(f"/api/v1/classroom/lessons/{lid}", headers=st_hdr).status_code == 403
+        # Educator CAN render single segment cleanly
+        r_seg = client.post(
+            f"/api/v1/classroom/lessons/{lid}/render-segment",
+            headers=adm_hdr,
+            json={"segment_id": r_cr.json()["segments"][0]["id"], "mode": "viseme"},
+        )
+        assert r_seg.status_code == 200 and r_seg.json()["mode"] == "viseme_bank"
 
-    # Student cannot access unpublished lesson (403)
-    assert client.get(f"/api/v1/classroom/lessons/{lid}", headers=st_hdr).status_code == 403
-    # Educator CAN render single segment cleanly
-    r_seg = client.post(
-        f"/api/v1/classroom/lessons/{lid}/render-segment",
-        headers=adm_hdr,
-        json={"segment_id": r_cr.json()["segments"][0]["id"], "mode": "viseme"},
-    )
-    assert r_seg.status_code == 200 and r_seg.json()["mode"] == "viseme_bank"
+        # Learner progress tracking
+        r_prog = client.post(
+            f"/api/v1/classroom/sessions/ch4-coc-khoan-nhoi-v3/progress",
+            headers=st_hdr,
+            json={"current_segment_index": 2, "current_time_sec": 30.0},
+        )
+        assert r_prog.status_code == 200 and r_prog.json()["saved"] is True
 
-    # Learner progress tracking
-    r_prog = client.post(
-        f"/api/v1/classroom/sessions/ch4-coc-khoan-nhoi-v3/progress",
-        headers=st_hdr,
-        json={"current_segment_index": 2, "current_time_sec": 30.0},
-    )
-    assert r_prog.status_code == 200 and r_prog.json()["saved"] is True
-
-    # SimulationManifest table covers all 45 simulations
-    r_mf = client.get("/api/v1/classroom/simulations/manifests", headers=adm_hdr)
-    assert r_mf.status_code == 200 and r_mf.json()["total"] >= 45
+        # SimulationManifest table covers all 45 simulations
+        r_mf = client.get("/api/v1/classroom/simulations/manifests", headers=adm_hdr)
+        assert r_mf.status_code == 200 and r_mf.json()["total"] >= 45
+    finally:
+        from services.api.app.database import SessionLocal
+        from services.api.app.models import SmartLesson
+        with SessionLocal() as db:
+            db.query(SmartLesson).filter(SmartLesson.id == lid).delete()
+            db.commit()
 
 
 def test_all_videos_on_disk_have_voice_audio_and_vtt():

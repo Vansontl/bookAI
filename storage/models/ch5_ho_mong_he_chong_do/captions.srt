@@ -1,11 +1,15 @@
 1
-00:00:00,000 --> 00:00:09,386
-Bước 1: Hiện trạng công trường đô thị & điều kiện địa chất — Nhận diện đất yếu, mực nước ngầm (2,5 m) và công trình lân cận
+00:00:00,000 --> 00:00:09,150
+Mục 5.1–5.2: Bài toán bảo vệ hố móng sâu đô thị & công trình lân cận.
 
 2
-00:00:09,386 --> 00:00:14,627
-Bước 2: Thi công kết cấu chắn giữ thẳng đứng — Ngăn sạt thành đất và chặn dòng thấm ngầm vào hố
+00:00:09,150 --> 00:00:18,126
+Thi công tường cừ thép Larsen / Tường vây trước khi đào đất.
 
 3
-00:00:14,627 --> 00:00:20,495
-Bước 3: Đào từng đợt & lắp hệ giằng chống / neo đất / bịt đáy — Khống chế chuyển vị thành hố và chống đẩy bục đáy
+00:00:18,126 --> 00:00:25,906
+Đào hố móng phân tầng kết hợp lắp hệ giằng chống & 2 tầng neo đất dự ứng lực.
+
+4
+00:00:25,906 --> 00:00:33,768
+Quan trắc mực nước ngầm, chuyển vị tường vây & hoàn thiện đáy móng.

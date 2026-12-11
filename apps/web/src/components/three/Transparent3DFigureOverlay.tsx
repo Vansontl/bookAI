@@ -17,7 +17,7 @@ import {
   Wrench,
   X,
 } from "lucide-react";
-import { getAuthToken } from "../../lib/api";
+import { getAuthToken, withMediaToken } from "../../lib/api";
 
 export interface Figure3DTarget {
   title: string;
@@ -80,7 +80,7 @@ const FloatingGlbModel: React.FC<{ url: string; animateFloat: boolean; wireframe
   animateFloat,
   wireframe,
 }) => {
-  const gltf = useGLTF(url);
+  const gltf = useGLTF(withMediaToken(url));
   const groupRef = useRef<THREE.Group>(null);
 
   const normalized = useMemo(() => {

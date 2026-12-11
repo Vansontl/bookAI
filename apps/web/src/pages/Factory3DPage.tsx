@@ -12,7 +12,7 @@ import {
   StopCircle,
   Terminal,
 } from "lucide-react";
-import { apiFetch } from "../lib/api";
+import { apiFetch, withMediaToken } from "../lib/api";
 import { useApp } from "../context/AppContext";
 
 export const Factory3DPage: React.FC = () => {
@@ -254,12 +254,12 @@ export const Factory3DPage: React.FC = () => {
                           </button>
                         )}
                         {j.outputs?.video_url && (
-                          <a href={j.outputs.video_url} target="_blank" rel="noreferrer" className="text-sky-700 font-bold hover:underline flex items-center gap-1">
+                          <a href={withMediaToken(j.outputs.video_url)} target="_blank" rel="noreferrer" className="text-sky-700 font-bold hover:underline flex items-center gap-1">
                             <Film className="h-3 w-3" /> Tải MP4
                           </a>
                         )}
                         {j.outputs?.glb_url && (
-                          <a href={j.outputs.glb_url} download className="text-indigo-700 font-bold hover:underline flex items-center gap-1">
+                          <a href={withMediaToken(j.outputs.glb_url)} download className="text-indigo-700 font-bold hover:underline flex items-center gap-1">
                             <Box className="h-3 w-3" /> Tải GLB
                           </a>
                         )}
@@ -267,9 +267,9 @@ export const Factory3DPage: React.FC = () => {
 
                       {j.outputs?.video_url && (
                         <video controls className="w-full max-h-60 rounded-lg border border-slate-200 mt-2 bg-black">
-                          <source src={j.outputs.video_url} type="video/mp4" />
+                          <source src={withMediaToken(j.outputs.video_url)} type="video/mp4" />
                           {j.outputs?.captions_vtt_url && (
-                            <track label="Tiếng Việt" kind="subtitles" srcLang="vi" src={j.outputs.captions_vtt_url} default />
+                            <track label="Tiếng Việt" kind="subtitles" srcLang="vi" src={withMediaToken(j.outputs.captions_vtt_url)} default />
                           )}
                         </video>
                       )}

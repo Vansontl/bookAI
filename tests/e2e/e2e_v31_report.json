@@ -1,0 +1,57 @@
+{
+  "results": [
+    {
+      "check": "Lazy chunk optimization: homepage loads zero Three/PDF/ECharts chunks upfront",
+      "status": "PASS",
+      "detail": "home_ms=1182.3, js_kb=233, files=['index-CbPOXPXg.js', 'vendor_react-B9y0kKB7.js']"
+    },
+    {
+      "check": "Avatar size controls (S/M/L) & immediate stop in Reader Listen mode",
+      "status": "PASS",
+      "detail": "s=sm, l=lg, stopped=True"
+    },
+    {
+      "check": "Demo 2: AI Q&A & Oral Viva with TLU AI Tutor Minh Anh",
+      "status": "PASS",
+      "detail": "qa=True, viva=True"
+    },
+    {
+      "check": "Smart Classroom expands to >=18 lessons with verified timeline page/excerpt/stage/avatar sync",
+      "status": "PASS",
+      "detail": "lessons=18, pages=[Mở Trang PDF 184->Mở Trang PDF 188->Mở Trang PDF 192->Mở Trang PDF 195], hidden_restore=True"
+    },
+    {
+      "check": "Demo 4: Virtual Lab plays newly rendered Full HD Ch.1/2/3/5/6 Blender videos",
+      "status": "PASS",
+      "detail": "ok=True"
+    },
+    {
+      "check": "Responsive Zero-Overflow across iPhone (390x844), Android (412x915) & Tablet (768x1024)",
+      "status": "PASS",
+      "detail": "{\"iphone\": {\"home\": true, \"classroom\": true, \"lab\": true, \"reader\": true}, \"android\": {\"home\": true, \"classroom\": true, \"lab\": true, \"reader\": true}, \"tablet\": {\"home\": true, \"classroom\": true, \"lab\": true, \"reader\": true}}"
+    }
+  ],
+  "perf_metrics": {
+    "home_desktop": {
+      "load_ms": 1182.3,
+      "count": 2,
+      "total_transfer_kb": 233,
+      "names": [
+        "index-CbPOXPXg.js",
+        "vendor_react-B9y0kKB7.js"
+      ]
+    }
+  },
+  "demos": {
+    "demo1_reader_with_avatar": "D:\\AI_nenmong\\TLU-SmartBook-Studio\\test-results\\v31_evidence\\demo1_reader_with_avatar.mp4",
+    "demo2_qa_avatar_lipsync": "D:\\AI_nenmong\\TLU-SmartBook-Studio\\test-results\\v31_evidence\\demo2_qa_avatar_lipsync.mp4",
+    "demo3_smart_classroom_ch4": "D:\\AI_nenmong\\TLU-SmartBook-Studio\\test-results\\v31_evidence\\demo3_smart_classroom_ch4.mp4",
+    "demo3_ch4_full_lecture_asset": "storage/videos/ch4_coc_khoan_nhoi_lecture.mp4",
+    "demo4_blender_multichapter_hd": "D:\\AI_nenmong\\TLU-SmartBook-Studio\\test-results\\v31_evidence\\demo4_blender_multichapter_hd.mp4",
+    "demo5_mobile_walkthrough": "D:\\AI_nenmong\\TLU-SmartBook-Studio\\test-results\\v31_evidence\\demo5_mobile_walkthrough.mp4"
+  },
+  "unexpected_console_errors": [],
+  "page_errors": [],
+  "server_500s": [],
+  "all_passed": true
+}

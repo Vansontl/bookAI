@@ -14,7 +14,13 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from ..auth import require_roles
+from ..auth import (
+    get_user_role_assignments,
+    has_scoped_book_role,
+    has_system_admin_scope,
+    require_book_editor,
+    require_roles,
+)
 from ..config import ROOT_DIR, settings
 from ..database import get_db
 from ..models import (
@@ -28,6 +34,8 @@ from ..models import (
     Page,
     Resource,
     ReviewQuestion,
+    Role,
+    RoleAssignment,
     Section,
     Simulation,
     SmartLesson,
@@ -52,18 +60,42 @@ class CreateBookBody(BaseModel):
     description: str | None = None
     access_scope: str = "authenticated"
     version_label: str = "v1.0"
+    organization_id: str | None = None
+    academic_unit_id: str | None = None
+    department_id: str | None = None
 
 
 @router.post("/studio/books", status_code=201)
 def create_book(
     body: CreateBookBody,
-    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin")),
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin", "unit_admin")),
     db: Session = Depends(get_db),
 ):
     user, _ = ctx
     slug = re.sub(r"[^a-z0-9\-]", "-", body.slug.lower()).strip("-")
     if db.query(Book).filter(Book.slug == slug).first():
         raise HTTPException(status_code=400, detail="Mã slug giáo trình đã tồn tại.")
+
+    assignments = get_user_role_assignments(db, user.id)
+    is_sys = has_system_admin_scope(db, user)
+    unit_id = body.academic_unit_id
+    dept_id = body.department_id
+    org_id = body.organization_id
+    if not is_sys:
+        allowed_units = {sid for _, st, sid in assignments if st in {"academic_unit", "unit"}}
+        if unit_id and allowed_units and unit_id not in allowed_units:
+            raise HTTPException(status_code=403, detail="Bạn không có quyền tạo giáo trình cho đơn vị khác.")
+        if not unit_id and allowed_units:
+            unit_id = next(iter(allowed_units))
+        if not org_id:
+            allowed_orgs = {sid for _, st, sid in assignments if st == "organization"}
+            if allowed_orgs:
+                org_id = next(iter(allowed_orgs))
+        if not dept_id:
+            allowed_depts = {sid for _, st, sid in assignments if st == "department"}
+            if allowed_depts:
+                dept_id = next(iter(allowed_depts))
+
     book = Book(
         slug=slug,
         title=body.title,
@@ -73,12 +105,21 @@ def create_book(
         authors_json=body.authors,
         description=body.description,
         access_scope=body.access_scope,
+        organization_id=org_id,
+        academic_unit_id=unit_id,
+        department_id=dept_id,
         status="draft",
     )
     db.add(book)
     db.flush()
     ver = BookVersion(book_id=book.id, version_label=body.version_label, status="draft", is_current=True)
     db.add(ver)
+    db.flush()
+    ver.storage_dir = f"storage/pdf/{book.id}/{ver.id}"
+    # Grant creator scoped 'book' ownership so they can manage their created textbook regardless of hierarchy gaps
+    author_role = db.query(Role).filter(Role.name.in_(["author", "lecturer", "editor"])).first()
+    if author_role:
+        db.add(RoleAssignment(user_id=user.id, role_id=author_role.id, scope_type="book", scope_id=book.id))
     db.add(AuditLog(actor_user_id=user.id, action="create_book", entity_type="book", entity_id=book.id))
     db.commit()
     return {"book_id": book.id, "slug": book.slug, "version_id": ver.id}
@@ -90,18 +131,23 @@ async def ingest_book_document(
     file: UploadFile = File(...),
     chapter_number: int = Form(1),
     chapter_title: str = Form("Chương 1"),
-    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin")),
+    version_id: str | None = Form(None),
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin", "unit_admin")),
     db: Session = Depends(get_db),
 ):
-    """Ingest a PDF or DOCX textbook/document into an existing book version without modifying core code."""
-    user, _ = ctx
+    """Ingest a PDF or DOCX textbook/document into a mutable book version with immutable hash-isolated paths."""
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
-    if not book:
-        raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
+    user = require_book_editor(db, ctx, book, allowed_roles=("lecturer", "author", "editor", "system_admin", "unit_admin"))
+    if version_id:
+        ver = db.query(BookVersion).filter(BookVersion.id == version_id, BookVersion.book_id == book.id).first()
+    else:
+        # Target an active draft if one exists, otherwise inspect current version (rejects 409 if published)
+        ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.status.in_(["draft", "revision_required"])).order_by(BookVersion.created_at.desc()).first()
+        if not ver:
+            ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     if not ver:
         raise HTTPException(status_code=404, detail="Không tìm thấy phiên bản giáo trình.")
-    if ver.status in {"approved", "published"}:
+    if ver.status in {"approved", "published", "archived"}:
         raise HTTPException(
             status_code=409,
             detail="Phiên bản đã phê duyệt/xuất bản là bất biến. Hãy tạo phiên bản mới (/studio/books/{book_id}/versions) để cập nhật.",
@@ -115,16 +161,19 @@ async def ingest_book_document(
     if ext not in {".pdf", ".docx"}:
         raise HTTPException(status_code=400, detail="Chỉ hỗ trợ tệp .pdf hoặc .docx.")
 
-    orig_dir = settings.storage_path / "originals" / book.slug
-    pdf_dir = settings.storage_path / "pdf" / book.slug
-    img_dir = settings.storage_path / "images" / book.slug
+    sha = hashlib.sha256(raw).hexdigest()
+    orig_dir = settings.storage_path / "originals" / book.id / ver.id
+    pdf_dir = settings.storage_path / "pdf" / book.id / ver.id
+    img_dir = settings.storage_path / "images" / book.id / ver.id
     orig_dir.mkdir(parents=True, exist_ok=True)
     pdf_dir.mkdir(parents=True, exist_ok=True)
     img_dir.mkdir(parents=True, exist_ok=True)
 
-    saved_src = orig_dir / orig_name
-    saved_src.write_bytes(raw)
-    sha = hashlib.sha256(raw).hexdigest()
+    saved_src = orig_dir / f"{sha[:12]}_{orig_name}"
+    if not saved_src.exists():
+        saved_src.write_bytes(raw)
+    ver.storage_dir = str(pdf_dir.relative_to(ROOT_DIR))
+    ver.source_bundle_sha256 = sha
 
     db.add(
         SourceFile(
@@ -140,7 +189,7 @@ async def ingest_book_document(
         )
     )
 
-    pdf_path = pdf_dir / f"{book.slug}.pdf"
+    pdf_path = pdf_dir / f"{book.slug}_{ver.id[:8]}.pdf"
     docx_analysis = None
     if ext == ".docx":
         # Convert DOCX to PDF via MS Word COM if available
@@ -281,31 +330,144 @@ async def ingest_book_document(
     }
 
 
+ALLOWED_REVIEW_TRANSITIONS: dict[str, set[str]] = {
+    "draft": {"pending_review", "generating", "archived"},
+    "generating": {"pending_review", "revision_required", "draft"},
+    "pending_review": {"revision_required", "approved", "archived"},
+    "revision_required": {"pending_review", "draft", "archived"},
+    "approved": {"published", "revision_required", "archived"},
+    "published": {"archived"},
+    "archived": {"draft", "approved", "published"},
+}
+
+
+def _resolve_review_target_book(db: Session, target_type: str, obj: Any) -> Book | None:
+    if target_type == "book_version":
+        return db.query(Book).filter(Book.id == obj.book_id).first()
+    if target_type in {"hotspot", "simulation", "smart_lesson"}:
+        return db.query(Book).filter(Book.id == obj.book_id).first() if getattr(obj, "book_id", None) else None
+    if target_type == "resource":
+        if getattr(obj, "book_id", None):
+            return db.query(Book).filter(Book.id == obj.book_id).first()
+        from ..models import ResourceLink
+        lk = db.query(ResourceLink).filter(ResourceLink.resource_id == obj.id).first()
+        if lk:
+            bv = db.query(BookVersion).filter(BookVersion.id == lk.book_version_id).first()
+            if bv:
+                return db.query(Book).filter(Book.id == bv.book_id).first()
+        return None
+    if target_type == "review_question":
+        bv = db.query(BookVersion).filter(BookVersion.id == obj.book_version_id).first()
+        return db.query(Book).filter(Book.id == bv.book_id).first() if bv else None
+    return None
+
+
 class NewVersionBody(BaseModel):
     version_label: str
+
+
+@router.get("/studio/books/{book_id}/versions")
+def list_book_versions(
+    book_id: str,
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "reviewer", "system_admin", "unit_admin")),
+    db: Session = Depends(get_db),
+):
+    book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
+    require_book_editor(db, ctx, book, allowed_roles=("lecturer", "author", "editor", "reviewer", "system_admin", "unit_admin"))
+    vers = db.query(BookVersion).filter(BookVersion.book_id == book.id).order_by(BookVersion.created_at.desc()).all()
+    return {
+        "book_id": book.id,
+        "items": [
+            {
+                "id": v.id,
+                "version_label": v.version_label,
+                "status": v.status,
+                "is_current": v.is_current,
+                "parent_version_id": v.parent_version_id,
+                "rollback_from_version_id": v.rollback_from_version_id,
+                "storage_dir": v.storage_dir,
+                "approved_pdf_path": v.approved_pdf_path,
+                "approved_pdf_sha256": v.approved_pdf_sha256,
+                "total_pdf_pages": v.total_pdf_pages,
+                "created_at": v.created_at.isoformat() if v.created_at else None,
+            }
+            for v in vers
+        ],
+    }
 
 
 @router.post("/studio/books/{book_id}/versions", status_code=201)
 def create_book_version(
     book_id: str,
     body: NewVersionBody,
-    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin")),
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin", "unit_admin")),
     db: Session = Depends(get_db),
 ):
-    """Create a new mutable draft version while keeping previously published versions immutable."""
-    user, _ = ctx
+    """Create a new mutable draft version while keeping active published versions intact and immutable."""
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
-    if not book:
-        raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    existing = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.version_label == body.version_label.strip()).first()
+    user = require_book_editor(db, ctx, book, allowed_roles=("lecturer", "author", "editor", "system_admin", "unit_admin"))
+    label = body.version_label.strip()
+    existing = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.version_label == label).first()
     if existing:
         raise HTTPException(status_code=400, detail="Nhãn phiên bản đã tồn tại.")
-    db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).update({"is_current": False})
-    nv = BookVersion(book_id=book.id, version_label=body.version_label.strip(), status="draft", is_current=True)
+    prev_current = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
+    keep_published_current = prev_current is not None and prev_current.status == "published"
+    if not keep_published_current:
+        db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).update({"is_current": False})
+    nv = BookVersion(
+        book_id=book.id,
+        version_label=label,
+        status="draft",
+        is_current=not keep_published_current,
+        parent_version_id=prev_current.id if prev_current else None,
+    )
     db.add(nv)
-    db.add(AuditLog(actor_user_id=user.id, action="create_book_version", entity_type="book_version", entity_id=nv.id, details_json={"version_label": nv.version_label}))
+    db.flush()
+    nv.storage_dir = f"storage/pdf/{book.id}/{nv.id}"
+    db.add(AuditLog(actor_user_id=user.id, action="create_book_version", entity_type="book_version", entity_id=nv.id, details_json={"version_label": nv.version_label, "parent_version_id": nv.parent_version_id}))
     db.commit()
-    return {"book_id": book.id, "version_id": nv.id, "version_label": nv.version_label, "status": nv.status}
+    return {"book_id": book.id, "version_id": nv.id, "version_label": nv.version_label, "status": nv.status, "is_current": nv.is_current, "storage_dir": nv.storage_dir}
+
+
+@router.post("/studio/books/{book_id}/versions/{version_id}/rollback")
+def rollback_book_version(
+    book_id: str,
+    version_id: str,
+    ctx: tuple[User, list[str]] = Depends(require_roles("reviewer", "lecturer", "system_admin", "unit_admin")),
+    db: Session = Depends(get_db),
+):
+    """Roll back the active serving BookVersion to an immutable previously approved/published/archived snapshot."""
+    book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
+    user = require_book_editor(db, ctx, book, allowed_roles=("reviewer", "lecturer", "system_admin", "unit_admin"))
+    target = db.query(BookVersion).filter(BookVersion.id == version_id, BookVersion.book_id == book.id).first()
+    if not target:
+        raise HTTPException(status_code=404, detail="Không tìm thấy phiên bản đích để khôi phục.")
+    if target.status not in {"approved", "published", "archived"}:
+        raise HTTPException(status_code=400, detail="Chỉ có thể rollback về phiên bản đã được phê duyệt hoặc xuất bản.")
+
+    prev_current = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
+    db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).update({"is_current": False})
+    target.is_current = True
+    if target.status == "archived":
+        target.status = "published"
+    target.rollback_from_version_id = prev_current.id if prev_current else None
+    if target.status == "published":
+        book.status = "published"
+    db.add(AuditLog(
+        actor_user_id=user.id,
+        action="rollback_book_version",
+        entity_type="book_version",
+        entity_id=target.id,
+        details_json={"from_version_id": prev_current.id if prev_current else None, "to_version_id": target.id},
+    ))
+    db.commit()
+    return {
+        "book_id": book.id,
+        "active_version_id": target.id,
+        "version_label": target.version_label,
+        "status": target.status,
+        "rollback_from_version_id": target.rollback_from_version_id,
+    }
 
 
 class ReviewTransitionBody(BaseModel):
@@ -318,7 +480,7 @@ class ReviewTransitionBody(BaseModel):
 @router.post("/studio/reviews/transition")
 def transition_review_status(
     body: ReviewTransitionBody,
-    ctx: tuple[User, list[str]] = Depends(require_roles("reviewer", "lecturer", "system_admin", "unit_admin")),
+    ctx: tuple[User, list[str]] = Depends(require_roles("reviewer", "lecturer", "system_admin", "unit_admin", "author", "editor")),
     db: Session = Depends(get_db),
 ):
     user, roles = ctx
@@ -343,18 +505,32 @@ def transition_review_status(
     if not obj:
         raise HTTPException(status_code=404, detail="Không tìm thấy đối tượng.")
 
+    target_book = _resolve_review_target_book(db, body.target_type, obj)
+    if target_book is not None:
+        require_book_editor(db, ctx, target_book, allowed_roles=("reviewer", "lecturer", "system_admin", "unit_admin", "author", "editor"))
+    elif not has_system_admin_scope(db, user):
+        raise HTTPException(status_code=403, detail="Đối tượng chưa gắn giáo trình chỉ được quản trị hệ thống kiểm duyệt.")
+
     prev = getattr(obj, "status", getattr(obj, "review_status", "draft"))
+    if body.to_status != prev and body.to_status not in ALLOWED_REVIEW_TRANSITIONS.get(prev, set()):
+        raise HTTPException(
+            status_code=409,
+            detail=f"Chuyển trạng thái không hợp lệ theo quy trình kiểm duyệt: '{prev}' -> '{body.to_status}'.",
+        )
+
     if hasattr(obj, "status"):
         obj.status = body.to_status
     if hasattr(obj, "review_status"):
         obj.review_status = body.to_status
     if hasattr(obj, "expert_verified"):
-        obj.expert_verified = body.to_status in {"approved", "published"} and bool({"reviewer", "lecturer", "system_admin"}.intersection(roles))
+        obj.expert_verified = body.to_status in {"approved", "published"} and bool({"reviewer", "lecturer", "system_admin", "unit_admin"}.intersection(roles))
     if hasattr(obj, "reviewed_by"):
         obj.reviewed_by = user.id
     if hasattr(obj, "approved_by") and body.to_status in {"approved", "published"}:
         obj.approved_by = user.id
     if body.target_type == "book_version" and body.to_status == "published":
+        db.query(BookVersion).filter(BookVersion.book_id == obj.book_id, BookVersion.id != obj.id, BookVersion.is_current.is_(True)).update({"is_current": False})
+        obj.is_current = True
         bk = db.query(Book).filter(Book.id == obj.book_id).first()
         if bk:
             bk.status = "published"
@@ -367,12 +543,11 @@ def transition_review_status(
 @router.get("/studio/books/{book_id}/editorial-job")
 def export_offline_editorial_job(
     book_id: str,
-    _ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin")),
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin", "unit_admin")),
     db: Session = Depends(get_db),
 ):
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
-    if not book:
-        raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
+    require_book_editor(db, ctx, book, allowed_roles=("lecturer", "author", "editor", "system_admin", "unit_admin"))
     ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     chapters = db.query(Chapter).filter(Chapter.book_version_id == ver.id).all() if ver else []
     rqs = db.query(ReviewQuestion).filter(ReviewQuestion.book_version_id == ver.id).all() if ver else []
@@ -390,13 +565,11 @@ def export_offline_editorial_job(
 def import_offline_editorial_job(
     book_id: str,
     payload: dict[str, Any],
-    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin")),
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin", "unit_admin")),
     db: Session = Depends(get_db),
 ):
-    user, _ = ctx
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
-    if not book:
-        raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
+    user = require_book_editor(db, ctx, book, allowed_roles=("lecturer", "author", "editor", "system_admin", "unit_admin"))
     imported_count = 0
     for item in payload.get("resources", []):
         res = Resource(
@@ -404,6 +577,8 @@ def import_offline_editorial_job(
             title=item["title"],
             resource_type=item.get("resource_type", "explanation"),
             domain=book.domain,
+            book_id=book.id,
+            access_scope=book.access_scope or "authenticated",
             description=item.get("description"),
             body_json=item.get("body", {}),
             source_citation=item.get("source_citation"),
@@ -421,12 +596,11 @@ def import_offline_editorial_job(
 @router.get("/packages/{book_id}/export")
 def download_smartbook_package(
     book_id: str,
-    _ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin")),
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin", "unit_admin")),
     db: Session = Depends(get_db),
 ):
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
-    if not book:
-        raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
+    require_book_editor(db, ctx, book, allowed_roles=("lecturer", "author", "editor", "system_admin", "unit_admin"))
     zip_path = export_smartbook_package(db, book.id)
     return FileResponse(str(zip_path), media_type="application/zip", filename=zip_path.name)
 

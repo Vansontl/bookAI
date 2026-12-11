@@ -20,58 +20,58 @@ from services.avatar_runtime.tts_adapter import synthesize_avatar_speech
 
 CH4_STAGES = [
     (
-        1, 20,
-        "Bước 1: Định vị tim cọc và hạ ống vách thép dẫn hướng.",
-        "Giai đoạn một: Định vị tim cọc và hạ ống vách thép dẫn hướng.",
-        "Giai đoạn một: Định vị tim cọc theo lưới trục thiết kế và hạ ống vách thép dẫn hướng dài ba mét hai, cao hơn mặt đất tự nhiên mười lăm xăng ti mét để giữ ổn định miệng hố khoan.",
+        1, 40,
+        "Bước 1: Trắc đạc định vị tim cọc và hạ ống vách thép dẫn hướng.",
+        "Giai đoạn 1: Định vị tim cọc sai số ±5cm và hạ ống vách dẫn hướng cao 15cm.",
+        "Chào mừng các bạn đến với bài giảng kỹ thuật Chương bốn Mục bốn chấm hai về công nghệ thi công cọc khoan nhồi bê tông cốt thép theo giáo trình Trường Đại học Thủy lợi. Giai đoạn một: công tác chuẩn bị mặt bằng, khảo sát địa tầng bốn lớp và trắc đạc định vị tim cọc bằng máy toàn đạc điện tử với sai số cho phép nhỏ hơn năm xăng ti mét. Sau đó, dùng búa rung hạ ống vách thép dẫn hướng dày mười đến mười hai mi li mét, dài ba mét hai xuống nền đất và để nhô cao hơn mặt đất tự nhiên ít nhất mười lăm xăng ti mét nhằm bảo vệ miệng hố khoan và dẫn hướng cần khoan chính xác.",
     ),
     (
-        21, 40,
-        "Bước 2: Khoan tạo lỗ và bơm dung dịch Bentonite giữ thành.",
-        "Giai đoạn hai: Khoan xoay cần Kelly tới tầng đất chịu lực và bơm Bentonite.",
-        "Giai đoạn hai: Máy khoan xoay đưa cần Kelly và gầu xoắn khoan qua các lớp đất yếu đến tầng sỏi chịu lực ở độ sâu âm mười hai mét, kết hợp bơm dung dịch Bentonite tạo áp lực thủy tĩnh giữ thành hố.",
+        41, 80,
+        "Bước 2: Khoan tạo lỗ bằng cần Kelly và duy trì dung dịch Bentonite.",
+        "Giai đoạn 2: Khoan tạo lỗ tới tầng chịu lực, giữ thành bằng dung dịch Bentonite.",
+        "Giai đoạn hai: lắp đặt máy khoan xoay đúng tâm ống vách, hạ cần Kelly gắn gầu xoắn qua tầng đất đắp, tầng bùn sét yếu, lớp cát bão hòa cho đến khi mũi khoan chạm tầng đá hoặc cát cuội chịu lực ở độ sâu thiết kế âm mười hai mét. Trong suốt quá trình đào, bơm tuần hoàn dung dịch sét Bentonite từ trạm trộn để duy trì cột áp thủy tĩnh cao hơn mực nước ngầm tối thiểu một mét rưỡi đến hai mét, kiểm soát chặt tỷ trọng một phẩy không bốn đến một phẩy một năm gam trên xăng ti mét khối và độ nhớt phễu chuẩn nhằm chống sập vách hố khoan.",
     ),
     (
-        41, 60,
-        "Bước 3: Thổi rửa tuần hoàn và vệ sinh đáy hố khoan.",
-        "Giai đoạn ba: Rút cần khoan và thổi rửa cặn lắng đáy hố.",
-        "Giai đoạn ba: Máy khoan rút gầu lên và di chuyển lùi khỏi miệng hố. Thực hiện thổi rửa tuần hoàn dung dịch Bentonite qua máy tách cát để loại bỏ bùn lắng đáy hố khoan.",
+        81, 120,
+        "Bước 3: Kiểm tra độ sâu và thổi rửa tuần hoàn đáy hố khoan.",
+        "Giai đoạn 3: Thổi rửa tuần hoàn qua máy tách cát, khống chế cặn đáy < 5cm.",
+        "Giai đoạn ba: ngay khi đạt cao trình thiết kế, rút cần khoan lùi máy khỏi vị trí hố và đo kiểm tra lại chiều sâu thực tế, đường kính cũng như độ thẳng đứng trục cọc không vượt quá một phần trăm. Sau đó tiến hành thổi rửa tuần hoàn hoặc thổi rửa ngược bằng khí nén qua hệ thống sàng tách cát tại trạm Bentonite để loại bỏ hoàn toàn mùn lắng đáy hố, bảo đảm hàm lượng cát dưới hai phần trăm và chiều dày cặn lắng không vượt quá năm xăng ti mét trước khi hạ cốt thép.",
     ),
     (
-        61, 80,
-        "Bước 4: Cẩu lắp và hạ lồng cốt thép có con kê định tâm.",
-        "Giai đoạn bốn: Hạ lồng cốt thép D1000 kèm con kê và ba ống siêu âm.",
-        "Giai đoạn bốn: Cần trục bánh xích cẩu lắp và hạ lồng cốt thép xuống đúng cao trình, bố trí đầy đủ các bánh con kê bê tông bảo vệ lớp bê tông, cùng ba ống siêu âm kiểm tra chất lượng.",
+        121, 160,
+        "Bước 4: Chế tạo, nghiệm thu và cẩu lắp hạ lồng cốt thép D1000.",
+        "Giai đoạn 4: Hạ lồng thép có con kê bảo vệ 5–7cm và ba ống siêu âm CSL.",
+        "Giai đoạn bốn: lắp dựng lồng cốt thép chủ đường kính thiết kế trên mặt bằng gia công sạch, hàn đai tăng cứng chống méo lồng và lắp đặt đầy đủ các bánh con kê bê tông bảo vệ dọc theo chu vi lồng với chiều dày lớp bảo vệ từ năm đến bảy xăng ti mét. Đồng thời buộc cố định ba ống thép siêu âm đường kính sáu mươi mi li mét được bịt kín hai đầu và đổ đầy nước sạch bên trong. Cần trục bánh xích cẩu lắp thẳng đứng hai điểm, nối lồng thép bằng hàn hoặc cóc nối đảm bảo tâm lồng trùng tim hố khoan và treo neo tạm trên miệng ống vách.",
     ),
     (
-        81, 100,
-        "Bước 5: Lắp ống đổ bê tông Tremie và đặt nút cách ly.",
-        "Giai đoạn năm: Lắp ống Tremie kín nước cách đáy hố 20–30 cm.",
-        "Giai đoạn năm: Lắp đặt các đốt ống Tremie ren kín nước cách đáy hố từ hai mươi đến ba mươi xăng ti mét và đặt nút cao su cách ly tại phễu đổ trước mẻ bê tông đầu tiên.",
+        161, 200,
+        "Bước 5: Lắp đặt ống đổ Tremie kín nước và đặt nút cao su cách ly.",
+        "Giai đoạn 5: Lắp ống Tremie ren kín nước cách đáy 20–30 cm và đặt nút cách ly.",
+        "Giai đoạn năm: lắp nối từng đoạn ống đổ bê tông Tremie đường kính từ hai trăm đến hai trăm năm mươi mi li mét có gioăng cao su ren vặn kín nước, tránh rò rỉ dung dịch khoan lọt vào thân ống. Miệng dưới cùng của ống Tremie được điều chỉnh treo cách đáy hố khoan chính xác hai mươi đến ba mươi xăng ti mét. Tại phễu rót phía trên đặt quả bóng hoặc nút cao su cách ly nhằm ngăn khối bê tông mẻ đầu tiên tiếp xúc trực tiếp với dung dịch Bentonite trong lòng ống.",
     ),
     (
-        101, 120,
-        "Bước 6: Đổ bê tông liên tục từ đáy lên đẩy dung dịch khoan.",
-        "Giai đoạn sáu: Xe trộn cấp bê tông chảy liên tục đẩy dung dịch trào lên.",
-        "Giai đoạn sáu: Xe trộn cấp bê tông độ sụt cao chảy qua phễu, đẩy nút cách ly xuống đáy hố và điền đầy thân cọc từ dưới lên trên để tránh phân tầng bê tông.",
+        201, 240,
+        "Bước 6: Đổ mẻ bê tông đầu tiên từ xe trộn qua phễu Tremie.",
+        "Giai đoạn 6: Đổ bê tông độ sụt 18–22cm đẩy nút cách ly xuống điền đầy đáy cọc.",
+        "Giai đoạn sáu: kiểm tra kỹ độ sụt hỗn hợp bê tông từ xe trộn tại công trường đạt mười tám đến hai mươi hai xăng ti mét, cường độ thiết kế và thời gian ninh kết chậm. Mở van đổ nhanh mẻ bê tông đầu tiên với thể tích đủ lớn để thắng áp lực thủy tĩnh, đẩy nút cao su xuống đáy hố và nhấn chìm chân ống Tremie ngập trong bê tông tối thiểu một mét, dâng khối bê tông đặc chắc từ dưới đáy lên trên mà không bị phân tầng.",
     ),
     (
-        121, 140,
-        "Bước 7: Rút dần đốt ống Tremie, giữ độ ngập tối thiểu 2 mét.",
-        "Giai đoạn bảy: Rút dần ống Tremie, luôn giữ đầu ống ngập sâu ≥ 2m.",
-        "Giai đoạn bảy: Vừa đổ bê tông dâng cao vừa rút cắt dần các đốt ống trên, luôn đảm bảo chân ống Tremie ngập sâu trong bê tông tối thiểu hai mét để không gây thắt cổ cọc.",
+        241, 280,
+        "Bước 7: Đổ liên tục và rút dần ống Tremie, giữ độ ngập tối thiểu 2m.",
+        "Giai đoạn 7: Rút dần các đốt Tremie, luôn giữ đầu ống ngập sâu ≥ 2m trong bê tông.",
+        "Giai đoạn bảy: quá trình đổ bê tông phải diễn ra liên tục không gián đoạn, đồng thời bơm thu hồi dung dịch Bentonite trào lên mặt đất về bể chứa tách cát. Kỹ thuật viên đo cao trình mặt bê tông liên tục bằng dây dọi trước khi tháo cắt từng đốt ống Tremie ở trên, nguyên tắc sống còn là chân ống Tremie phải luôn ngập sâu trong bê tông mới ít nhất hai mét, tuyệt đối không nhấc hẫng lên khỏi mặt bê tông gây thắt cổ cọc hoặc lẫn bùn vào thân cọc.",
     ),
     (
-        141, 160,
-        "Bước 8: Hoàn thiện đầu cọc và rút ống vách bảo vệ.",
-        "Giai đoạn tám: Hoàn thiện thân cọc bê tông cốt thép và rút ống vách.",
-        "Giai đoạn tám: Đổ bê tông vượt cao trình cắt đầu cọc theo thiết kế, sau đó rút lên ống vách thép đầu cọc và thu dọn dung dịch bentonite dư thừa.",
+        281, 320,
+        "Bước 8: Đổ bê tông vượt cao trình thiết kế và rút ống vách bảo vệ.",
+        "Giai đoạn 8: Đổ cao hơn cao trình cắt đầu cọc 0,5–1m và rút ống vách thép.",
+        "Giai đoạn tám: tiếp tục cấp bê tông cho đến khi cao trình đỉnh bê tông vượt cao hơn cốt thiết kế cắt đầu cọc từ nửa mét đến một mét nhằm loại bỏ hoàn toàn phần bê tông yếu lẫn vữa bùn nổi ở lớp trên cùng. Sau khi kết thúc đổ bê tông, dùng cẩu rung từ từ rút ống vách bảo vệ đầu cọc thẳng đứng tránh làm xô lệch bê tông tươi, đồng thời hoàn thiện rào che chắn miệng hố.",
     ),
     (
-        161, 180,
-        "Bước 9: Kiểm tra chất lượng cọc bằng siêu âm và thí nghiệm PIT.",
-        "Giai đoạn chín: Nghiệm thu chất lượng thân cọc (Siêu âm CSL & PIT).",
-        "Giai đoạn chín: Sau khi bê tông đạt cường độ, tiến hành đo siêu âm xuyên cọc qua ba ống đặt sẵn và thí nghiệm biến dạng nhỏ PIT để xác nhận tính toàn vẹn của thân cọc BTCT.",
+        321, 360,
+        "Bước 9: Nghiệm thu chất lượng (CSL, PIT, nén tĩnh) & phòng ngừa sự cố.",
+        "Giai đoạn 9: Đo siêu âm CSL, kiểm tra PIT, nén tĩnh và phòng ngừa sự cố Mục 4.2.8.",
+        "Giai đoạn chín: sau bảy đến hai mươi tám ngày dưỡng hộ, tiến hành kiểm tra đồng bộ chất lượng cọc khoan nhồi: thả đầu dò phát thu siêu âm qua ba ống CSL kiểm tra tính liên tục toàn thân cọc, đo thí nghiệm biến dạng nhỏ PIT bằng búa gõ đầu cọc, khoan lấy lõi hoặc thử tải tĩnh và hộp tải trọng Osterberg đối chứng sức chịu tải. Ngoài ra, theo Mục bốn chấm hai chấm tám, kỹ sư cần chủ động kiểm soát bốn rủi ro công trường gồm sập thành hố khoan, kẹt lồng cốt thép, tắc nghẽn ống Tremie và đọng bùn đáy để bảo đảm an toàn bền vững công trình.",
     ),
 ]
 
@@ -88,8 +88,8 @@ def _concat_wavs(wav_paths: list[Path], out_wav: Path) -> None:
 
 def main() -> int:
     frames_dir = ROOT_DIR / "storage" / "models" / "ch4_coc_khoan_nhoi" / "frames_hd"
-    if not (frames_dir / "frame_0180.png").is_file():
-        raise FileNotFoundError(f"Missing 180 rendered HD frames at {frames_dir}")
+    if not (frames_dir / "frame_0360.png").is_file():
+        raise FileNotFoundError(f"Missing 360 rendered HD frames at {frames_dir}")
 
     ffmpeg_exe = shutil.which("ffmpeg") or "ffmpeg"
     init_db()
@@ -187,7 +187,7 @@ def main() -> int:
         # 2. Produce TLU AI Tutor MuseTalk 1.5 CUDA Composited PiP Lecture MP4
         avatar_raw_mp4 = tmp / "avatar_full_lecture.mp4"
         lecture_out = ROOT_DIR / "storage" / "videos" / "ch4_coc_khoan_nhoi_lecture.mp4"
-        mt_report = run_musetalk_batch([{"audio_path": str(full_audio_wav), "output_mp4": str(avatar_raw_mp4)}], batch_size=2)
+        mt_report = run_musetalk_batch([{"audio_path": str(full_audio_wav), "output_mp4": str(avatar_raw_mp4)}], batch_size=2, timeout=900)
         composite_avatar_pip_video(
             background_mp4=full_silent_mp4,
             avatar_mp4=avatar_raw_mp4,

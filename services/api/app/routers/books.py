@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from ..auth import ensure_book_access, get_current_user_optional, is_privileged_editor
+from ..auth import ensure_book_access, get_current_user_optional, has_scoped_book_role
 from ..config import ROOT_DIR, settings
 from ..database import get_db
 from ..tts_service import (
@@ -75,9 +75,14 @@ def list_books(
 
     books = books_q.order_by(Book.created_at.asc()).all()
     results = []
-    is_editor = is_privileged_editor(roles)
     for b in books:
+        is_editor = has_scoped_book_role(db, user, roles, b)
         if b.access_scope == "restricted" and not is_editor:
+            try:
+                ensure_book_access(b.access_scope, ctx, db=db, book_obj=b)
+            except HTTPException:
+                continue
+        elif b.access_scope == "course" and user is not None and not is_editor:
             try:
                 ensure_book_access(b.access_scope, ctx, db=db, book_obj=b)
             except HTTPException:
@@ -170,7 +175,7 @@ def get_book_detail(
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
     ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     _, roles = ctx
-    editor = is_privileged_editor(roles)
+    editor = has_scoped_book_role(db, ctx[0], roles, book)
 
     ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     if not ver:
@@ -358,7 +363,7 @@ def get_page_bundle(
         raise HTTPException(status_code=404, detail=f"Không tồn tại trang PDF {pdf_page_index}.")
 
     _, roles = ctx
-    is_editor = is_privileged_editor(roles)
+    is_editor = has_scoped_book_role(db, ctx[0], roles, book)
     hs_q = db.query(Hotspot).filter(Hotspot.book_version_id == ver.id, Hotspot.pdf_page_index == pdf_page_index)
     if not (include_draft_hotspots and is_editor):
         hs_q = hs_q.filter(Hotspot.status.in_(["approved", "published"]))
@@ -558,7 +563,7 @@ async def synthesize_snippet_audio(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
 
     normalized = normalize_text_for_tts(payload.text)
     mp3_path, meta_path = get_snippet_audio_paths(payload.voice, normalized)
@@ -599,7 +604,7 @@ def stream_snippet_audio(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
 
     snips_dir = (settings.storage_path / "audio" / "_snippets" / voice).resolve()
     target = (snips_dir / f"snip_{digest}.mp3").resolve()

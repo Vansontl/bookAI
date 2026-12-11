@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { BookOpen, CheckCircle2, Clock, HelpCircle, Layers, Pause, Play, SkipForward } from "lucide-react";
-import { apiFetch } from "../../lib/api";
+import { BookOpen, Box, CheckCircle2, Clock, Film, HelpCircle, Layers, Pause, Play, SkipForward } from "lucide-react";
+import { apiFetch, withMediaToken } from "../../lib/api";
 import { useApp } from "../../context/AppContext";
 import type { SimulationItem } from "../../types";
 import { Web3DViewer } from "../Web3DViewer";
 import { AuthGateCard } from "../AuthGateCard";
-import { AvatarPanel, LearningTimeline } from "../ui";
+import { AvatarPanel, LearningTimeline, MediaPlayer } from "../ui";
 import { useAvatarTutor } from "../../hooks/useAvatarTutor";
 
 export interface SmartClassroomPlayerProps {
@@ -30,6 +30,7 @@ export const SmartClassroomPlayer: React.FC<SmartClassroomPlayerProps> = ({
   const [awaitingQuestionAnswer, setAwaitingQuestionAnswer] = useState<boolean>(false);
   const [studentCheckpointAns, setStudentCheckpointAns] = useState<string>("");
   const [modeFilter, setModeFilter] = useState<string>("all");
+  const [stageMediaMode, setStageMediaMode] = useState<"3d" | "video">("3d");
   const [authBlocked, setAuthBlocked] = useState<boolean>(false);
   const [loadingLessons, setLoadingLessons] = useState<boolean>(true);
 
@@ -232,14 +233,51 @@ export const SmartClassroomPlayer: React.FC<SmartClassroomPlayerProps> = ({
                 </div>
               </div>
 
-              {/* Synchronized 3D Viewport Driven by Lesson Timeline */}
+              {/* Synchronized 3D Viewport / Blender Video Switcher */}
               {matchedSim && (
-                <Web3DViewer
-                  simulation={matchedSim}
-                  externalStageIdx={curSeg?.simulation_stage || 1}
-                  externalCameraPreset={curSeg?.camera_preset || "overview"}
-                  compact
-                />
+                <div className="space-y-2">
+                  {matchedSim.video_url && (
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                      <button
+                        type="button"
+                        onClick={() => setStageMediaMode("3d")}
+                        className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-bold transition ${
+                          stageMediaMode === "3d"
+                            ? "bg-[var(--tlu-primary)] text-white"
+                            : "bg-[var(--tlu-surface-muted)] text-[var(--tlu-text-muted)]"
+                        }`}
+                      >
+                        <Box className="h-3 w-3" /> Mô hình 3D theo giai đoạn
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setStageMediaMode("video")}
+                        className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-bold transition ${
+                          stageMediaMode === "video"
+                            ? "bg-[var(--tlu-primary)] text-white"
+                            : "bg-[var(--tlu-surface-muted)] text-[var(--tlu-text-muted)]"
+                        }`}
+                      >
+                        <Film className="h-3 w-3" /> Video 3D Thuyết minh
+                      </button>
+                    </div>
+                  )}
+                  {stageMediaMode === "video" && matchedSim.video_url ? (
+                    <MediaPlayer
+                      src={matchedSim.video_url}
+                      vttUrl={matchedSim.captions_vtt_url || undefined}
+                      title={matchedSim.title}
+                      loop
+                    />
+                  ) : (
+                    <Web3DViewer
+                      simulation={matchedSim}
+                      externalStageIdx={curSeg?.simulation_stage || 1}
+                      externalCameraPreset={curSeg?.camera_preset || "overview"}
+                      compact
+                    />
+                  )}
+                </div>
               )}
 
               {/* Segment Timeline Bar */}
@@ -259,14 +297,54 @@ export const SmartClassroomPlayer: React.FC<SmartClassroomPlayerProps> = ({
               />
 
               {curSeg && (
-                <div className="rounded-xl border border-[var(--tlu-border)] bg-[var(--tlu-surface-muted)]/40 p-3.5 text-xs space-y-1.5">
-                  <div className="flex items-center justify-between font-bold text-[var(--tlu-primary)]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Layers className="h-3.5 w-3.5" /> {curSeg.segment_index}. {curSeg.title}
-                    </span>
-                    <span className="text-[11px] text-[var(--tlu-text-muted)]">{curSeg.source_ref}</span>
+                <div className="grid gap-3 md:grid-cols-12">
+                  <div className={`${curSeg.linked_figure?.image_url ? "md:col-span-7" : "md:col-span-12"} rounded-xl border border-[var(--tlu-border)] bg-[var(--tlu-surface-muted)]/40 p-3.5 text-xs space-y-2`}>
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-[var(--tlu-primary)]">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Layers className="h-3.5 w-3.5" /> {curSeg.segment_index}. {curSeg.title}
+                      </span>
+                      <span className="text-[11px] text-[var(--tlu-text-muted)]">{curSeg.source_ref}</span>
+                    </div>
+                    <p className="text-[var(--tlu-text)] leading-relaxed">{curSeg.narration_text}</p>
+                    {curSeg.book_excerpt && (
+                      <div
+                        data-testid="classroom-synced-excerpt"
+                        className="rounded-lg border border-amber-200 bg-amber-50/70 p-2.5 text-[11px] text-slate-800 space-y-1"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-1 font-bold text-amber-900">
+                          <span>Trích đoạn giáo trình gốc (Trang PDF {curSeg.page_number})</span>
+                          {curSeg.highlight_target?.section && (
+                            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px]">
+                              Mục {curSeg.highlight_target.section}
+                            </span>
+                          )}
+                        </div>
+                        <p className="italic text-slate-700 leading-relaxed">“{curSeg.book_excerpt}”</p>
+                        {curSeg.highlight_target?.keywords?.length > 0 && (
+                          <div className="flex flex-wrap gap-1 pt-0.5">
+                            {curSeg.highlight_target.keywords.map((kw: string) => (
+                              <span key={kw} className="rounded-full bg-amber-200/70 px-2 py-0.5 text-[10px] font-semibold text-amber-950">
+                                {kw}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
-                  <p className="text-[var(--tlu-text)] leading-relaxed">{curSeg.narration_text}</p>
+                  {curSeg.linked_figure?.image_url && (
+                    <div className="md:col-span-5 rounded-xl border border-[var(--tlu-border)] bg-white p-2.5 text-xs space-y-1.5">
+                      <div className="font-bold text-emerald-800">{curSeg.linked_figure.figure_code}</div>
+                      <img
+                        src={withMediaToken(curSeg.linked_figure.image_url)}
+                        alt={curSeg.linked_figure.caption || curSeg.linked_figure.figure_code}
+                        className="w-full max-h-40 object-contain rounded border border-slate-100 bg-slate-50"
+                      />
+                      {curSeg.linked_figure.caption && (
+                        <div className="text-[11px] text-slate-600 line-clamp-2">{curSeg.linked_figure.caption}</div>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -304,11 +382,21 @@ export const SmartClassroomPlayer: React.FC<SmartClassroomPlayerProps> = ({
 
           {/* Right Stage: Synchronized TLU AI Tutor Avatar + Learning Objectives */}
           <div className="lg:col-span-4 space-y-4">
+            {tutor.placement === "hidden" && (
+              <button
+                type="button"
+                onClick={() => tutor.setPlacement("sidebar")}
+                className="w-full rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-bold text-[var(--tlu-primary)] hover:bg-sky-100"
+              >
+                Hiện lại Trợ giảng AI Minh Anh
+              </button>
+            )}
             <AvatarPanel
               avatarName="Minh Anh"
               state={tutor.state}
               placement={tutor.placement}
               onChangePlacement={tutor.setPlacement}
+              audioOnly={tutor.placement === "audio_only"}
               subtitle={tutor.subtitle}
               onInterrupt={pauseLesson}
               videoARef={tutor.videoARef}

@@ -1,35 +1,35 @@
 1
-00:00:00,000 --> 00:00:08,326
-Giai đoạn một: Định vị tim cọc và hạ ống vách thép dẫn hướng.
+00:00:00,000 --> 00:00:26,322
+Giai đoạn 1: Định vị tim cọc sai số ±5cm và hạ ống vách dẫn hướng cao 15cm.
 
 2
-00:00:08,326 --> 00:00:18,556
-Giai đoạn hai: Khoan xoay cần Kelly tới tầng đất chịu lực và bơm Bentonite.
+00:00:26,322 --> 00:00:51,842
+Giai đoạn 2: Khoan tạo lỗ tới tầng chịu lực, giữ thành bằng dung dịch Bentonite.
 
 3
-00:00:18,556 --> 00:00:26,928
-Giai đoạn ba: Rút cần khoan và thổi rửa cặn lắng đáy hố.
+00:00:51,842 --> 00:01:14,448
+Giai đoạn 3: Thổi rửa tuần hoàn qua máy tách cát, khống chế cặn đáy < 5cm.
 
 4
-00:00:26,928 --> 00:00:36,194
-Giai đoạn bốn: Hạ lồng cốt thép D1000 kèm con kê và ba ống siêu âm.
+00:01:14,448 --> 00:01:39,458
+Giai đoạn 4: Hạ lồng thép có con kê bảo vệ 5–7cm và ba ống siêu âm CSL.
 
 5
-00:00:36,194 --> 00:00:44,984
-Giai đoạn năm: Lắp ống Tremie kín nước cách đáy hố 20–30 cm.
+00:01:39,458 --> 00:02:01,635
+Giai đoạn 5: Lắp ống Tremie ren kín nước cách đáy 20–30 cm và đặt nút cách ly.
 
 6
-00:00:44,984 --> 00:00:53,078
-Giai đoạn sáu: Xe trộn cấp bê tông chảy liên tục đẩy dung dịch trào lên.
+00:02:01,635 --> 00:02:22,221
+Giai đoạn 6: Đổ bê tông độ sụt 18–22cm đẩy nút cách ly xuống điền đầy đáy cọc.
 
 7
-00:00:53,078 --> 00:01:01,938
-Giai đoạn bảy: Rút dần ống Tremie, luôn giữ đầu ống ngập sâu ≥ 2m.
+00:02:22,221 --> 00:02:43,852
+Giai đoạn 7: Rút dần các đốt Tremie, luôn giữ đầu ống ngập sâu ≥ 2m trong bê tông.
 
 8
-00:01:01,938 --> 00:01:09,277
-Giai đoạn tám: Hoàn thiện thân cọc bê tông cốt thép và rút ống vách.
+00:02:43,852 --> 00:03:02,209
+Giai đoạn 8: Đổ cao hơn cao trình cắt đầu cọc 0,5–1m và rút ống vách thép.
 
 9
-00:01:09,277 --> 00:01:18,636
-Giai đoạn chín: Nghiệm thu chất lượng thân cọc (Siêu âm CSL & PIT).
+00:03:02,209 --> 00:03:30,632
+Giai đoạn 9: Đo siêu âm CSL, kiểm tra PIT, nén tĩnh và phòng ngừa sự cố Mục 4.2.8.

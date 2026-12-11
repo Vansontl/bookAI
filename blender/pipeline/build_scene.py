@@ -353,7 +353,7 @@ def _build_objects_and_animate(spec: dict[str, Any]) -> None:
         rep = build_soil_replacement_site()
         rep["roller"].location.x = -3.8
         rep["roller"].keyframe_insert(data_path="location", index=0, frame=1)
-        rep["roller"].location.x = 2.6
+        rep["roller"].location.x = -1.4
         rep["roller"].keyframe_insert(data_path="location", index=0, frame=total_end)
 
     elif scene_id == "ch2_co_ket_chan_khong":

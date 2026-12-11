@@ -16,6 +16,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { SimulationItem } from "../types";
+import { withMediaToken } from "../lib/api";
 import type { GeotechSceneProps, ViewerPartInfo } from "./three/types";
 import { OutdoorSkyAndLighting } from "./three/SiteEnvironment";
 import { resolveSimulationSceneComponent } from "./three/SimulationRegistry";
@@ -579,7 +580,7 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
               >
                 <Suspense fallback={null}>
                   <GLBModelNode
-                    url={simulation.glb_url}
+                    url={withMediaToken(simulation.glb_url)}
                     clippingPlanes={clippingPlanes}
                     isPlaying={isPlaying}
                     speed={speed}
@@ -705,11 +706,11 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
       </div>
 
       {/* Stage Timeline + Clipping Planes + Dynamic Parameters */}
-      <div className="grid gap-4 p-4 lg:grid-cols-12 bg-white border-t border-slate-200 text-xs">
+      <div className="grid gap-4 p-4 lg:grid-cols-12 bg-white border-t border-slate-200 text-xs min-w-0">
         {/* Left: Construction Stages Timeline */}
-        <div className="lg:col-span-7 space-y-2.5">
+        <div className="lg:col-span-7 min-w-0 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setIsPlaying(!isPlaying)}
@@ -793,11 +794,11 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
         </div>
 
         {/* Right: Clipping Planes + Parameter Sliders */}
-        <div className="lg:col-span-5 space-y-3">
+        <div className="lg:col-span-5 min-w-0 space-y-3">
           <div className="rounded-xl border border-slate-200 p-3">
-            <div className="flex items-center justify-between mb-2">
-              <span className="flex items-center gap-1.5 font-bold text-slate-800">
-                <Scissors className="h-3.5 w-3.5 text-sky-700" />
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <span className="flex items-center gap-1.5 font-bold text-slate-800 min-w-0">
+                <Scissors className="h-3.5 w-3.5 shrink-0 text-sky-700" />
                 Mặt phẳng cắt lớp địa chất (Clipping Planes)
               </span>
               <button
@@ -807,7 +808,7 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
                   setClipY(8);
                   setClipZ(8);
                 }}
-                className="text-[11px] font-semibold text-sky-700 hover:underline"
+                className="shrink-0 text-[11px] font-semibold text-sky-700 hover:underline"
               >
                 Đặt lại
               </button>
@@ -818,8 +819,8 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
                 ["Cắt phương Y (Độ sâu)", clipY, setClipY, -4, 8],
                 ["Cắt phương Z", clipZ, setClipZ, -4, 8],
               ].map(([lbl, val, setter, mn, mx]: any) => (
-                <div key={lbl} className="flex items-center gap-2">
-                  <span className="w-36 text-slate-600">{lbl}</span>
+                <div key={lbl} className="flex items-center gap-2 min-w-0">
+                  <span className="w-24 sm:w-36 shrink-0 truncate text-slate-600">{lbl}</span>
                   <input
                     type="range"
                     min={mn}
@@ -827,9 +828,9 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
                     step={0.2}
                     value={val}
                     onChange={(e) => setter(parseFloat(e.target.value))}
-                    className="flex-1 accent-[#0B4F8A]"
+                    className="min-w-0 flex-1 w-full accent-[#0B4F8A]"
                   />
-                  <span className="w-10 text-right font-mono">{val.toFixed(1)}</span>
+                  <span className="w-9 shrink-0 text-right font-mono">{val.toFixed(1)}</span>
                 </div>
               ))}
             </div>
@@ -843,8 +844,8 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
               </div>
               <div className="space-y-2">
                 {simulation.parameters.map((pr) => (
-                  <div key={pr.name} className="flex items-center gap-2">
-                    <span className="w-40 text-slate-600 truncate" title={pr.label}>
+                  <div key={pr.name} className="flex items-center gap-2 min-w-0">
+                    <span className="w-24 sm:w-40 shrink-0 text-slate-600 truncate" title={pr.label}>
                       {pr.label}
                     </span>
                     <input
@@ -854,9 +855,9 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
                       step={pr.max - pr.min <= 5 ? 0.1 : 1}
                       value={params[pr.name] ?? pr.default}
                       onChange={(e) => setParams({ ...params, [pr.name]: parseFloat(e.target.value) })}
-                      className="flex-1 accent-[#0B4F8A]"
+                      className="min-w-0 flex-1 w-full accent-[#0B4F8A]"
                     />
-                    <span className="w-16 text-right font-mono">
+                    <span className="w-14 shrink-0 text-right font-mono">
                       {params[pr.name] ?? pr.default} {pr.unit}
                     </span>
                   </div>

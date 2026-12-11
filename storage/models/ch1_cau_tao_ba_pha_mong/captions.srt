@@ -1,11 +1,15 @@
 1
-00:00:00,000 --> 00:00:07,587
-Bước 1: Cấu tạo 3 pha của đất tự nhiên — Nhận diện bộ khung hạt rắn, nước và không khí
+00:00:00,000 --> 00:00:10,346
+Mục 1.1: Mô hình cấu tạo 3 pha của đất (Pha rắn - Pha lỏng - Pha khí).
 
 2
-00:00:07,587 --> 00:00:13,479
-Bước 2: Phân loại nền yếu & nền thấm — Phân biệt nguy cơ lún cố kết và nguy cơ xói ngầm
+00:00:10,346 --> 00:00:18,208
+Mục 1.2: Ảnh hưởng của hệ số rỗng e và độ ẩm w tới độ lún & tính thấm.
 
 3
-00:00:13,479 --> 00:00:19,916
-Bước 3: Truyền tải trọng móng nông vs móng sâu — So sánh vùng ảnh hưởng ứng suất dưới móng đơn, băng, bè và móng cọc
+00:00:18,208 --> 00:00:26,604
+Mục 1.3.2: Truyền tải trọng của Móng nông (Đơn, Băng, Bè có sườn).
+
+4
+00:00:26,604 --> 00:00:34,733
+Mục 1.3.3: Móng cọc truyền tải trọng qua bùn yếu xuống tầng chịu lực sâu.

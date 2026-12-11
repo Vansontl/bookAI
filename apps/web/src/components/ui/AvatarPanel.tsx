@@ -1,5 +1,5 @@
-import React from "react";
-import { Maximize2, Minimize2, Sparkles, Volume2, VolumeX, X } from "lucide-react";
+import React, { useState } from "react";
+import { EyeOff, Maximize2, Minimize2, Sparkles, Volume2, VolumeX, X } from "lucide-react";
 import type { AvatarPlacement, AvatarStateName } from "../../types";
 
 const STATE_LABELS: Record<AvatarStateName, string> = {
@@ -19,12 +19,16 @@ const STATE_LABELS: Record<AvatarStateName, string> = {
   error: "Đang chuyển dự phòng âm thanh",
 };
 
+export type AvatarSizePreset = "sm" | "md" | "lg";
+
 export interface AvatarPanelProps {
   avatarName?: string;
   portraitUrl?: string;
   state: AvatarStateName;
   placement: AvatarPlacement;
   onChangePlacement?: (p: AvatarPlacement) => void;
+  size?: AvatarSizePreset;
+  onChangeSize?: (s: AvatarSizePreset) => void;
   subtitle?: string;
   audioOnly?: boolean;
   onInterrupt?: () => void;
@@ -43,6 +47,8 @@ export const AvatarPanel: React.FC<AvatarPanelProps> = ({
   state,
   placement,
   onChangePlacement,
+  size: controlledSize,
+  onChangeSize,
   subtitle,
   audioOnly = false,
   onInterrupt,
@@ -54,6 +60,13 @@ export const AvatarPanel: React.FC<AvatarPanelProps> = ({
   onPrerenderTimeUpdate,
   children,
 }) => {
+  const [internalSize, setInternalSize] = useState<AvatarSizePreset>("md");
+  const activeSize = controlledSize || internalSize;
+  const setSize = (next: AvatarSizePreset) => {
+    setInternalSize(next);
+    onChangeSize?.(next);
+  };
+
   if (placement === "hidden") {
     return null;
   }
@@ -78,17 +91,29 @@ export const AvatarPanel: React.FC<AvatarPanelProps> = ({
     );
   }
 
+  const pipWidthCls =
+    activeSize === "sm" ? "w-56" : activeSize === "lg" ? "w-80 sm:w-96" : "w-68 sm:w-80";
+
   const wrapperCls =
     placement === "fullscreen"
       ? "fixed inset-0 z-50 bg-slate-950/95 p-4 md:p-6 flex flex-col justify-between"
       : placement === "floating_pip"
-      ? "fixed bottom-16 md:bottom-5 right-4 z-40 w-72 sm:w-80 rounded-2xl border border-[var(--tlu-border)] bg-[var(--tlu-surface)] shadow-2xl overflow-hidden"
+      ? `fixed bottom-16 md:bottom-5 right-4 z-40 ${pipWidthCls} rounded-2xl border border-[var(--tlu-border)] bg-[var(--tlu-surface)] shadow-2xl overflow-hidden`
       : "rounded-2xl border border-[var(--tlu-border)] bg-[var(--tlu-surface)] shadow-sm overflow-hidden";
 
+  const stageSizeCls =
+    placement === "fullscreen"
+      ? "flex-1 max-h-[70vh] mx-auto max-w-5xl rounded-2xl mt-2"
+      : activeSize === "sm"
+      ? "h-36 sm:h-40"
+      : activeSize === "lg"
+      ? "aspect-video min-h-[250px]"
+      : "aspect-video";
+
   return (
-    <div className={wrapperCls} data-testid="tlu-avatar-panel">
+    <div className={wrapperCls} data-testid="tlu-avatar-panel" data-avatar-size={activeSize}>
       {/* Header Badge — explicitly identifies Digital AI Tutor */}
-      <div className="flex items-center justify-between gap-2 border-b border-[var(--tlu-border)] bg-[var(--tlu-surface-muted)]/60 px-3 py-2">
+      <div className="flex items-center justify-between gap-1.5 border-b border-[var(--tlu-border)] bg-[var(--tlu-surface-muted)]/60 px-3 py-2">
         <div className="flex items-center gap-2 min-w-0">
           <span className="inline-flex items-center gap-1 rounded-full bg-[var(--tlu-primary)] px-2 py-0.5 text-[10px] font-bold text-white">
             <Sparkles className="h-2.5 w-2.5" />
@@ -99,6 +124,23 @@ export const AvatarPanel: React.FC<AvatarPanelProps> = ({
         </div>
         {onChangePlacement && (
           <div className="flex items-center gap-1 shrink-0">
+            {placement !== "fullscreen" && (
+              <div className="hidden sm:inline-flex items-center rounded border border-[var(--tlu-border)] bg-[var(--tlu-surface)] p-0.5 text-[9px] font-bold">
+                {(["sm", "md", "lg"] as const).map((sz) => (
+                  <button
+                    key={sz}
+                    type="button"
+                    title={sz === "sm" ? "Khung nhỏ" : sz === "md" ? "Khung vừa" : "Khung lớn"}
+                    onClick={() => setSize(sz)}
+                    className={`rounded px-1 py-0.5 uppercase transition ${
+                      activeSize === sz ? "bg-[var(--tlu-primary)] text-white" : "text-slate-500 hover:bg-slate-100"
+                    }`}
+                  >
+                    {sz === "sm" ? "S" : sz === "md" ? "M" : "L"}
+                  </button>
+                ))}
+              </div>
+            )}
             <button
               type="button"
               title={audioOnly ? "Hiện hình ảnh trợ giảng" : "Chỉ nghe âm thanh"}
@@ -123,17 +165,21 @@ export const AvatarPanel: React.FC<AvatarPanelProps> = ({
             >
               <X className="h-3.5 w-3.5" />
             </button>
+            <button
+              type="button"
+              title="Ẩn nhân vật trợ giảng"
+              onClick={() => onChangePlacement("hidden")}
+              className="rounded p-1 text-slate-500 hover:bg-slate-200"
+            >
+              <EyeOff className="h-3.5 w-3.5" />
+            </button>
           </div>
         )}
       </div>
 
       {/* Video Stage */}
       {!audioOnly && placement !== "audio_only" ? (
-        <div
-          className={`relative w-full bg-slate-900 overflow-hidden ${
-            placement === "fullscreen" ? "flex-1 max-h-[70vh] mx-auto max-w-5xl rounded-2xl mt-2" : "aspect-video"
-          }`}
-        >
+        <div className={`relative w-full bg-slate-900 overflow-hidden ${stageSizeCls}`}>
           {prerenderedVideoUrl ? (
             <video
               key={prerenderedVideoUrl}

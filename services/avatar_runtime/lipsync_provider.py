@@ -87,7 +87,7 @@ def write_vtt_file(chunks: list[dict[str, Any]], out_vtt: Path) -> Path:
     return out_vtt
 
 
-def run_musetalk_batch(jobs: list[dict[str, str]], *, batch_size: int = 4) -> dict[str, Any]:
+def run_musetalk_batch(jobs: list[dict[str, str]], *, batch_size: int = 4, timeout: int = 900) -> dict[str, Any]:
     py_exe, muse_root, prep_dir = resolve_musetalk_paths()
     if not (py_exe and muse_root and prep_dir):
         raise RuntimeError("MuseTalk 1.5 runtime or prepared avatar tensors unavailable.")
@@ -117,7 +117,7 @@ def run_musetalk_batch(jobs: list[dict[str, str]], *, batch_size: int = 4) -> di
             ],
             capture_output=True,
             text=True,
-            timeout=300,
+            timeout=timeout,
         )
         if proc.returncode != 0 or not out_report.is_file():
             raise RuntimeError(

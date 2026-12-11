@@ -13,17 +13,22 @@ from ..auth import (
     ensure_book_access,
     get_current_user_optional,
     get_current_user_required,
-    is_privileged_editor,
+    has_scoped_book_role,
+    require_book_editor,
     require_roles,
 )
 from ..database import get_db
 from ..models import (
     Book,
+    BookVersion,
     Chapter,
+    Figure,
     LectureSession,
     LessonSegment,
     LessonTimelineEvent,
     LessonVersion,
+    Page,
+    Simulation,
     SimulationManifest,
     SmartLesson,
     User,
@@ -37,6 +42,28 @@ from services.knowledge_engine.classroom_engine import (
 router = APIRouter(prefix="/classroom", tags=["classroom"])
 
 
+def _extract_page_excerpt(text: str | None, keywords: list[str] | None) -> str | None:
+    if not text:
+        return None
+    cleaned = " ".join(text.split())
+    if not cleaned:
+        return None
+    low = cleaned.lower()
+    pos = -1
+    for kw in (keywords or []):
+        idx = low.find(kw.lower())
+        if idx >= 0:
+            pos = idx
+            break
+    if pos < 0:
+        return cleaned[:240] + ("..." if len(cleaned) > 240 else "")
+    start = max(0, pos - 60)
+    end = min(len(cleaned), pos + 200)
+    prefix = "..." if start > 0 else ""
+    suffix = "..." if end < len(cleaned) else ""
+    return f"{prefix}{cleaned[start:end]}{suffix}"
+
+
 def _serialize_lesson(db: Session, lesson: SmartLesson) -> dict[str, Any]:
     ver = (
         db.query(LessonVersion)
@@ -45,15 +72,53 @@ def _serialize_lesson(db: Session, lesson: SmartLesson) -> dict[str, Any]:
         .first()
     )
     ch = db.query(Chapter).filter(Chapter.id == lesson.chapter_id).first() if lesson.chapter_id else None
+    bver_id = lesson.book_version_id
+    if not bver_id and lesson.book_id:
+        cur_bv = db.query(BookVersion).filter(BookVersion.book_id == lesson.book_id, BookVersion.is_current.is_(True)).first()
+        bver_id = cur_bv.id if cur_bv else None
+
     segments: list[dict[str, Any]] = []
     events: list[dict[str, Any]] = []
     if ver:
-        for seg in (
+        raw_segs = (
             db.query(LessonSegment)
             .filter(LessonSegment.lesson_version_id == ver.id)
             .order_by(LessonSegment.segment_index)
             .all()
-        ):
+        )
+        page_nums = sorted({s.page_number for s in raw_segs if s.page_number})
+        pages_by_num: dict[int, Page] = (
+            {p.pdf_page_index: p for p in db.query(Page).filter(Page.book_version_id == bver_id, Page.pdf_page_index.in_(page_nums)).all()}
+            if (bver_id and page_nums)
+            else {}
+        )
+        figs_by_num: dict[int, Figure] = {}
+        if bver_id and page_nums:
+            for f in db.query(Figure).filter(Figure.book_version_id == bver_id, Figure.pdf_page_index.in_(page_nums)).all():
+                figs_by_num.setdefault(f.pdf_page_index, f)
+        sim_slugs = list({s.simulation_slug for s in raw_segs if s.simulation_slug})
+        sims_by_slug = (
+            {sm.slug: sm for sm in db.query(Simulation).filter(Simulation.slug.in_(sim_slugs)).all()}
+            if sim_slugs
+            else {}
+        )
+
+        for seg in raw_segs:
+            pg_obj = pages_by_num.get(seg.page_number) if seg.page_number else None
+            ht = seg.highlight_target_json or {}
+            fg_obj = figs_by_num.get(seg.page_number) if seg.page_number else None
+            linked_fig = None
+            if fg_obj:
+                render_img = next(
+                    (p for p in (fg_obj.extracted_image_paths_json or []) if p and p.lower().endswith((".png", ".jpeg", ".jpg", ".webp"))),
+                    None,
+                )
+                linked_fig = {
+                    "figure_code": fg_obj.figure_code,
+                    "caption": fg_obj.caption,
+                    "image_url": render_img,
+                }
+            sim_obj = sims_by_slug.get(seg.simulation_slug) if seg.simulation_slug else None
             segments.append(
                 {
                     "id": seg.id,
@@ -63,9 +128,12 @@ def _serialize_lesson(db: Session, lesson: SmartLesson) -> dict[str, Any]:
                     "end_sec": seg.end_sec,
                     "narration_text": seg.narration_text,
                     "page_number": seg.page_number,
-                    "highlight_target": seg.highlight_target_json,
+                    "highlight_target": ht,
+                    "book_excerpt": _extract_page_excerpt(pg_obj.text_content if pg_obj else None, ht.get("keywords")),
+                    "linked_figure": linked_fig,
                     "simulation_slug": seg.simulation_slug,
                     "simulation_stage": seg.simulation_stage,
+                    "simulation_video_url": sim_obj.video_url if sim_obj else None,
                     "camera_preset": seg.camera_preset,
                     "avatar_state": seg.avatar_state,
                     "avatar_video_url": seg.avatar_video_url,
@@ -117,8 +185,7 @@ def list_smart_lessons(
     db: Session = Depends(get_db),
 ):
     ensure_default_lessons_and_manifests(db)
-    _, roles = ctx
-    can_view_drafts = include_drafts and is_privileged_editor(roles)
+    user, roles = ctx
     if book_id:
         book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
         if not book:
@@ -131,11 +198,19 @@ def list_smart_lessons(
         q = q.filter(SmartLesson.book_id == book_id)
     if mode:
         q = q.filter(SmartLesson.lesson_mode == mode)
-    if not can_view_drafts:
-        q = q.filter(SmartLesson.review_status.in_(["approved", "published"]))
 
+    books_by_id = {b.id: b for b in db.query(Book).all()}
     items = []
     for lsn in q.all():
+        bk = books_by_id.get(lsn.book_id) if lsn.book_id else None
+        if bk:
+            try:
+                ensure_book_access(bk.access_scope, ctx, db=db, book_obj=bk)
+            except HTTPException:
+                continue
+        can_draft = include_drafts and has_scoped_book_role(db, user, roles, bk)
+        if lsn.review_status not in ("approved", "published") and not can_draft:
+            continue
         ser = _serialize_lesson(db, lsn)
         if chapter_number is not None and ser["chapter_number"] != chapter_number:
             continue
@@ -151,14 +226,15 @@ def get_smart_lesson(
     db: Session = Depends(get_db),
 ):
     ensure_default_lessons_and_manifests(db)
-    _, roles = ctx
+    user, roles = ctx
     lsn = db.query(SmartLesson).filter((SmartLesson.id == lesson_id) | (SmartLesson.slug == lesson_id)).first()
     if not lsn:
         raise HTTPException(status_code=404, detail="Không tìm thấy bài giảng thông minh.")
     book = db.query(Book).filter(Book.id == lsn.book_id).first()
-    if book:
-        ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
-    if lsn.review_status not in ("approved", "published") and not is_privileged_editor(roles):
+    if not book:
+        raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình của bài giảng.")
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
+    if lsn.review_status not in ("approved", "published") and not has_scoped_book_role(db, user, roles, book):
         raise HTTPException(status_code=403, detail="Bài giảng đang chờ kiểm duyệt, chưa phát hành cho sinh viên.")
     return _serialize_lesson(db, lsn)
 
@@ -195,7 +271,8 @@ def create_smart_lesson(
     ctx: tuple[User, list[str]] = Depends(require_roles("system_admin", *EDITOR_ROLES)),
     db: Session = Depends(get_db),
 ):
-    user, _ = ctx
+    bk = db.query(Book).filter((Book.id == body.book_id) | (Book.slug == body.book_id)).first()
+    user = require_book_editor(db, ctx, bk)
     if db.query(SmartLesson).filter(SmartLesson.slug == body.slug).first():
         raise HTTPException(status_code=409, detail="Slug bài giảng đã tồn tại.")
 
@@ -268,10 +345,11 @@ def render_single_lesson_segment(
     ctx: tuple[User, list[str]] = Depends(require_roles("system_admin", *EDITOR_ROLES)),
     db: Session = Depends(get_db),
 ):
-    user, _ = ctx
     lsn = db.query(SmartLesson).filter((SmartLesson.id == lesson_id) | (SmartLesson.slug == lesson_id)).first()
     if not lsn:
         raise HTTPException(status_code=404, detail="Không tìm thấy bài giảng.")
+    bk = db.query(Book).filter(Book.id == lsn.book_id).first()
+    user = require_book_editor(db, ctx, bk)
     seg = db.query(LessonSegment).filter(LessonSegment.id == body.segment_id).first()
     if not seg:
         raise HTTPException(status_code=404, detail="Không tìm thấy phân đoạn bài giảng.")
@@ -309,6 +387,9 @@ def save_lecture_progress(
     lsn = db.query(SmartLesson).filter((SmartLesson.id == lesson_id) | (SmartLesson.slug == lesson_id)).first()
     if not lsn:
         raise HTTPException(status_code=404, detail="Không tìm thấy bài giảng.")
+    bk = db.query(Book).filter(Book.id == lsn.book_id).first() if lsn.book_id else None
+    if bk:
+        ensure_book_access(bk.access_scope, ctx, db=db, book_obj=bk)
     sess = (
         db.query(LectureSession)
         .filter(LectureSession.user_id == user.id, LectureSession.lesson_id == lsn.id)

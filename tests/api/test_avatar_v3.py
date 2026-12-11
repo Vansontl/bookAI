@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT_DIR))
 from services.api.app.main import app  # noqa: E402
 from services.avatar_runtime.pronunciation import normalize_for_speech  # noqa: E402
 from services.avatar_runtime.streaming_manager import split_semantic_chunks  # noqa: E402
+from services.avatar_runtime.tts_adapter import _gate_timeline_with_rms  # noqa: E402
 
 client = TestClient(app)
 
@@ -111,3 +112,20 @@ def test_avatar_viseme_speak_stream_cancel_and_rbac():
     assert len(r_stream.json()["segments"]) >= 1
     r_cancel = client.post(f"/api/v1/avatar/stream/{sid}/cancel", headers=st_hdr)
     assert r_cancel.status_code == 200 and r_cancel.json()["cancelled"] is True
+
+
+def test_viseme_rms_silence_gate_closes_mouth_on_pause_and_tail():
+    tl = [
+        {"t": 0.0, "d": 0.24, "v": 5, "p": "a"},
+        {"t": 0.24, "d": 0.20, "v": 4, "p": "k"},
+        {"t": 0.44, "d": 0.32, "v": 6, "p": "o"},
+    ]
+    # Speech present at 0.0..0.24s, silence during middle gap (0.24..0.44s), sound till 0.56s then trailing silence
+    rms = [
+        0.35, 0.30, 0.28, 0.25, 0.22, 0.20,  # 0.00-0.24
+        0.005, 0.004, 0.003, 0.002, 0.002,    # 0.24-0.44 (pause -> must force v=0)
+        0.30, 0.28, 0.24, 0.004, 0.003, 0.002, 0.001, 0.001,  # 0.44-0.76 (tail -> must force v=0)
+    ]
+    gated = _gate_timeline_with_rms(tl, rms, duration_s=0.76)
+    assert gated[-1]["v"] == 0
+    assert any(seg["v"] == 0 and seg["t"] >= 0.20 and seg["t"] < 0.45 for seg in gated)

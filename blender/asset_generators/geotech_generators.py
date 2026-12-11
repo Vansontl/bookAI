@@ -3058,12 +3058,12 @@ def build_soil_replacement_site(collection: bpy.types.Collection | None = None) 
     sand_mat = make_material("Mat_CushionGravel", (0.56, 0.44, 0.22, 1.0), roughness=0.88, style="soil_sand")
     conc_mat = make_material("Mat_PadConcrete", (0.32, 0.34, 0.36, 1.0), roughness=0.76, style="concrete")
 
-    geo = _add_box("Geotextile_Separator", (0.0, 1.9, -2.55), (6.4, 4.0, 0.08), col, geo_mat, bevel=0.0)
-    cushion = _add_trapezoid_prism("Compacted_SandGravel_Cushion", 6.2, 7.2, 3.8, 2.52, (0.0, 1.9, -2.52), col, sand_mat)
-    pad = _add_box("Pad_Base_Over_Cushion", (0.0, 1.6, 0.25), (2.2, 2.2, 0.48), col, conc_mat, bevel=0.02)
-    colm = _add_box("Pad_Column_Over_Cushion", (0.0, 1.6, 1.45), (0.62, 0.62, 2.0), col, conc_mat, bevel=0.02)
-    roller = build_vibratory_roller(location=(-3.8, 1.6, 0.0), collection=col)
-    arrows = build_3d_arrows([((-0.6, 0.02, 0.05), (-1.5, 0.02, -2.35)), ((0.6, 0.02, 0.05), (1.5, 0.02, -2.35))], (0.90, 0.22, 0.05, 1.0), 0.06, "StressDispersion", col)
+    geo = _add_box("Geotextile_Separator", (0.0, 2.0, -2.65), (6.5, 3.8, 0.06), col, geo_mat, bevel=0.0)
+    cushion = _add_trapezoid_prism("Compacted_SandGravel_Cushion", 5.8, 6.72, 3.7, 2.62, (0.0, 2.0, -2.62), col, sand_mat)
+    pad = _add_box("Pad_Base_Over_Cushion", (1.2, 1.8, 0.25), (2.2, 2.2, 0.48), col, conc_mat, bevel=0.02)
+    colm = _add_box("Pad_Column_Over_Cushion", (1.2, 1.8, 1.45), (0.62, 0.62, 2.0), col, conc_mat, bevel=0.02)
+    roller = build_vibratory_roller(location=(-3.8, 1.8, 0.0), collection=col)
+    arrows = build_3d_arrows([((0.6, 0.02, 0.05), (-0.3, 0.02, -2.35)), ((1.8, 0.02, 0.05), (2.7, 0.02, -2.35))], (0.90, 0.22, 0.05, 1.0), 0.06, "StressDispersion", col)
     return {"roller": roller, "cushion": cushion, "footing": [geo, pad, colm], "arrows": arrows}
 
 

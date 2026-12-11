@@ -25,7 +25,7 @@ import {
   Sparkles,
   Trash2,
 } from "lucide-react";
-import { apiFetch, getAuthToken } from "../lib/api";
+import { apiFetch, getAuthToken, withMediaToken } from "../lib/api";
 import { offlineDb } from "../lib/offlineDb";
 import { useApp } from "../context/AppContext";
 import type { HotspotItem, ResourceItem } from "../types";
@@ -896,7 +896,7 @@ export const ReaderPage: React.FC = () => {
                           <p className="text-slate-600">{r.description}</p>
                           {r.media_url && r.media_url.endsWith(".mp4") && (
                             <video controls className="w-full rounded-lg border border-slate-200 mt-1">
-                              <source src={r.media_url} type="video/mp4" />
+                              <source src={withMediaToken(r.media_url)} type="video/mp4" />
                             </video>
                           )}
                         </div>

@@ -9,6 +9,18 @@ export function setAuthToken(token: string | null): void {
   else localStorage.removeItem(TOKEN_KEY);
 }
 
+export function withMediaToken(url?: string | null): string {
+  if (!url) return "";
+  const tok = getAuthToken();
+  if (!tok || url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:") || url.startsWith("blob:") || url.includes("access_token=")) {
+    return url;
+  }
+  if (!url.startsWith("/storage/") && !url.startsWith("/api/v1/")) {
+    return url;
+  }
+  return `${url}${url.includes("?") ? "&" : "?"}access_token=${encodeURIComponent(tok)}`;
+}
+
 export async function apiFetch<T = any>(path: string, init: RequestInit = {}): Promise<T> {
   const token = getAuthToken();
   const headers = new Headers(init.headers || {});

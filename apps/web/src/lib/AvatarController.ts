@@ -74,7 +74,10 @@ const STATE_TO_VIDEO: Record<AvatarStateName, string> = {
 
 function withToken(url?: string | null, token?: string | null): string | null {
   if (!url) return null;
-  if (!token || url.startsWith("/storage/")) return url;
+  if (!token || url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:") || url.startsWith("blob:") || url.includes("access_token=")) {
+    return url;
+  }
+  if (!url.startsWith("/storage/") && !url.startsWith("/api/v1/")) return url;
   return `${url}${url.includes("?") ? "&" : "?"}access_token=${encodeURIComponent(token)}`;
 }
 
@@ -215,6 +218,8 @@ export class AvatarController {
     }
     this.onPrerenderedUrlChange?.(null);
     this.onSubtitleCue?.(null, 0);
+    this.curViseme = 0;
+    this.prevViseme = 0;
     this.clearCanvas();
     this.setState(nextState);
   }
@@ -226,7 +231,9 @@ export class AvatarController {
   }
 
   private lookupTargetViseme(sec: number): number {
-    if (!this.isSpeaking || sec < 0 || sec > this.activeDuration + 0.08) return 0;
+    if (!this.isSpeaking || !this.audioEl || this.audioEl.paused || this.audioEl.ended || sec < 0 || sec > this.activeDuration + 0.03) {
+      return 0;
+    }
     const tl = this.activeTimeline;
     if (tl.length > 0) {
       let lo = 0;
@@ -302,7 +309,10 @@ export class AvatarController {
           const offY = (ch - drawH) * 0.2;
 
           ctx.clearRect(0, 0, cw, ch);
-          if (!(this.curViseme === 0 && now - this.visemeSwitchTs > 115)) {
+          const audioSilentNow = !this.audioEl || this.audioEl.paused || this.audioEl.ended;
+          if (audioSilentNow && this.curViseme === 0) {
+            this.prevViseme = 0;
+          } else if (!(this.curViseme === 0 && now - this.visemeSwitchTs > 90)) {
             const cols = this.manifest.grid_cols || 10;
             const tw = this.manifest.tile_w || 128;
             const th = this.manifest.tile_h || 88;

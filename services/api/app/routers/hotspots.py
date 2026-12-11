@@ -4,10 +4,17 @@ from __future__ import annotations
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
-from ..auth import ensure_book_access, get_current_user_optional, is_privileged_editor, require_roles
+from ..auth import (
+    ensure_book_access,
+    get_current_user_optional,
+    has_scoped_book_role,
+    has_system_admin_scope,
+    require_book_editor,
+    require_roles,
+)
 from ..database import get_db
 from ..models import AuditLog, Book, BookVersion, Hotspot, Page, Resource, ResourceLink, User
 
@@ -32,6 +39,8 @@ class HotspotCreate(BaseModel):
 
 
 class HotspotUpdate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     x: float | None = Field(default=None, ge=0.0, le=1.0)
     y: float | None = Field(default=None, ge=0.0, le=1.0)
     w: float | None = Field(default=None, gt=0.0, le=1.0)
@@ -42,7 +51,6 @@ class HotspotUpdate(BaseModel):
     resource_ids: list[str] | None = None
     explanation: str | None = None
     source_ref: str | None = None
-    status: str | None = None
 
 
 @router.get("/hotspots")
@@ -54,12 +62,14 @@ def list_hotspots(
     db: Session = Depends(get_db),
 ):
     ver = db.query(BookVersion).filter(BookVersion.id == book_version_id).first()
-    if ver:
-        bk = db.query(Book).filter(Book.id == ver.book_id).first()
-        if bk:
-            ensure_book_access(bk.access_scope, ctx, db=db, book_obj=bk)
-    _, roles = ctx
-    editor = is_privileged_editor(roles)
+    if not ver:
+        raise HTTPException(status_code=404, detail="Không tìm thấy phiên bản giáo trình.")
+    bk = db.query(Book).filter(Book.id == ver.book_id).first()
+    if not bk:
+        raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
+    ensure_book_access(bk.access_scope, ctx, db=db, book_obj=bk)
+    user, roles = ctx
+    editor = has_scoped_book_role(db, user, roles, bk)
     q = db.query(Hotspot).filter(Hotspot.book_version_id == book_version_id)
     if not (include_drafts and editor):
         q = q.filter(Hotspot.status.in_(["approved", "published"]))
@@ -119,7 +129,11 @@ def create_hotspot(
     ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin")),
     db: Session = Depends(get_db),
 ):
-    user, _ = ctx
+    bk = db.query(Book).filter(Book.id == body.book_id).first()
+    ver = db.query(BookVersion).filter(BookVersion.id == body.book_version_id).first()
+    if not ver or ver.book_id != body.book_id:
+        raise HTTPException(status_code=404, detail="Không tìm thấy phiên bản giáo trình phù hợp.")
+    user = require_book_editor(db, ctx, bk, allowed_roles=("lecturer", "author", "editor", "system_admin", "unit_admin"))
     page = db.query(Page).filter(Page.book_version_id == body.book_version_id, Page.pdf_page_index == body.pdf_page_index).first()
     if not page:
         raise HTTPException(status_code=404, detail="Không tìm thấy trang PDF đích.")
@@ -155,10 +169,11 @@ def update_hotspot(
     ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "reviewer", "system_admin")),
     db: Session = Depends(get_db),
 ):
-    user, _ = ctx
     hs = db.query(Hotspot).filter(Hotspot.id == hotspot_id).first()
     if not hs:
         raise HTTPException(status_code=404, detail="Không tìm thấy hotspot.")
+    bk = db.query(Book).filter(Book.id == hs.book_id).first()
+    user = require_book_editor(db, ctx, bk, allowed_roles=("lecturer", "author", "editor", "reviewer", "system_admin", "unit_admin"))
     data = body.model_dump(exclude_none=True)
     if "resource_ids" in data:
         hs.resource_ids_json = data.pop("resource_ids")
@@ -177,10 +192,11 @@ def delete_hotspot(
     ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin")),
     db: Session = Depends(get_db),
 ):
-    user, _ = ctx
     hs = db.query(Hotspot).filter(Hotspot.id == hotspot_id).first()
     if not hs:
         raise HTTPException(status_code=404, detail="Không tìm thấy hotspot.")
+    bk = db.query(Book).filter(Book.id == hs.book_id).first()
+    user = require_book_editor(db, ctx, bk, allowed_roles=("lecturer", "author", "editor", "system_admin", "unit_admin"))
     db.delete(hs)
     db.add(AuditLog(actor_user_id=user.id, action="delete_hotspot", entity_type="hotspot", entity_id=hotspot_id))
     db.commit()
@@ -188,7 +204,16 @@ def delete_hotspot(
 
 
 @router.get("/hotspots/check-integrity")
-def check_hotspot_integrity(book_version_id: str, db: Session = Depends(get_db)):
+def check_hotspot_integrity(
+    book_version_id: str,
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "reviewer", "system_admin", "unit_admin")),
+    db: Session = Depends(get_db),
+):
+    ver = db.query(BookVersion).filter(BookVersion.id == book_version_id).first()
+    if not ver:
+        raise HTTPException(status_code=404, detail="Không tìm thấy phiên bản giáo trình.")
+    bk = db.query(Book).filter(Book.id == ver.book_id).first()
+    require_book_editor(db, ctx, bk, allowed_roles=("lecturer", "author", "editor", "reviewer", "system_admin", "unit_admin"))
     hotspots = db.query(Hotspot).filter(Hotspot.book_version_id == book_version_id).all()
     existing_res = {r.id for r in db.query(Resource.id).all()}
     issues = []
@@ -201,6 +226,54 @@ def check_hotspot_integrity(book_version_id: str, db: Session = Depends(get_db))
     return {"total_checked": len(hotspots), "issues": issues}
 
 
+def _can_access_resource(
+    r: Resource,
+    ctx: tuple[User | None, list[str]],
+    db: Session,
+    books_by_id: dict[str, Book],
+    linked_book_ids: list[str],
+    include_unpublished: bool,
+) -> bool:
+    user, roles = ctx
+    target_book_ids = list(dict.fromkeys(([r.book_id] if r.book_id else []) + linked_book_ids))
+    linked_books = [books_by_id[bid] for bid in target_book_ids if bid in books_by_id]
+    is_admin = has_system_admin_scope(db, user)
+    is_scoped_ed = is_admin or any(has_scoped_book_role(db, user, roles, bk) for bk in linked_books) or (
+        user is not None and r.created_by == user.id and any(role in roles for role in ("lecturer", "author", "editor", "producer"))
+    )
+    if r.status not in {"approved", "published"}:
+        if not (include_unpublished and is_scoped_ed):
+            return False
+
+    eff_scope = getattr(r, "access_scope", None) or "authenticated"
+    if eff_scope == "public":
+        # Even if marked public, enforce any stricter course/restricted parent book bound to it
+        for bk in linked_books:
+            if bk.access_scope in {"course", "restricted"}:
+                try:
+                    ensure_book_access(bk.access_scope, ctx, db=db, book_obj=bk)
+                except HTTPException:
+                    return False
+        return True
+
+    if user is None:
+        return False
+    if is_scoped_ed:
+        return True
+    if linked_books:
+        for bk in linked_books:
+            try:
+                check_scope = bk.access_scope if eff_scope == "public" else eff_scope
+                if bk.access_scope in {"course", "restricted"}:
+                    check_scope = bk.access_scope
+                ensure_book_access(check_scope, ctx, db=db, book_obj=bk)
+                return True
+            except HTTPException:
+                continue
+        return False
+    return eff_scope == "authenticated"
+
+
 @router.get("/resources")
 def list_resources(
     category: str | None = None,
@@ -211,11 +284,7 @@ def list_resources(
     ctx: tuple[User | None, list[str]] = Depends(get_current_user_optional),
     db: Session = Depends(get_db),
 ):
-    _, roles = ctx
-    editor = is_privileged_editor(roles)
     rq = db.query(Resource)
-    if not (include_unpublished and editor):
-        rq = rq.filter(Resource.status.in_(["approved", "published"]))
     if category:
         rq = rq.filter(Resource.category == category)
     if domain:
@@ -223,11 +292,21 @@ def list_resources(
     if resource_type:
         rq = rq.filter(Resource.resource_type == resource_type)
     items = rq.order_by(Resource.created_at.desc()).all()
+
+    books_by_id = {b.id: b for b in db.query(Book).all()}
+    links_all = db.query(ResourceLink, BookVersion.book_id).join(BookVersion, ResourceLink.book_version_id == BookVersion.id).all()
+    links_by_res: dict[str, list[tuple[ResourceLink, str]]] = {}
+    for lk, bid in links_all:
+        links_by_res.setdefault(lk.resource_id, []).append((lk, bid))
+
     out = []
     for r in items:
+        res_links = links_by_res.get(r.id, [])
+        linked_book_ids = [bid for _, bid in res_links if bid]
+        if not _can_access_resource(r, ctx, db, books_by_id, linked_book_ids, include_unpublished):
+            continue
         if q and q.lower() not in f"{r.title} {r.description or ''} {r.source_citation or ''}".lower():
             continue
-        links = db.query(ResourceLink).filter(ResourceLink.resource_id == r.id).all()
         out.append({
             "id": r.id,
             "slug": r.slug,
@@ -235,6 +314,8 @@ def list_resources(
             "resource_type": r.resource_type,
             "domain": r.domain,
             "category": r.category,
+            "book_id": r.book_id,
+            "access_scope": getattr(r, "access_scope", "authenticated"),
             "description": r.description,
             "body": r.body_json,
             "media_url": r.media_url,
@@ -243,9 +324,45 @@ def list_resources(
             "ai_label": r.ai_label,
             "license_info": r.license_info,
             "status": r.status,
-            "linked_books_count": len({lk.book_version_id for lk in links}),
+            "linked_books_count": len({lk.book_version_id for lk, _ in res_links}),
         })
     return {"items": out, "total": len(out)}
+
+
+@router.get("/resources/{resource_id}")
+def get_resource_detail(
+    resource_id: str,
+    ctx: tuple[User | None, list[str]] = Depends(get_current_user_optional),
+    db: Session = Depends(get_db),
+):
+    r = db.query(Resource).filter((Resource.id == resource_id) | (Resource.slug == resource_id)).first()
+    if not r:
+        raise HTTPException(status_code=404, detail="Không tìm thấy học liệu.")
+    books_by_id = {b.id: b for b in db.query(Book).all()}
+    links = db.query(ResourceLink, BookVersion.book_id).join(BookVersion, ResourceLink.book_version_id == BookVersion.id).filter(ResourceLink.resource_id == r.id).all()
+    linked_book_ids = [bid for _, bid in links if bid]
+    if not _can_access_resource(r, ctx, db, books_by_id, linked_book_ids, include_unpublished=True):
+        if ctx[0] is None:
+            raise HTTPException(status_code=401, detail="Học liệu này yêu cầu đăng nhập.")
+        raise HTTPException(status_code=403, detail="Bạn không có quyền truy cập học liệu này.")
+    return {
+        "id": r.id,
+        "slug": r.slug,
+        "title": r.title,
+        "resource_type": r.resource_type,
+        "domain": r.domain,
+        "category": r.category,
+        "book_id": r.book_id,
+        "access_scope": getattr(r, "access_scope", "authenticated"),
+        "description": r.description,
+        "body": r.body_json,
+        "media_url": r.media_url,
+        "source_citation": r.source_citation,
+        "is_ai_generated": r.is_ai_generated,
+        "ai_label": r.ai_label,
+        "license_info": r.license_info,
+        "status": r.status,
+    }
 
 
 class ResourceCreate(BaseModel):
@@ -254,6 +371,8 @@ class ResourceCreate(BaseModel):
     resource_type: str
     domain: str = "generic_textbook"
     category: str = "general"
+    book_id: str | None = None
+    access_scope: str = "authenticated"
     description: str | None = None
     body: dict[str, Any] = Field(default_factory=dict)
     media_url: str | None = None
@@ -270,6 +389,9 @@ def create_resource(
     db: Session = Depends(get_db),
 ):
     user, _ = ctx
+    if body.book_id:
+        bk = db.query(Book).filter(Book.id == body.book_id).first()
+        require_book_editor(db, ctx, bk, allowed_roles=("lecturer", "author", "editor", "producer", "system_admin", "unit_admin"))
     if db.query(Resource).filter(Resource.slug == body.slug).first():
         raise HTTPException(status_code=400, detail="Slug học liệu đã tồn tại.")
     r = Resource(
@@ -278,6 +400,8 @@ def create_resource(
         resource_type=body.resource_type,
         domain=body.domain,
         category=body.category,
+        book_id=body.book_id,
+        access_scope=body.access_scope if body.access_scope in {"public", "authenticated", "course", "restricted"} else "authenticated",
         description=body.description,
         body_json=body.body,
         media_url=body.media_url,
@@ -310,6 +434,8 @@ def link_resource_to_book(
     bv = db.query(BookVersion).filter(BookVersion.id == body.book_version_id).first()
     if not r or not bv:
         raise HTTPException(status_code=404, detail="Không tìm thấy học liệu hoặc phiên bản sách.")
+    bk = db.query(Book).filter(Book.id == bv.book_id).first()
+    require_book_editor(db, ctx, bk, allowed_roles=("lecturer", "author", "editor", "system_admin", "unit_admin"))
     lk = ResourceLink(
         resource_id=r.id,
         book_version_id=bv.id,

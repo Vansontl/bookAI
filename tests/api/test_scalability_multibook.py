@@ -75,12 +75,13 @@ def test_multibook_ingestion_publishing_and_shared_resource_reuse():
         assert ing.status_code == 200, ing.text
         assert ing.json()["total_pdf_pages"] >= 1
 
-        pub = client.post(
-            "/api/v1/studio/reviews/transition",
-            headers=headers,
-            json={"target_type": "book_version", "target_id": ver_id, "to_status": "published", "comment": "Stage 7 check"},
-        )
-        assert pub.status_code == 200, pub.text
+        for next_st in ("pending_review", "approved", "published"):
+            pub = client.post(
+                "/api/v1/studio/reviews/transition",
+                headers=headers,
+                json={"target_type": "book_version", "target_id": ver_id, "to_status": next_st, "comment": "Stage 7 check"},
+            )
+            assert pub.status_code == 200, pub.text
     else:
         book_id = existing["id"]
         ver_id = existing["current_version"]["id"]

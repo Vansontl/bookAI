@@ -1,19 +1,15 @@
 1
-00:00:00,000 --> 00:00:08,086
-Bước 1: Chuẩn bị mặt bằng & trải vải địa kỹ thuật — Tạo lớp phân cách giữa nền đất yếu và tầng đệm cát
+00:00:00,000 --> 00:00:09,232
+Mục 2.3.1: Cấu tạo Bấc thấm PVD và máy cắm bấc cần Mandrel.
 
 2
-00:00:08,086 --> 00:00:13,316
-Bước 2: Đắp tầng đệm cát thoát nước ngang — Tạo mặt bằng làm việc cho máy cắm bấc và dẫn nước thoát ra ngoài
+00:00:09,232 --> 00:00:17,477
+Nguyên lý rút ngắn đường thoát nước xuyên tâm theo lưới tam giác / vuông.
 
 3
-00:00:13,316 --> 00:00:19,033
-Bước 3: Định vị lưới & cắm bấc thấm đứng — Tạo đường thoát nước đứng rút ngắn đường thấm trong tầng đất yếu
+00:00:17,477 --> 00:00:25,966
+Đệm cát thoát nước ngang, vải địa kỹ thuật và ống thu nước.
 
 4
-00:00:19,033 --> 00:00:25,807
-Bước 4: Lắp ống lọc ngang, màng kín khí & gia tải / hút chân không — Tăng ứng suất hữu hiệu ép nước lỗ rỗng thoát ra ngoài
-
-5
-00:00:25,807 --> 00:00:30,503
-Bước 5: Đạt độ cố kết & dỡ tải — Bàn giao nền ổn định cho thi công móng công trình
+00:00:25,966 --> 00:00:33,816
+Mục 2.3.2: Đắp gia tải từng đợt & quan trắc mốc đo lún cố kết.

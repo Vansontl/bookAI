@@ -9,10 +9,10 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from ..auth import require_roles
+from ..auth import require_book_editor, require_roles
 from ..config import ROOT_DIR
 from ..database import get_db
-from ..models import AssetLibraryItem, AuditLog, RenderJob, SceneSpecRecord, User
+from ..models import AssetLibraryItem, AuditLog, Book, RenderJob, SceneSpecRecord, User
 from services.render_worker.worker import (
     cancel_render_job,
     enqueue_render_job,
@@ -87,6 +87,9 @@ def upsert_scene_spec(
     db: Session = Depends(get_db),
 ):
     user, _ = ctx
+    if body.book_id:
+        bk = db.query(Book).filter((Book.id == body.book_id) | (Book.slug == body.book_id)).first()
+        require_book_editor(db, ctx, bk, allowed_roles=("lecturer", "producer", "author", "system_admin", "unit_admin"))
     try:
         validate_scene_spec(body.spec)
         if body.storyboard:

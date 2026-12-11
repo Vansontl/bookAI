@@ -11,11 +11,12 @@ mimetypes.add_type("application/javascript", ".js")
 
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from .config import ROOT_DIR, settings
-from .database import init_db
+from .database import SessionLocal, init_db
+from .media_guard import PUBLIC_IMAGE_PREFIXES, authorize_storage_request
 from .routers import admin, auth, avatar, books, classroom, factory, hotspots, lab, learning, studio, system, teaching
 
 
@@ -43,16 +44,27 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Public media assets (GLB models, MP4 videos, VTT subtitles, previews). These are platform-generated learning media.
-# Textbook page images and protected PDFs are NOT mounted statically: they require authentication (see below).
-for public_sub in ["models", "videos", "assets", "figure_models", "avatars"]:
-    sub_dir = settings.storage_path / public_sub
+# Storage media routes: ZERO-TRUST guarded by storage_access_guard_middleware (preserves Range 206 streaming).
+@app.middleware("http")
+async def storage_access_guard_middleware(request: Request, call_next):
+    if request.url.path.startswith("/storage/"):
+        db = SessionLocal()
+        try:
+            authorize_storage_request(request, db)
+        except HTTPException as exc:
+            return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
+        finally:
+            db.close()
+    return await call_next(request)
+
+
+for guarded_sub in ["models", "videos", "assets", "figure_models", "avatars", "avatar_cache", "previews"]:
+    sub_dir = settings.storage_path / guarded_sub
     sub_dir.mkdir(parents=True, exist_ok=True)
-    app.mount(f"/storage/{public_sub}", StaticFiles(directory=str(sub_dir)), name=f"storage_{public_sub}")
+    app.mount(f"/storage/{guarded_sub}", StaticFiles(directory=str(sub_dir)), name=f"storage_{guarded_sub}")
 
 IMAGES_DIR = (settings.storage_path / "images").resolve()
 IMAGES_DIR.mkdir(parents=True, exist_ok=True)
-PUBLIC_IMAGE_PREFIXES = ("cover", "tlu_logo", "logo")
 
 
 @app.get("/storage/images/{file_path:path}", include_in_schema=False)
@@ -61,7 +73,7 @@ def serve_storage_image(
     request: Request,
     access_token: str | None = Query(default=None),
 ):
-    """Covers/logo are public; extracted textbook figures require a valid login (Bearer header or ?access_token=)."""
+    """Covers/logo are public; extracted textbook figures require valid login + book access (verified by middleware)."""
     target = (IMAGES_DIR / file_path).resolve()
     if not target.is_relative_to(IMAGES_DIR) or not target.is_file():
         raise HTTPException(status_code=404, detail="Không tìm thấy hình ảnh.")

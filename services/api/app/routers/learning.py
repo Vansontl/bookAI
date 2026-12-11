@@ -49,7 +49,7 @@ def get_glossary(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     terms = db.query(GlossaryTerm).filter(GlossaryTerm.book_id == book.id).order_by(GlossaryTerm.term_vi).all()
     out = []
     for t in terms:
@@ -77,7 +77,7 @@ def get_concept_maps(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     if not ver:
         return {"items": []}
@@ -114,7 +114,7 @@ def get_review_questions(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     if not ver:
         return {"items": []}
@@ -153,7 +153,7 @@ def get_case_studies(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     if not ver:
         return {"items": []}
@@ -297,7 +297,7 @@ def get_practice_questions(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     q = db.query(PracticeQuestion).filter(PracticeQuestion.book_id == book.id)
     if chapter_number is not None:
         q = q.filter(PracticeQuestion.chapter_number == chapter_number)
@@ -588,7 +588,7 @@ def generate_mindmap_endpoint(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     draft = build_mind_map_draft(
         db=db,
         book_id=book.id,
@@ -747,7 +747,7 @@ def generate_exam_coach_quiz(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     items = generate_exam_items(db, book_id=book.id, chapter_number=body.chapter_number, count=body.count)
     return {
         "book_id": book.id,
@@ -772,7 +772,7 @@ def create_oral_exam_prompt(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     return generate_oral_exam_prompt(db, book_id=book.id, chapter_number=body.chapter_number)
 
 
@@ -794,7 +794,7 @@ def evaluate_oral_exam_endpoint(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     return evaluate_oral_exam_answer(
         db=db,
         book_id=book.id,

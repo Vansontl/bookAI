@@ -19,7 +19,7 @@ from services.api.app.config import settings
 from .pronunciation import normalize_for_speech
 
 VOICE_VERSION = "piper-vi_VN-vais1000-medium-v1"
-TIMELINE_VERSION = 3
+TIMELINE_VERSION = 4
 
 _VOICE_LOCK = threading.Lock()
 _PIPER_VOICE: Any = None
@@ -236,6 +236,49 @@ def _alignments_to_timeline(alignments: list[Any] | None, sample_rate: int, tota
     return _smooth_viseme_timeline(timeline)
 
 
+def _gate_timeline_with_rms(
+    timeline: list[dict[str, Any]],
+    rms_env: list[float],
+    duration_s: float,
+    silence_thresh: float = 0.032,
+) -> list[dict[str, Any]]:
+    """Force mouth rest (v=0) during acoustic silence gaps and trailing waveform decay."""
+    if not timeline or not rms_env:
+        return timeline
+    gated: list[dict[str, Any]] = []
+    n_rms = len(rms_env)
+    for seg in timeline:
+        t0 = float(seg["t"])
+        dur = float(seg["d"])
+        v = int(seg.get("v", 0))
+        i0 = max(0, min(n_rms - 1, int(t0 * 25.0)))
+        i1 = max(i0 + 1, min(n_rms, int((t0 + dur) * 25.0 - 1e-4) + 1))
+        seg_rms = rms_env[i0:i1]
+        if v == 0 or not seg_rms or max(seg_rms) < silence_thresh:
+            gated.append({**seg, "v": 0})
+            continue
+        # Trim trailing acoustic tail of sustained segments so mouth closes right when sound stops
+        if dur > 0.12:
+            active_end_idx = i1 - 1
+            while active_end_idx > i0 and rms_env[active_end_idx] < silence_thresh:
+                active_end_idx -= 1
+            active_end_t = min(t0 + dur, (active_end_idx + 1) / 25.0)
+            if active_end_t - t0 >= 0.05 and (t0 + dur - active_end_t) >= 0.06:
+                gated.append({**seg, "d": round(active_end_t - t0, 4)})
+                gated.append({"t": round(active_end_t, 4), "d": round((t0 + dur) - active_end_t, 4), "v": 0, "p": "_sil"})
+                continue
+        gated.append(seg)
+    if duration_s > 0 and gated:
+        last_rms_sil = len(rms_env) - 1
+        while last_rms_sil > 0 and rms_env[last_rms_sil] < silence_thresh:
+            last_rms_sil -= 1
+        speech_end = (last_rms_sil + 1) / 25.0
+        for item in gated:
+            if float(item["t"]) >= speech_end and item["v"] != 0:
+                item["v"] = 0
+    return _smooth_viseme_timeline(gated)
+
+
 def _split_sentence_cues(spoken_text: str, total_dur: float) -> list[dict[str, Any]]:
     parts = [p.strip() for p in re.split(r"(?<=[\.\!\?\:\;…])\s+", spoken_text) if p.strip()]
     if not parts:
@@ -296,8 +339,9 @@ def synthesize_avatar_speech(
             pcm = np.frombuffer(rf.readframes(nframes), dtype=np.int16)
 
         duration_s = round(nframes / max(1, sr), 3)
-        timeline = _alignments_to_timeline(alignments, sr, nframes)
+        raw_timeline = _alignments_to_timeline(alignments, sr, nframes)
         rms_env = _compute_rms_25fps(pcm, sr)
+        timeline = _gate_timeline_with_rms(raw_timeline, rms_env, duration_s)
         cues = _split_sentence_cues(spoken_text, duration_s)
         synth_ms = round((time.perf_counter() - t0) * 1000, 1)
 

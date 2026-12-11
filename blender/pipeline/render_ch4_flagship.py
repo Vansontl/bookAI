@@ -1,6 +1,7 @@
 """Flagship Full HD 1080p Blender 4.5 Scene Generator & Renderer for Ch.4 Cọc khoan nhồi (Mục 4.2)."""
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import shutil
@@ -72,9 +73,14 @@ def build_and_render_ch4_flagship(
     *,
     width: int = 1920,
     height: int = 1080,
-    samples: int = 16,
-    total_frames: int = 180,
+    samples: int = 12,
+    total_frames: int = 360,
 ) -> None:
+    def _kf(base_180: int) -> int:
+        if base_180 <= 1:
+            return 1
+        return max(1, min(total_frames, int(round((base_180 - 1) * (total_frames - 1) / 179.0)) + 1))
+
     spec_path = ROOT_DIR / "blender" / "scene_templates" / "ch4_coc_khoan_nhoi.scene_spec.json"
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
 
@@ -138,105 +144,105 @@ def build_and_render_ch4_flagship(
 
     # Casing keyframes
     casing.location.z = -0.3
-    casing.keyframe_insert("location", index=2, frame=1)
+    casing.keyframe_insert("location", index=2, frame=_kf(1))
     casing.location.z = -1.05
-    casing.keyframe_insert("location", index=2, frame=20)
-    casing.keyframe_insert("location", index=2, frame=140)
+    casing.keyframe_insert("location", index=2, frame=_kf(20))
+    casing.keyframe_insert("location", index=2, frame=_kf(140))
     casing.location.z = 0.35
-    casing.keyframe_insert("location", index=2, frame=160)
-    casing.keyframe_insert("location", index=2, frame=180)
+    casing.keyframe_insert("location", index=2, frame=_kf(160))
+    casing.keyframe_insert("location", index=2, frame=_kf(180))
 
     # Kelly & Drilling Rig keyframes
     rig["kelly_bar"].location.z = 5.4
-    rig["kelly_bar"].keyframe_insert("location", index=2, frame=1)
-    rig["kelly_bar"].keyframe_insert("location", index=2, frame=20)
+    rig["kelly_bar"].keyframe_insert("location", index=2, frame=_kf(1))
+    rig["kelly_bar"].keyframe_insert("location", index=2, frame=_kf(20))
     rig["kelly_bar"].location.z = -4.0
     rig["kelly_bar"].rotation_euler.z = 0.0
-    rig["kelly_bar"].keyframe_insert("location", index=2, frame=40)
-    rig["kelly_bar"].keyframe_insert("rotation_euler", index=2, frame=20)
-    rig["kelly_bar"].rotation_euler.z = math.radians(720.0)
-    rig["kelly_bar"].keyframe_insert("rotation_euler", index=2, frame=40)
+    rig["kelly_bar"].keyframe_insert("location", index=2, frame=_kf(40))
+    rig["kelly_bar"].keyframe_insert("rotation_euler", index=2, frame=_kf(20))
+    rig["kelly_bar"].rotation_euler.z = math.radians(1080.0)
+    rig["kelly_bar"].keyframe_insert("rotation_euler", index=2, frame=_kf(40))
     rig["kelly_bar"].location.z = 5.6
-    rig["kelly_bar"].keyframe_insert("location", index=2, frame=55)
+    rig["kelly_bar"].keyframe_insert("location", index=2, frame=_kf(55))
 
     rig["root"].location.x = -3.5
-    rig["root"].keyframe_insert("location", index=0, frame=1)
-    rig["root"].keyframe_insert("location", index=0, frame=42)
+    rig["root"].keyframe_insert("location", index=0, frame=_kf(1))
+    rig["root"].keyframe_insert("location", index=0, frame=_kf(42))
     rig["root"].location.x = -5.8
-    rig["root"].keyframe_insert("location", index=0, frame=60)
-    rig["root"].keyframe_insert("location", index=0, frame=180)
+    rig["root"].keyframe_insert("location", index=0, frame=_kf(60))
+    rig["root"].keyframe_insert("location", index=0, frame=_kf(180))
 
     # Rebar cage keyframes
     cage.location.z = 5.5
-    cage.keyframe_insert("location", index=2, frame=1)
-    cage.keyframe_insert("location", index=2, frame=60)
+    cage.keyframe_insert("location", index=2, frame=_kf(1))
+    cage.keyframe_insert("location", index=2, frame=_kf(60))
     cage.location.z = 0.25
-    cage.keyframe_insert("location", index=2, frame=80)
-    cage.keyframe_insert("location", index=2, frame=180)
+    cage.keyframe_insert("location", index=2, frame=_kf(80))
+    cage.keyframe_insert("location", index=2, frame=_kf(180))
 
     # Tremie & Stopper Plug keyframes
     tremie.location.z = 4.5
-    tremie.keyframe_insert("location", index=2, frame=1)
-    tremie.keyframe_insert("location", index=2, frame=80)
+    tremie.keyframe_insert("location", index=2, frame=_kf(1))
+    tremie.keyframe_insert("location", index=2, frame=_kf(80))
     tremie.location.z = 0.0
-    tremie.keyframe_insert("location", index=2, frame=100)
-    tremie.keyframe_insert("location", index=2, frame=120)
+    tremie.keyframe_insert("location", index=2, frame=_kf(100))
+    tremie.keyframe_insert("location", index=2, frame=_kf(120))
     tremie.location.z = 3.2
-    tremie.keyframe_insert("location", index=2, frame=140)
+    tremie.keyframe_insert("location", index=2, frame=_kf(140))
     tremie.location.z = 7.5
-    tremie.keyframe_insert("location", index=2, frame=160)
+    tremie.keyframe_insert("location", index=2, frame=_kf(160))
 
     plug.location.z = 2.05
-    plug.keyframe_insert("location", index=2, frame=1)
-    plug.keyframe_insert("location", index=2, frame=100)
+    plug.keyframe_insert("location", index=2, frame=_kf(1))
+    plug.keyframe_insert("location", index=2, frame=_kf(100))
     plug.location.z = -11.4
-    plug.keyframe_insert("location", index=2, frame=112)
+    plug.keyframe_insert("location", index=2, frame=_kf(112))
 
     # Mixer drum spin
     mixer["drum"].rotation_euler.x = 0.0
-    mixer["drum"].keyframe_insert("rotation_euler", index=0, frame=1)
-    mixer["drum"].rotation_euler.x = math.radians(1080.0)
-    mixer["drum"].keyframe_insert("rotation_euler", index=0, frame=180)
+    mixer["drum"].keyframe_insert("rotation_euler", index=0, frame=_kf(1))
+    mixer["drum"].rotation_euler.x = math.radians(1800.0)
+    mixer["drum"].keyframe_insert("rotation_euler", index=0, frame=_kf(180))
 
     # Concrete column rising from bottom (-12.0m) -> surface (0.0m)
     concrete.scale.z = 0.03
     concrete.location.z = -11.82
-    concrete.keyframe_insert("scale", index=2, frame=1)
-    concrete.keyframe_insert("location", index=2, frame=1)
-    concrete.keyframe_insert("scale", index=2, frame=100)
-    concrete.keyframe_insert("location", index=2, frame=100)
+    concrete.keyframe_insert("scale", index=2, frame=_kf(1))
+    concrete.keyframe_insert("location", index=2, frame=_kf(1))
+    concrete.keyframe_insert("scale", index=2, frame=_kf(100))
+    concrete.keyframe_insert("location", index=2, frame=_kf(100))
 
     concrete.scale.z = 0.48
     concrete.location.z = -12.0 + 12.0 * 0.48 * 0.5
-    concrete.keyframe_insert("scale", index=2, frame=120)
-    concrete.keyframe_insert("location", index=2, frame=120)
+    concrete.keyframe_insert("scale", index=2, frame=_kf(120))
+    concrete.keyframe_insert("location", index=2, frame=_kf(120))
 
     concrete.scale.z = 0.98
     concrete.location.z = -12.0 + 12.0 * 0.98 * 0.5
-    concrete.keyframe_insert("scale", index=2, frame=140)
-    concrete.keyframe_insert("location", index=2, frame=140)
-    concrete.keyframe_insert("scale", index=2, frame=180)
-    concrete.keyframe_insert("location", index=2, frame=180)
+    concrete.keyframe_insert("scale", index=2, frame=_kf(140))
+    concrete.keyframe_insert("location", index=2, frame=_kf(140))
+    concrete.keyframe_insert("scale", index=2, frame=_kf(180))
+    concrete.keyframe_insert("location", index=2, frame=_kf(180))
 
     # QC Kit visibility / descent inside CSL tube during Stage 9
     qc_root.location.z = 14.0
-    qc_root.keyframe_insert("location", index=2, frame=1)
-    qc_root.keyframe_insert("location", index=2, frame=159)
+    qc_root.keyframe_insert("location", index=2, frame=_kf(1))
+    qc_root.keyframe_insert("location", index=2, frame=_kf(159))
     qc_root.location.z = 0.45
-    qc_root.keyframe_insert("location", index=2, frame=164)
+    qc_root.keyframe_insert("location", index=2, frame=_kf(164))
     qc_root.location.z = -9.5
-    qc_root.keyframe_insert("location", index=2, frame=174)
+    qc_root.keyframe_insert("location", index=2, frame=_kf(174))
     qc_root.location.z = 0.55
-    qc_root.keyframe_insert("location", index=2, frame=180)
+    qc_root.keyframe_insert("location", index=2, frame=_kf(180))
 
     # Crane hook lift choreography
     hook_z0 = crane["hook"].location.z
     crane["hook"].location.z = hook_z0 + 1.4
-    crane["hook"].keyframe_insert("location", index=2, frame=60)
+    crane["hook"].keyframe_insert("location", index=2, frame=_kf(60))
     crane["hook"].location.z = hook_z0 - 1.4
-    crane["hook"].keyframe_insert("location", index=2, frame=80)
+    crane["hook"].keyframe_insert("location", index=2, frame=_kf(80))
     crane["hook"].location.z = hook_z0 + 1.0
-    crane["hook"].keyframe_insert("location", index=2, frame=140)
+    crane["hook"].keyframe_insert("location", index=2, frame=_kf(140))
 
     # Smooth Multi-Stage Cinematic Camera & Focus Target
     cam_col = get_or_create_collection("Camera_Setup")
@@ -269,10 +275,11 @@ def build_and_render_ch4_flagship(
         (180, (12.8, -14.0, 5.4),  (0.0, 0.0, -3.6)),   # Stage 9 CSL / PIT QC + Hero Orbit
     ]
     for fnum, cloc, tloc in cam_poses:
+        kf = _kf(fnum)
         cam.location = cloc
         tgt.location = tloc
-        cam.keyframe_insert("location", frame=fnum)
-        tgt.keyframe_insert("location", frame=fnum)
+        cam.keyframe_insert("location", frame=kf)
+        tgt.keyframe_insert("location", frame=kf)
 
     # Configure EEVEE Next Full HD 1080p
     available_engines = {e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items}
@@ -305,19 +312,20 @@ def build_and_render_ch4_flagship(
     finally:
         restore_procedural_links_after_gltf(saved_links)
 
-    # Render all 180 HD PNG frames
+    # Render all HD PNG frames cleanly
+    for stale in frames_dir.glob("frame_*.png"):
+        stale.unlink(missing_ok=True)
     t0 = time.perf_counter()
     for fnum in range(1, total_frames + 1):
         out_png = frames_dir / f"frame_{fnum:04d}.png"
         scene.frame_set(fnum)
         scene.render.filepath = str(out_png)
         bpy.ops.render.render(write_still=True)
-        if fnum % 20 == 0 or fnum == 1:
+        if fnum % 30 == 0 or fnum == 1 or fnum == total_frames:
             print(f"CH4_HD_FRAME:{fnum}/{total_frames} elapsed={round(time.perf_counter() - t0, 1)}s", flush=True)
 
-    # Save crisp hero preview (frame 125) and thumbnail (frame 75)
-    shutil.copy2(frames_dir / "frame_0125.png", out_dir / "preview.png")
-    shutil.copy2(frames_dir / "frame_0075.png", out_dir / "thumbnail.png")
+    shutil.copy2(frames_dir / f"frame_{_kf(125):04d}.png", out_dir / "preview.png")
+    shutil.copy2(frames_dir / f"frame_{_kf(75):04d}.png", out_dir / "thumbnail.png")
     ffmpeg_exe = shutil.which("ffmpeg")
     if ffmpeg_exe:
         subprocess.run([ffmpeg_exe, "-y", "-i", str(out_dir / "preview.png"), "-q:v", "88", str(out_dir / "preview.webp")], check=False)
@@ -326,4 +334,16 @@ def build_and_render_ch4_flagship(
 
 
 if __name__ == "__main__":
-    build_and_render_ch4_flagship()
+    argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--frames", type=int, default=360)
+    ap.add_argument("--samples", type=int, default=12)
+    ap.add_argument("--width", type=int, default=1920)
+    ap.add_argument("--height", type=int, default=1080)
+    args = ap.parse_args(argv)
+    build_and_render_ch4_flagship(
+        width=args.width,
+        height=args.height,
+        samples=args.samples,
+        total_frames=args.frames,
+    )

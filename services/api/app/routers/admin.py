@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from ..auth import require_roles
+from ..auth import has_system_admin_scope, require_book_editor, require_roles
 from ..calculations import list_calculation_modules
 from ..config import ROOT_DIR, settings
 from ..database import engine, get_db
@@ -78,6 +78,8 @@ def list_users(
 
 class AssignRoleBody(BaseModel):
     role_name: str
+    scope_type: str = "global"  # global | organization | academic_unit | department | course | book
+    scope_id: str = "global"
 
 
 @router.post("/users/{user_id}/roles")
@@ -88,15 +90,35 @@ def assign_role(
     db: Session = Depends(get_db),
 ):
     actor, _ = ctx
+    if not has_system_admin_scope(db, actor):
+        raise HTTPException(status_code=403, detail="Yêu cầu quyền system_admin hợp lệ.")
+    if body.scope_type not in {"global", "organization", "academic_unit", "department", "course", "book"}:
+        raise HTTPException(status_code=400, detail="scope_type phân quyền không hợp lệ.")
     u = db.query(User).filter(User.id == user_id).first()
     r = db.query(Role).filter(Role.name == body.role_name).first()
     if not u or not r:
         raise HTTPException(status_code=404, detail="Không tìm thấy người dùng hoặc vai trò.")
-    if not db.query(RoleAssignment).filter(RoleAssignment.user_id == u.id, RoleAssignment.role_id == r.id).first():
-        db.add(RoleAssignment(user_id=u.id, role_id=r.id, scope_type="global", scope_id="global"))
-        db.add(AuditLog(actor_user_id=actor.id, action="assign_role", entity_type="user", entity_id=u.id, details_json={"role": r.name}))
+    exists = (
+        db.query(RoleAssignment)
+        .filter(
+            RoleAssignment.user_id == u.id,
+            RoleAssignment.role_id == r.id,
+            RoleAssignment.scope_type == body.scope_type,
+            RoleAssignment.scope_id == body.scope_id,
+        )
+        .first()
+    )
+    if not exists:
+        db.add(RoleAssignment(user_id=u.id, role_id=r.id, scope_type=body.scope_type, scope_id=body.scope_id))
+        db.add(AuditLog(
+            actor_user_id=actor.id,
+            action="assign_role",
+            entity_type="user",
+            entity_id=u.id,
+            details_json={"role": r.name, "scope_type": body.scope_type, "scope_id": body.scope_id},
+        ))
         db.commit()
-    return {"user_id": u.id, "role": r.name}
+    return {"user_id": u.id, "role": r.name, "scope_type": body.scope_type, "scope_id": body.scope_id}
 
 
 class UpdateBookAccessBody(BaseModel):
@@ -111,12 +133,12 @@ def update_book_access(
     ctx: tuple[User, list[str]] = Depends(require_roles("system_admin", "unit_admin")),
     db: Session = Depends(get_db),
 ):
-    actor, _ = ctx
     if body.access_scope not in {"public", "authenticated", "course", "restricted"}:
         raise HTTPException(status_code=400, detail="Phạm vi truy cập không hợp lệ.")
     b = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not b:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
+    actor = require_book_editor(db, ctx, b, allowed_roles=("system_admin", "unit_admin"))
     b.access_scope = body.access_scope
     if body.status:
         b.status = body.status

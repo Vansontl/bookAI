@@ -113,17 +113,17 @@ export const VirtualLabSimsWorkspace: React.FC<VirtualLabSimsWorkspaceProps> = (
       {/* Unified Filter Bar + Category Filter + Compare Toggle */}
       <div className="rounded-2xl border border-[var(--tlu-border)] bg-[var(--tlu-surface)] p-4 shadow-sm space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
+          <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0 w-full">
             <SearchBox
               value={simSearch}
               onChange={onChangeSimSearch}
               placeholder="Tìm mô hình (cọc khoan nhồi, bấc thấm, tường barrette, neo đất...)"
-              className="w-full sm:w-80"
+              className="w-full sm:w-80 min-w-0"
             />
             <select
               value={chapterFilter}
               onChange={(e) => onChangeChapterFilter(e.target.value)}
-              className="rounded-xl border border-[var(--tlu-border)] bg-[var(--tlu-surface)] px-3 py-2 text-xs font-semibold text-[var(--tlu-text)]"
+              className="w-full sm:w-auto max-w-full min-w-0 rounded-xl border border-[var(--tlu-border)] bg-[var(--tlu-surface)] px-3 py-2 text-xs font-semibold text-[var(--tlu-text)]"
             >
               <option value="all">Tất cả 6 chương ({sims.length})</option>
               <option value="1">Chương 1 – Khái niệm & Móng</option>
@@ -209,7 +209,7 @@ export const VirtualLabSimsWorkspace: React.FC<VirtualLabSimsWorkspaceProps> = (
               onSelectSlug(e.target.value);
               setTimelineIdx(0);
             }}
-            className="rounded-lg border border-[var(--tlu-border)] px-2.5 py-1 font-semibold text-[var(--tlu-text)] max-w-sm"
+            className="w-full max-w-full sm:max-w-sm min-w-0 rounded-lg border border-[var(--tlu-border)] px-2.5 py-1 font-semibold text-[var(--tlu-text)]"
           >
             {filteredSims.map((s) => (
               <option key={s.slug} value={s.slug}>
@@ -282,7 +282,7 @@ export const VirtualLabSimsWorkspace: React.FC<VirtualLabSimsWorkspaceProps> = (
               </div>
             </div>
           ) : (
-            <div className="rounded-2xl border border-[var(--tlu-border)] bg-[var(--tlu-surface)] p-4 sm:p-5 shadow-sm space-y-4">
+            <div className="overflow-hidden rounded-2xl border border-[var(--tlu-border)] bg-[var(--tlu-surface)] p-4 sm:p-5 shadow-sm space-y-4">
               {/* Simulation Title & Verification Status */}
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--tlu-border)] pb-3">
                 <div>

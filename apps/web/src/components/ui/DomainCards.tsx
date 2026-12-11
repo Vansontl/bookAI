@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { BookOpen, Boxes, CheckCircle2, Clock, Film, ShieldAlert } from "lucide-react";
 import type { BookSummary, ResourceItem, SimulationItem, SimulationStep } from "../../types";
 import { Book3DCoverCard } from "../Book3DCoverCard";
+import { withMediaToken } from "../../lib/api";
 import { Card, Progress } from "./Primitives";
 
 export const BookCard: React.FC<{ book: BookSummary; viewMode?: "shelf" | "list" }> = ({
@@ -170,14 +171,14 @@ export const MediaPlayer: React.FC<{
       )}
       <video
         ref={ref}
-        src={src}
-        poster={poster}
+        src={withMediaToken(src)}
+        poster={poster ? withMediaToken(poster) : undefined}
         loop={loop}
         controls
         playsInline
         className="w-full rounded-xl bg-black max-h-[360px]"
       >
-        {vttUrl && <track kind="captions" src={vttUrl} srcLang="vi" label="Tiếng Việt" default />}
+        {vttUrl && <track kind="captions" src={withMediaToken(vttUrl)} srcLang="vi" label="Tiếng Việt" default />}
       </video>
     </div>
   );

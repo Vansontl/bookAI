@@ -11,7 +11,14 @@ from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from ..auth import hash_password, require_roles
+from ..auth import (
+    get_user_role_assignments,
+    has_scoped_book_role,
+    has_system_admin_scope,
+    hash_password,
+    require_book_editor,
+    require_roles,
+)
 from ..config import ROOT_DIR, settings
 from ..database import get_db
 from ..exporters import (
@@ -47,10 +54,17 @@ def get_qr_code(url: str = Query(..., min_length=1)):
 
 @router.get("/lessons")
 def list_lessons(
-    _ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin", "unit_admin", "reviewer")),
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin", "unit_admin", "reviewer")),
     db: Session = Depends(get_db),
 ):
+    user, roles = ctx
     rows = db.query(LessonPlan).order_by(LessonPlan.created_at.desc()).all()
+    if not has_system_admin_scope(db, user):
+        books_by_id = {b.id: b for b in db.query(Book).all()}
+        rows = [
+            lp for lp in rows
+            if lp.lecturer_id == user.id or (lp.book_id and lp.book_id in books_by_id and has_scoped_book_role(db, user, roles, books_by_id[lp.book_id]))
+        ]
     return {
         "items": [
             {
@@ -75,11 +89,12 @@ class LessonCreateBody(BaseModel):
 @router.post("/lessons", status_code=201)
 def create_lesson(
     body: LessonCreateBody,
-    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "system_admin")),
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "system_admin", "unit_admin")),
     db: Session = Depends(get_db),
 ):
-    user, _ = ctx
-    lp = LessonPlan(title=body.title, book_id=body.book_id, lecturer_id=user.id, items_json=body.items)
+    bk = db.query(Book).filter((Book.id == body.book_id) | (Book.slug == body.book_id)).first()
+    user = require_book_editor(db, ctx, bk, allowed_roles=("lecturer", "author", "editor", "system_admin", "unit_admin"))
+    lp = LessonPlan(title=body.title, book_id=bk.id, lecturer_id=user.id, items_json=body.items)
     db.add(lp)
     db.commit()
     return {"id": lp.id, "title": lp.title}
@@ -89,13 +104,17 @@ def create_lesson(
 def export_lesson(
     lesson_id: str,
     format: str = Query("pptx", pattern="^(pptx|docx|pdf)$"),
-    _ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin", "unit_admin", "reviewer")),
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin", "unit_admin", "reviewer")),
     db: Session = Depends(get_db),
 ):
+    user, roles = ctx
     lp = db.query(LessonPlan).filter(LessonPlan.id == lesson_id).first()
     if not lp:
         raise HTTPException(status_code=404, detail="Không tìm thấy kế hoạch bài giảng.")
-    book = db.query(Book).filter(Book.id == lp.book_id).first()
+    book = db.query(Book).filter(Book.id == lp.book_id).first() if lp.book_id else None
+    if lp.lecturer_id != user.id and not has_system_admin_scope(db, user, book):
+        if book is None or not has_scoped_book_role(db, user, roles, book):
+            raise HTTPException(status_code=403, detail="Bạn không có quyền xuất bài giảng của đơn vị/giáo trình khác.")
     book_title = book.title if book else "Giáo trình TLU SmartBook"
     export_dir = settings.storage_path / "exports" / "lessons"
     if format == "pptx":
@@ -114,8 +133,15 @@ def list_classes(
     db: Session = Depends(get_db),
 ):
     user, roles = ctx
-    if "system_admin" in roles or "lecturer" in roles:
+    if has_system_admin_scope(db, user):
         classes = db.query(Classroom).all()
+    elif "lecturer" in roles or "unit_admin" in roles:
+        enrolled_ids = {m.class_id for m in db.query(ClassMember).filter(ClassMember.user_id == user.id).all()}
+        scoped_courses = {sid for _, st, sid in get_user_role_assignments(db, user.id) if st == "course"}
+        classes = [
+            c for c in db.query(Classroom).all()
+            if c.lecturer_id == user.id or c.id in enrolled_ids or (c.course_id and c.course_id in scoped_courses)
+        ]
     else:
         classes = db.query(Classroom).join(ClassMember, ClassMember.class_id == Classroom.id).filter(ClassMember.user_id == user.id).all()
     out = []
@@ -167,12 +193,15 @@ def create_class(
 async def import_class_members_excel(
     class_id: str,
     file: UploadFile = File(...),
-    _ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "system_admin", "unit_admin")),
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "system_admin", "unit_admin")),
     db: Session = Depends(get_db),
 ):
+    user, _ = ctx
     c = db.query(Classroom).filter(Classroom.id == class_id).first()
     if not c:
         raise HTTPException(status_code=404, detail="Không tìm thấy lớp học.")
+    if c.lecturer_id != user.id and not has_system_admin_scope(db, user):
+        raise HTTPException(status_code=403, detail="Chỉ giảng viên phụ trách lớp hoặc quản trị viên mới được nhập danh sách sinh viên.")
     raw = await file.read()
     wb = openpyxl.load_workbook(io.BytesIO(raw), read_only=True)
     ws = wb.active
@@ -224,9 +253,15 @@ def create_assignment(
 @router.get("/classes/{class_id}/progress")
 def get_class_progress(
     class_id: str,
-    _ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "system_admin", "unit_admin")),
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "system_admin", "unit_admin")),
     db: Session = Depends(get_db),
 ):
+    user, _ = ctx
+    c = db.query(Classroom).filter(Classroom.id == class_id).first()
+    if not c:
+        raise HTTPException(status_code=404, detail="Không tìm thấy lớp học.")
+    if c.lecturer_id != user.id and not has_system_admin_scope(db, user):
+        raise HTTPException(status_code=403, detail="Không có quyền xem tiến độ lớp học phần của giảng viên khác.")
     members = db.query(User).join(ClassMember, ClassMember.user_id == User.id).filter(ClassMember.class_id == class_id).all()
     report = []
     for m in members:

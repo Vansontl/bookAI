@@ -160,6 +160,10 @@ class BookVersion(Base):
     total_chapters: Mapped[int] = mapped_column(Integer, default=0)
     printed_page_note: Mapped[str | None] = mapped_column(Text)
     is_current: Mapped[bool] = mapped_column(Boolean, default=False)
+    parent_version_id: Mapped[str | None] = mapped_column(String(64))
+    rollback_from_version_id: Mapped[str | None] = mapped_column(String(64))
+    storage_dir: Mapped[str | None] = mapped_column(String(512))
+    source_bundle_sha256: Mapped[str | None] = mapped_column(String(128))
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
@@ -298,6 +302,8 @@ class Resource(Base):
     is_ai_generated: Mapped[bool] = mapped_column(Boolean, default=False)
     ai_label: Mapped[str | None] = mapped_column(String(128))
     license_info: Mapped[str] = mapped_column(String(255), default="Trường Đại học Thủy lợi - Học liệu nội bộ")
+    book_id: Mapped[str | None] = mapped_column(ForeignKey("books.id", ondelete="SET NULL"))
+    access_scope: Mapped[str] = mapped_column(String(32), default="authenticated")
     status: Mapped[str] = mapped_column(String(32), default="pending_review")
     expert_verified: Mapped[bool] = mapped_column(Boolean, default=False)
     created_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
@@ -436,6 +442,7 @@ class Simulation(Base):
     incident_scenarios_json: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
     simplification_note: Mapped[str | None] = mapped_column(Text)
     source_ref: Mapped[str | None] = mapped_column(String(255))
+    access_scope: Mapped[str] = mapped_column(String(32), default="authenticated")
     status: Mapped[str] = mapped_column(String(32), default="pending_review")
     expert_verified: Mapped[bool] = mapped_column(Boolean, default=False)
 
