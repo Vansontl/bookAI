@@ -75,8 +75,13 @@ def build_and_render_ch4_flagship(
     height: int = 1080,
     samples: int = 12,
     total_frames: int = 360,
+    build_only: bool = False,
+    stage_end_frames: list[int] | None = None,
 ) -> None:
     def _kf(base_180: int) -> int:
+        if stage_end_frames is not None:
+            from blender.pipeline.cinematic_timing import remap_base_frame
+            return remap_base_frame(base_180, stage_end_frames)
         if base_180 <= 1:
             return 1
         return max(1, min(total_frames, int(round((base_180 - 1) * (total_frames - 1) / 179.0)) + 1))
@@ -86,8 +91,9 @@ def build_and_render_ch4_flagship(
 
     out_dir = ROOT_DIR / "storage" / "models" / "ch4_coc_khoan_nhoi"
     frames_dir = out_dir / "frames_hd"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    frames_dir.mkdir(parents=True, exist_ok=True)
+    if not build_only:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        frames_dir.mkdir(parents=True, exist_ok=True)
 
     _clear_scene()
     _setup_lighting({"lighting": {"preset": "studio_daylight", "sun_energy": 4.2}})
@@ -296,6 +302,10 @@ def build_and_render_ch4_flagship(
     scene.render.resolution_y = height
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
+
+    if build_only:
+        scene.frame_set(1)
+        return
 
     # Save immutable .blend & export animated WebGL GLB
     bpy.ops.wm.save_as_mainfile(filepath=str(out_dir / "scene.blend"))
