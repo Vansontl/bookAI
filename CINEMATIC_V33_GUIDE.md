@@ -24,3 +24,16 @@ Existing source MP4/VTT must be locally available. Full mode produces approximat
 Review actual surface/cutaway shots for full machine visibility, scale, moving component continuity, clipping, collision, terrain, lighting and shadow, readable captions, technical stage correctness and audio. Existing source animation simplifies boring, slurry circulation, concrete behavior and tests, and is NOT a verified simulation. The procedure, technical limits and narration require qualified instructor review. For true photorealism, acquire licensed reference photographs and manufacturer-style meshes with documented permission, compare dimensions, rig/articulate correctly, and only then replace procedural machines. No unlicensed assets included. Other 44 groups still unchanged. Avatar media unchanged. No Blender or bpy present in ChatGPT runtime, so no new image/video produced or verified here. This branch is a code candidate and not production-ready.
 
 Test: `python -m pytest tests/api/test_cinematic_timing_v33.py -q`. Run the Blender preview locally to validate API compatibility and visuals.
+
+## Follow-up improvements and actual isolated test evidence
+Stage-specific visibility hides inactive casing, cage, Tremie and inspection assemblies. Slurry geometry shrinks as the concrete rises; qualitative only. Surface shot framing checks sampled bounding-box projections of the drilling rig and widens the lens if needed. It is not a complete occlusion or collision test. Blender execution is still pending.
+
+Two timing tests were executed against copies of the new Python timing helper and tests in the ChatGPT container: **2 passed in 0.04s**. The real V3.1 VTT boundaries calculate to 632, 1245, 1787, 2387, 2920, 3414, 3933, 4374, 5056 frames (210.667 seconds at 24 FPS). No runtime Blender visual verification has been performed.
+
+Windows convenience wrapper (auto-detects Blender on PATH, BLENDER_EXECUTABLE, project .env, or Program Files; FFmpeg and FFprobe must be on PATH):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\render_cinematic_v33.ps1 -Mode preview
+# After visual and technical approval:
+powershell -ExecutionPolicy Bypass -File .\scripts\render_cinematic_v33.ps1 -Mode full
+```

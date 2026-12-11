@@ -250,6 +250,77 @@ def setup_shots(scene, ends, context):
     scene.camera=shots[0][1]
     return [(frame,cam.name,surface) for frame,cam,surface in shots]
 
+def stage_visibility(scene, ends):
+    """Do not show out-of-sequence parked assemblies floating over the site."""
+    rules = {
+        "RebarCage_Assembly": (3, 9),
+        "Tremie_Pipe_Assembly": (4, 8),
+        "Tremie_Stopper_Plug": (5, 6),
+        "Concrete_Pile_Body": (5, 9),
+        "Bentonite_Slurry_Column": (1, 7),
+        "Steel_Casing_OngVach": (0, 8),
+        "Sonic_CSL_PIT_Unit": (8, 9),
+    }
+    for name, (first, last_exclusive) in rules.items():
+        root = bpy.data.objects.get(name)
+        if root is None:
+            raise RuntimeError("Expected stage assembly missing: " + name)
+        objects = [root] + list(root.children_recursive)
+        for i in range(9):
+            frame = stage_start(ends, i)
+            for obj in objects:
+                obj.hide_render = not first <= i < last_exclusive
+                obj.keyframe_insert(data_path="hide_render", frame=frame)
+    # Illustrate displacement of slurry by the rising concrete column.
+    # This is geometric animation, not a coupled multiphase-flow calculation.
+    slurry = bpy.data.objects["Bentonite_Slurry_Column"]
+    scene.frame_set(1)
+    original_z = slurry.location.z
+    original_scale = slurry.scale.z
+    upper_z = original_z + 5.8
+    for frame, concrete_top in ((stage_start(ends,5), -11.6), (ends[5], -6.24), (ends[6], -.24)):
+        remaining = max(.02, upper_z - concrete_top)
+        slurry.location.z = upper_z - remaining / 2
+        slurry.scale.z = original_scale * remaining / 11.6
+        slurry.keyframe_insert("location",index=2,frame=frame)
+        slurry.keyframe_insert("scale",index=2,frame=frame)
+
+def fit_outdoor_rig(scene, shots):
+    """Check the principal above-ground rig bounds at sampled outdoor frames."""
+    from bpy_extras.object_utils import world_to_camera_view
+    root = bpy.data.objects.get("Rotary_Drilling_Rig")
+    if root is None:
+        raise RuntimeError("Missing principal rig for framing check")
+    report = []
+    for index, (frame, camera_name, surface) in enumerate(shots):
+        if not surface: continue
+        cam = bpy.data.objects[camera_name]
+        stop = shots[index+1][0]-1 if index+1 < len(shots) else frame
+        samples = sorted({frame,(frame+stop)//2,stop})
+        points = []
+        for f in samples:
+            scene.frame_set(f)
+            bpy.context.view_layer.update()
+            for obj in root.children_recursive:
+                if obj.type != "MESH" or obj.hide_render: continue
+                for corner in obj.bound_box:
+                    world = obj.matrix_world @ Vector(corner)
+                    if world.z >= 0: points.append(world)
+        if not points:
+            raise RuntimeError("No above-ground rig points available")
+        def bounds():
+            coords=[world_to_camera_view(scene,cam,pt) for pt in points]
+            if any(pt.z <= 0 for pt in coords): raise RuntimeError("Rig behind camera")
+            return min(p.x for p in coords),max(p.x for p in coords),min(p.y for p in coords),max(p.y for p in coords)
+        for _ in range(12):
+            left,right,bottom,top=bounds()
+            if left>=.045 and right<=.955 and bottom>=.045 and top<=.955: break
+            cam.data.lens *= .92
+        else:
+            raise RuntimeError("Outdoor rig framing check failed; adjust camera")
+        report.append({"camera":camera_name,"sample_frames":samples,"lens_mm":cam.data.lens,"normalized_bounds":list(bounds())})
+    return report
+
 def quality(scene, mode, engine):
     scene.render.engine=engine
     scene.render.resolution_x=1280 if mode=="preview" else 1920
@@ -304,7 +375,7 @@ def main():
     if not ffmpeg or not ffprobe: raise RuntimeError("ffmpeg and ffprobe must be on PATH")
     if not SOURCE_VIDEO.is_file() or not SOURCE_VTT.is_file(): raise FileNotFoundError("Missing approved candidate source video/VTT")
     ends=read_stage_ends(SOURCE_VTT)
-    hashes={str(p.relative_to(ROOT)):digest(p) for p in (SOURCE_VIDEO,SOURCE_VTT,Path(__file__),ROOT/"blender/pipeline/cinematic_timing.py",ROOT/"blender/pipeline/render_ch4_flagship.py",ROOT/"blender/pipeline/build_scene.py",ROOT/"blender/asset_generators/geotech_generators.py",ROOT/"blender/scene_templates/ch4_coc_khoan_nhoi.scene_spec.json")}
+    hashes={str(p.relative_to(ROOT)):digest(p) for p in (SOURCE_VIDEO,SOURCE_VTT,Path(__file__).resolve(),ROOT/"blender/pipeline/cinematic_timing.py",ROOT/"blender/pipeline/render_ch4_flagship.py",ROOT/"blender/pipeline/build_scene.py",ROOT/"blender/asset_generators/geotech_generators.py",ROOT/"blender/scene_templates/ch4_coc_khoan_nhoi.scene_spec.json")}
     identity={"source_sha256":hashes,"mode":args.mode,"engine":args.engine,"blender":bpy.app.version_string,"fps":FPS,"stage_end_frames":ends}
     key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()[:14]
     output=ROOT/"jobs"/"cinematic_v33"/(SCENE_ID+"_"+args.mode+"_"+key)
@@ -321,9 +392,11 @@ def main():
     rig_details()
     shots=setup_shots(scene,ends,context)
     quality(scene,args.mode,args.engine)
+    stage_visibility(scene,ends)
+    framing=fit_outdoor_rig(scene,shots)
     scene.frame_set(1)
     bpy.ops.wm.save_as_mainfile(filepath=str(output/"candidate.blend"))
-    record("rendering",shots=shots,native_frame_count=ends[-1])
+    record("rendering",shots=shots,outdoor_rig_framing=framing,native_frame_count=ends[-1])
     print("V33_OUTPUT:",output,flush=True)
     if args.mode=="preview":
         # Representative stills from both shot types and all nine stages.
@@ -332,7 +405,7 @@ def main():
             render_frame(scene,f,output/f"preview_{i:03d}.png")
         rows=math.ceil(len(frames)/4)
         subprocess.run([ffmpeg,"-y","-v","error","-framerate","1","-i",str(output/"preview_%03d.png"),"-vf",f"scale=480:-1,tile=4x{rows}:nb_frames={len(frames)}","-frames:v","1","-update","1",str(output/"contact_sheet.jpg")],check=True)
-        record("preview_ready",shots=shots,preview_frames=frames,native_frame_count=ends[-1])
+        record("preview_ready",shots=shots,outdoor_rig_framing=framing,preview_frames=frames,native_frame_count=ends[-1])
         return
     frame_dir=output/"frames"
     frame_dir.mkdir(exist_ok=True)
@@ -348,7 +421,7 @@ def main():
         raise RuntimeError("Video failed native frame/resolution/FPS gate")
     if not any(s["codec_type"]=="audio" for s in info["streams"]): raise RuntimeError("Video missing audio")
     shutil.copy2(SOURCE_VTT,output/"candidate.vtt")
-    record("candidate_rendered_pending_review",shots=shots,native_frame_count=ends[-1],video_sha256=digest(video),probe=info)
+    record("candidate_rendered_pending_review",shots=shots,outdoor_rig_framing=framing,native_frame_count=ends[-1],video_sha256=digest(video),probe=info)
 
 if __name__=="__main__":
     main()
