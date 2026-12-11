@@ -1,0 +1,112 @@
+{
+  "results": [
+    {
+      "check": "Digital Library Home is simplified (no extra resource gallery) with Auth Lock before login",
+      "status": "PASS",
+      "detail": "brand=True, lock_btn=True, simplified=True"
+    },
+    {
+      "check": "Guest direct visit to Book Reader shows AuthGateCard and renders 0 PDF canvases",
+      "status": "PASS",
+      "detail": "gate=True, canvas=0"
+    },
+    {
+      "check": "After Student login, 3D FlipBook Reader mounts PDF.js canvases cleanly",
+      "status": "PASS",
+      "detail": "canvas_count=2"
+    },
+    {
+      "check": "Page click opens Vector Zoom reader mode",
+      "status": "PASS",
+      "detail": "zoom_ui=True"
+    },
+    {
+      "check": "Book Reader Audio Player loads Vietnamese narration MP3, transcript chunks & voice toggle",
+      "status": "PASS",
+      "detail": "audio_ok=True"
+    },
+    {
+      "check": "Clicking textbook figure opens transparent 3D hologram popup with mouse orbit rotation",
+      "status": "PASS",
+      "detail": "fig_found=True, overlay_ok=True"
+    },
+    {
+      "check": "Reader AI Assistant refuses full review answers (guardrail)",
+      "status": "PASS",
+      "detail": "guardrail=True"
+    },
+    {
+      "check": "Learning Hub renders all 44 review questions & 3-level hints",
+      "status": "PASS",
+      "detail": "q44=True, hint=True"
+    },
+    {
+      "check": "Mind Map Studio auto-generates & saves personal mind map",
+      "status": "PASS",
+      "detail": "svg_nodes=35"
+    },
+    {
+      "check": "AI Exam Coach supports Q&A Tutor, Viva Oral Coach & Timed Mock Exam",
+      "status": "PASS",
+      "detail": "qa=True, oral=True, mock=True"
+    },
+    {
+      "check": "Virtual Lab loads all 45 simulations across 6 chapters",
+      "status": "PASS",
+      "detail": "sim_btn_count=45"
+    },
+    {
+      "check": "Virtual Lab sidebar keyword search filters to Barrette cleanly",
+      "status": "PASS",
+      "detail": "filtered_barrette=True"
+    },
+    {
+      "check": "Representative 3D scenes across Ch.1-Ch.6 clicked & rendered",
+      "status": "PASS",
+      "detail": "clicked=7/7"
+    },
+    {
+      "check": "Equipment 3D Library displays 36 models with Blender previews & WebGL turntable",
+      "status": "PASS",
+      "detail": "imgs=36, canvas=1"
+    },
+    {
+      "check": "Virtual Lab renders continuous looping MP4 and verified YouTube construction video tab",
+      "status": "PASS",
+      "detail": "video_loop=True, youtube_iframe=True"
+    },
+    {
+      "check": "Calculation Plugin 11 benchmark tests run & pass in UI",
+      "status": "PASS",
+      "detail": "calc=True"
+    },
+    {
+      "check": "Chapter 5 Case Study loads after authentication cleanly",
+      "status": "PASS",
+      "detail": "c5=True"
+    },
+    {
+      "check": "3D Factory shows completed Blender render jobs across scenes",
+      "status": "PASS",
+      "detail": "factory=True"
+    },
+    {
+      "check": "Admin Center loads configurable branding & RBAC dashboard",
+      "status": "PASS",
+      "detail": "admin=True"
+    },
+    {
+      "check": "Mobile 390x844 responsive layout without horizontal overflow",
+      "status": "PASS",
+      "detail": "scrollWidth=390, clientWidth=390"
+    }
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "unexpected_console_errors": [],
+  "page_errors": [],
+  "server_500s": [],
+  "all_passed": true
+}

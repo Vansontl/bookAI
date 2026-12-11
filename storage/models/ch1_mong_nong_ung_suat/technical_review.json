@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch1_mong_nong_ung_suat",
+  "simulation_level": 1,
+  "simplification_note": "Các bóng đẳng ứng suất (Boussinesq) là minh họa định tính phạm vi chiều sâu chịu ảnh hưởng z ≈ (1,5–2)B theo bề rộng móng B.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 1, Mục 1.3.2 – 1.3.3 (PDF tr. 25–30)"
+  },
+  "review_status": "pending_review"
+}

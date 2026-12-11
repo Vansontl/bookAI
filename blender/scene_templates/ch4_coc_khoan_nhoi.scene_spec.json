@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "ch4_coc_khoan_nhoi",
+  "name": "Thi công cọc khoan nhồi bê tông cốt thép (Cọc nhồi đường kính lớn)",
+  "description": "Mô phỏng 3D đầy đủ 5 giai đoạn thi công cọc khoan nhồi bằng máy khoan gầu xoắn, ống vách thép giữ thành, lồng cốt thép, cẩu phục vụ, xe trộn bê tông và đổ bê tông qua ống Tremie.",
+  "book_id": "660861c1-dde5-4f00-8756-19fb118c7a57",
+  "chapter_ref": "Chương 4",
+  "section_ref": "Mục 4.2 — Thi công cọc khoan nhồi",
+  "learning_objectives": [
+    "Hiểu cấu tạo hố khoan, ống vách thép (ống chống) và dung dịch giữ thành bentonite.",
+    "Nắm chắc trình tự: Hạ ống vách -> Khoan tạo lỗ -> Vệ sinh đáy hố khoan -> Hạ lồng thép -> Đổ bê tông rút ống Tremie."
+  ],
+  "units": "meters",
+  "coordinate_system": {
+    "up_axis": "Z",
+    "right_axis": "X",
+    "origin_note": "Z=0 là cao trình mặt đất tự nhiên."
+  },
+  "dimensions": {
+    "width_m": 16.0,
+    "depth_m": 14.0,
+    "height_m": 14.0
+  },
+  "objects": [
+    {
+      "id": "rig_rotary",
+      "name": "Máy khoan xoay cần Kelly",
+      "category": "equipment",
+      "generator": "build_drilling_rig",
+      "position": [
+        -3.5,
+        0.4,
+        0.0
+      ],
+      "visible_from_stage": 1
+    },
+    {
+      "id": "casing_1",
+      "name": "Ống vách thép đầu cọc",
+      "category": "structure",
+      "generator": "generate_bored_pile",
+      "visible_from_stage": 1
+    },
+    {
+      "id": "rebar_cage",
+      "name": "Lồng cốt thép cọc nhồi",
+      "category": "structure",
+      "generator": "generate_rebar_cage",
+      "visible_from_stage": 3
+    },
+    {
+      "id": "tremie_1",
+      "name": "Ống dẫn vữa Tremie & Phễu đổ",
+      "category": "structure",
+      "generator": "generate_bored_pile",
+      "visible_from_stage": 4
+    }
+  ],
+  "materials": [
+    {
+      "id": "Mat_Steel_Casing",
+      "name": "Thép ống vách",
+      "base_color": [
+        0.82,
+        0.35,
+        0.08,
+        1.0
+      ],
+      "roughness": 0.38,
+      "metallic": 0.75
+    },
+    {
+      "id": "Mat_Concrete",
+      "name": "Bê tông mác cao",
+      "base_color": [
+        0.64,
+        0.66,
+        0.68,
+        1.0
+      ],
+      "roughness": 0.78,
+      "metallic": 0.02
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Máy khoan xoay bánh xích"
+    },
+    {
+      "name": "Cần trục xích & Xe trộn bê tông"
+    }
+  ],
+  "geology_layers": [
+    {
+      "id": "layer_1",
+      "name": "Lớp 1: Đất đắp / Sét dẻo mềm",
+      "top_z": 0.0,
+      "bottom_z": -2.4,
+      "soil_type": "clay_soft",
+      "color": [
+        0.58,
+        0.44,
+        0.3,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_2",
+      "name": "Lớp 2: Bùn sét hữu cơ yếu",
+      "top_z": -2.4,
+      "bottom_z": -6.8,
+      "soil_type": "mud_soft",
+      "color": [
+        0.38,
+        0.34,
+        0.29,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_3",
+      "name": "Lớp 3: Cát hạt trung bão hòa",
+      "top_z": -6.8,
+      "bottom_z": -9.8,
+      "soil_type": "sand",
+      "color": [
+        0.76,
+        0.65,
+        0.42,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_4",
+      "name": "Lớp 4: Sét cứng / Đá chịu lực",
+      "top_z": -9.8,
+      "bottom_z": -13.2,
+      "soil_type": "bearing_rock",
+      "color": [
+        0.36,
+        0.39,
+        0.44,
+        1.0
+      ]
+    }
+  ],
+  "structural_elements": [
+    {
+      "name": "Cọc khoan nhồi D1000 L=12m"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_main",
+      "name": "Toàn cảnh mặt cắt thi công",
+      "location": [
+        11.0,
+        -25.0,
+        5.4
+      ],
+      "target": [
+        -0.5,
+        0.5,
+        -0.6
+      ],
+      "lens_mm": 19
+    },
+    {
+      "id": "cam_detail",
+      "name": "Cận cảnh phễu Tremie",
+      "location": [
+        6.5,
+        -7.5,
+        3.5
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.5
+      ],
+      "lens_mm": 35
+    }
+  ],
+  "lighting": {
+    "preset": "studio_daylight",
+    "sun_energy": 3.5,
+    "ambient_strength": 0.9
+  },
+  "stages": [
+    {
+      "step_index": 1,
+      "title": "Định vị & Hạ ống vách thép",
+      "purpose": "Ổn định miệng hố khoan, chống sạt lở tầng đất mặt và dẫn hướng cần khoan.",
+      "tasks": [
+        "Định vị tim cọc",
+        "Hạ ống vách sâu 3.2m"
+      ],
+      "equipment_used": [
+        "Máy khoan xoay",
+        "Ống vách thép"
+      ],
+      "qc_checks": [
+        "Độ thẳng đứng <= 1%",
+        "Sai số tim cọc"
+      ],
+      "technical_notes": "Giữ mực dung dịch cao hơn MNN.",
+      "source_ref": "Chương 4 — Mục 4.2",
+      "frame_start": 1,
+      "frame_end": 12
+    },
+    {
+      "step_index": 2,
+      "title": "Khoan tạo lỗ & Giữ thành",
+      "purpose": "Đưa gầu khoan xuống tầng đất chịu lực đồng thời cấp dung dịch giữ thành.",
+      "tasks": [
+        "Khoan xoay cần Kelly",
+        "Kiểm tra độ sâu & mùn khoan"
+      ],
+      "equipment_used": [
+        "Cần Kelly",
+        "Gầu khoan xoay"
+      ],
+      "qc_checks": [
+        "Độ sâu mũi khoan",
+        "Tỷ trọng dung dịch"
+      ],
+      "technical_notes": "Tránh rút gầu quá nhanh gây hiệu ứng piston hút sụt thành.",
+      "source_ref": "Chương 4 — Mục 4.2",
+      "frame_start": 13,
+      "frame_end": 24
+    },
+    {
+      "step_index": 3,
+      "title": "Vệ sinh đáy & Hạ lồng thép",
+      "purpose": "Loại bỏ mùn lắng đáy hố khoan và đặt khung cốt thép chịu lực.",
+      "tasks": [
+        "Thổi rửa đáy hố khoan",
+        "Cẩu nối hạ lồng thép"
+      ],
+      "equipment_used": [
+        "Lồng thép D1000",
+        "Cẩu phục vụ"
+      ],
+      "qc_checks": [
+        "Chiều dày cặn lắng",
+        "Chiều dày lớp bảo vệ"
+      ],
+      "technical_notes": "Gắn con kê định tâm dọc theo lồng thép.",
+      "source_ref": "Chương 4 — Mục 4.2",
+      "frame_start": 25,
+      "frame_end": 36
+    },
+    {
+      "step_index": 4,
+      "title": "Lắp đặt ống đổ bê tông Tremie",
+      "purpose": "Dẫn bê tông trực tiếp xuống đáy hố khoan mà không bị phân tầng hay lẫn dung dịch.",
+      "tasks": [
+        "Lắp từng đốt ống kín nước",
+        "Đặt nút cầu cách ly trước mẻ đầu"
+      ],
+      "equipment_used": [
+        "Ống Tremie D219",
+        "Phễu tiếp bê tông"
+      ],
+      "qc_checks": [
+        "Độ kín khớp nối ren",
+        "Khoảng hở đáy ống 20-30cm"
+      ],
+      "technical_notes": "Mẻ bê tông đầu phải đủ dâng ngập chân ống tối thiểu 1.5m.",
+      "source_ref": "Chương 4 — Mục 4.2",
+      "frame_start": 37,
+      "frame_end": 44
+    },
+    {
+      "step_index": 5,
+      "title": "Đổ bê tông liên tục & Rút dần ống",
+      "purpose": "Đẩy dung dịch giữ thành trào lên trên, tạo thân cọc đặc chắc.",
+      "tasks": [
+        "Đổ bê tông liên tục",
+        "Cắt dần các đốt ống trên khi dâng cao"
+      ],
+      "equipment_used": [
+        "Xe trộn bê tông",
+        "Ống Tremie"
+      ],
+      "qc_checks": [
+        "Độ sụt 18-22cm",
+        "Chiều sâu ngập ống > 2m"
+      ],
+      "technical_notes": "Tuyệt đối không rút đầu ống Tremie lên trên mặt bê tông khi đang đổ.",
+      "source_ref": "Chương 4 — Mục 4.2",
+      "frame_start": 45,
+      "frame_end": 60
+    }
+  ],
+  "animations": [
+    {
+      "target": "kelly_bar",
+      "type": "vertical_stroke"
+    },
+    {
+      "target": "rebar_cage",
+      "type": "lowering"
+    },
+    {
+      "target": "concrete",
+      "type": "rising_pour"
+    }
+  ],
+  "labels": [
+    {
+      "id": "lbl_casing",
+      "text": "Ống vách thép (Casing)",
+      "anchor_position": [
+        0.8,
+        0.0,
+        0.4
+      ]
+    },
+    {
+      "id": "lbl_cage",
+      "text": "Lồng cốt thép",
+      "anchor_position": [
+        0.6,
+        0.0,
+        -4.5
+      ]
+    },
+    {
+      "id": "lbl_tremie",
+      "text": "Ống Tremie & Phễu đổ",
+      "anchor_position": [
+        0.5,
+        0.0,
+        2.2
+      ]
+    }
+  ],
+  "annotations": [],
+  "principle_description": "Thay thế đất yếu bằng bê tông đổ tại chỗ trong hố khoan giữ ổn định bằng ống vách và dung dịch khoan.",
+  "input_parameters": {
+    "pile_diameter_m": 1.0,
+    "pile_length_m": 12.0,
+    "casing_length_m": 3.2
+  },
+  "simulation_level": 1,
+  "simplification_note": "Cấp 1 — Mô phỏng trình tự hình học phục vụ trực quan; kích thước máy và ống đơn giản hóa theo tỷ lệ giảng dạy.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 4 — Mục 4.2"
+  },
+  "review_status": "approved",
+  "output_formats": [
+    "blend",
+    "glb",
+    "png_frames",
+    "mp4",
+    "webp_preview",
+    "webp_thumb"
+  ]
+}

@@ -1,0 +1,5 @@
+[0.0s - 1.5s] Giai đoạn 1: Định vị tim cọc và hạ ống vách thép bảo vệ miệng hố khoan.
+[1.5s - 3.0s] Giai đoạn 2: Khoan tạo lỗ bằng gầu xoay đồng thời bơm dung dịch giữ thành hố khoan.
+[3.0s - 4.5s] Giai đoạn 3: Thổi rửa cặn lắng đáy hố và hạ lồng cốt thép đúng cao trình thiết kế.
+[4.5s - 5.5s] Giai đoạn 4: Lắp dựng ống đổ bê tông Tremie có phễu chứa bên trên.
+[5.5s - 7.5s] Giai đoạn 5: Đổ bê tông liên tục từ đáy lên, luôn giữ chân ống ngập sâu tối thiểu 2 mét trong bê tông.

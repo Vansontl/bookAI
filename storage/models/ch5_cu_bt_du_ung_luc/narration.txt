@@ -1,0 +1,4 @@
+[0.0s - 2.5s] Giai đoạn 1: Kiểm tra cọc ván BT DƯL, cẩu bằng đòn treo & dựng khung dẫn hướng 2 tầng. Bảo vệ khớp nối mộng âm dương mảnh và đảm bảo tuyến tường cừ thẳng tắp
+[2.5s - 5.0s] Giai đoạn 2: Lắp đầu nối ống xói, kiểm tra bép phun mũi & kẹp búa rung có đệm đầu. Giảm lực cản mũi cọc ở tầng cát chặt bằng tia nước cao áp, tránh vỡ đầu cọc khi rung
+[5.0s - 7.5s] Giai đoạn 3: Hạ cừ bằng rung kết hợp xói nước & chốt cao độ bằng rung thuần. Đưa cọc BTDUL trượt êm qua cát chặt và đóng kín khóa khớp mộng vào cọc trước
+[7.5s - 10.0s] Giai đoạn 4: Làm sạch rãnh khóa mạch & bơm vữa xi măng chống thấm mối nối. Biến hàng cừ đơn lẻ thành tường kè / tường vây ngăn nước liền kín tuyệt đối

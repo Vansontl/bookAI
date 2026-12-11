@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "ch2_co_ket_chan_khong",
+  "name": "Chương 2 (2.3.2): Cố kết Chân không (Vacuum Consolidation + Màng kín khí)",
+  "description": "Trực quan hệ thống cố kết chân không khép kín gồm lưới bấc thấm PVD, hệ ống lọc ngang đục lỗ, rãnh tường sét/bentonite khóa kín khí xung quanh bãi, màng HDPE/PVC nhiều lớp và trạm bơm hút chân không tạo chênh áp âm ép co ngót nền đất yếu hướng tâm.",
+  "book_id": "660861c1-dde5-4f00-8756-19fb118c7a57",
+  "chapter_ref": "Chương 2",
+  "section_ref": "Mục 2.3.2 — Cố kết chân không (Vacuum Consolidation)",
+  "learning_objectives": [
+    "Tạo mạng đường dẫn thu nước liên thông giữa bấc đứng và các tuyến ống lọc nằm ngang"
+  ],
+  "units": "meters",
+  "coordinate_system": {
+    "up_axis": "Z",
+    "right_axis": "X"
+  },
+  "dimensions": {
+    "width_m": 18.0,
+    "depth_m": 14.0,
+    "height_m": 12.0
+  },
+  "objects": [
+    {
+      "id": "ch2_co_ket_chan_khong",
+      "name": "Chương 2 (2.3.2): Cố kết Chân không (Vacuum Consolidation + Màng kín khí)",
+      "category": "structure",
+      "generator": "ch2_co_ket_chan_khong",
+      "visible_from_stage": 1
+    }
+  ],
+  "materials": [
+    {
+      "id": "Mat_Default",
+      "name": "Vật liệu địa kỹ thuật",
+      "base_color": [
+        0.42,
+        0.44,
+        0.46,
+        1.0
+      ],
+      "roughness": 0.72
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Máy cắm bấc mandrel, ống thu nước đục lỗ PVC Ø60–90 mm"
+    }
+  ],
+  "geology_layers": [
+    {
+      "id": "layer_1",
+      "name": "Lớp 1: Đất đắp / Sét dẻo mềm",
+      "top_z": 0.0,
+      "bottom_z": -2.4,
+      "soil_type": "clay_soft",
+      "color": [
+        0.58,
+        0.44,
+        0.3,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_2",
+      "name": "Lớp 2: Bùn sét hữu cơ yếu",
+      "top_z": -2.4,
+      "bottom_z": -6.8,
+      "soil_type": "mud_soft",
+      "color": [
+        0.38,
+        0.34,
+        0.29,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_3",
+      "name": "Lớp 3: Cát hạt trung bão hòa",
+      "top_z": -6.8,
+      "bottom_z": -9.8,
+      "soil_type": "sand",
+      "color": [
+        0.76,
+        0.65,
+        0.42,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_4",
+      "name": "Lớp 4: Sét cứng / Đá chịu lực",
+      "top_z": -9.8,
+      "bottom_z": -13.2,
+      "soil_type": "bearing_rock",
+      "color": [
+        0.36,
+        0.39,
+        0.44,
+        1.0
+      ]
+    }
+  ],
+  "structural_elements": [
+    {
+      "name": "Chương 2 (2.3.2): Cố kết Chân không (Vacuum Consolidation + Màng kín khí)"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_main",
+      "name": "Góc nhìn kỹ thuật chính",
+      "location": [
+        9.5,
+        -22.5,
+        5.2
+      ],
+      "target": [
+        -0.5,
+        0.8,
+        -1.8
+      ],
+      "lens_mm": 19
+    }
+  ],
+  "lighting": {
+    "preset": "studio_daylight",
+    "sun_energy": 3.5,
+    "ambient_strength": 0.9
+  },
+  "stages": [
+    {
+      "step_index": 1,
+      "title": "Trải đệm cát, cắm bấc thấm PVD & đặt ống thu ngang đục lỗ",
+      "purpose": "Tạo mạng đường dẫn thu nước liên thông giữa bấc đứng và các tuyến ống lọc nằm ngang",
+      "tasks": [
+        "Rải đệm cát sạch 40–50 cm",
+        "Cắm lưới bấc thấm PVD",
+        "Đào rãnh nông trải ống lọc PVC gợn sóng bọc vải địa nối chữ T vào đầu bấc"
+      ],
+      "equipment_used": [
+        "Máy cắm bấc mandrel, ống thu nước đục lỗ PVC Ø60–90 mm"
+      ],
+      "qc_checks": [
+        "Liên kết đầu bấc–ống ngang kín chắc",
+        "Độ dốc thủy lực ống"
+      ],
+      "technical_notes": "Đắp phủ lớp cát mịn bảo vệ ống trước khi trải màng.",
+      "source_ref": "Mục 2.3.2.5",
+      "frame_start": 1,
+      "frame_end": 6
+    },
+    {
+      "step_index": 2,
+      "title": "Đào rãnh khóa biên ngập bùn & phủ vải địa đệm + màng kín khí HDPE/PVC",
+      "purpose": "Cách ly hoàn toàn bãi xử lý với áp suất khí quyển và rò rỉ nước ngầm ngang",
+      "tasks": [
+        "Đào rãnh neo xung quanh bãi sâu cắt qua lớp thấm mặt đổ bùn bentonite",
+        "Trải 2 lớp vải bảo vệ và hàn kép 2–3 lớp màng kín khí PVC/HDPE ngàm mép vào rãnh bùn"
+      ],
+      "equipment_used": [
+        "Máy đào rãnh, máy hàn kép nhiệt màng HDPE, đồng hồ đo chân không"
+      ],
+      "qc_checks": [
+        "Kiểm tra kín mối hàn màng bằng áp suất khí",
+        "Mực nước bịt rãnh biên"
+      ],
+      "technical_notes": "Rò rỉ màng khiến áp lực chân không không đạt được 70–80 kPa.",
+      "source_ref": "Mục 2.3.2.6",
+      "frame_start": 7,
+      "frame_end": 12
+    },
+    {
+      "step_index": 3,
+      "title": "Khởi động trạm bơm chân không tạo áp suất âm 70–85 kPa",
+      "purpose": "Giảm áp lực nước lỗ rỗng âm nhanh chóng làm tăng ứng suất hiệu quả đẳng hướng",
+      "tasks": [
+        "Lắp nối ống hút tới cụm bơm chân không vòng nước có bình tách khí–nước",
+        "Hút thử rò rỉ 7 ngày đạt ≥ 75–80 kPa ổn định dưới màng"
+      ],
+      "equipment_used": [
+        "Trạm bơm chân không vòng nước 10–15 kW/1000m², cảm biến piezometer"
+      ],
+      "qc_checks": [
+        "Áp lực chân không đạt ≥ 70–80 kPa liên tục",
+        "Chuyển vị ngang co VÀO tâm bãi"
+      ],
+      "technical_notes": "Do tạo ứng suất đẳng hướng nên có thể tăng tải nhanh hơn đắp đất thông thường mà không lo trượt trồi biên.",
+      "source_ref": "Mục 2.3.2.1 & 2.3.2.6",
+      "frame_start": 13,
+      "frame_end": 18
+    },
+    {
+      "step_index": 4,
+      "title": "Quan trắc độ cố kết & kết hợp đắp thêm đất nhẹ nếu cần",
+      "purpose": "Đạt độ lún cố kết mục tiêu U ≥ 85–90% trước khi cắt bơm",
+      "tasks": [
+        "Theo dõi lún bề mặt (≤ 1–2 mm/ngày trong 10 ngày cuối)",
+        "Đo lún sâu & áp lực lỗ rỗng âm"
+      ],
+      "equipment_used": [
+        "Bàn đo lún, ống inclinometer, áp kế chân không"
+      ],
+      "qc_checks": [
+        "Tỷ lệ cố kết thực tế (phương pháp Asaoka) đạt thiết kế"
+      ],
+      "technical_notes": "Ngừng bơm kiểm tra hồi đàn hồi trước khi nghiệm thu.",
+      "source_ref": "Mục 2.3.2.6",
+      "frame_start": 19,
+      "frame_end": 24
+    }
+  ],
+  "animations": [
+    {
+      "target": "ch2_co_ket_chan_khong",
+      "type": "staged_construction"
+    }
+  ],
+  "labels": [
+    {
+      "id": "lbl_main",
+      "text": "Chương 2 (2.3.2): Cố kết Chân không (Vacuum Consolidation + Màng kín khí)",
+      "anchor_position": [
+        0.0,
+        0.0,
+        1.2
+      ]
+    }
+  ],
+  "annotations": [],
+  "principle_description": "Trực quan hệ thống cố kết chân không khép kín gồm lưới bấc thấm PVD, hệ ống lọc ngang đục lỗ, rãnh tường sét/bentonite khóa kín khí xung quanh bãi, màng HDPE/PVC nhiều lớp và trạm bơm hút chân không tạo chênh áp âm ép co ngót nền đất yếu hướng tâm.",
+  "input_parameters": {
+    "vacuum_kpa": 78,
+    "pvd_spacing_m": 1.0
+  },
+  "simulation_level": 2,
+  "simplification_note": "Độ võng màng kín khí tỷ lệ định tính với áp suất chân không (kPa); mô phỏng cơ chế nén đẳng hướng giúp đất co vào tâm không bị trồi biên.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 2, Mục 2.3.2 (PDF tr. 58–71)"
+  },
+  "review_status": "pending_review",
+  "output_formats": [
+    "blend",
+    "glb",
+    "png_frames",
+    "mp4",
+    "webp_preview",
+    "webp_thumb"
+  ]
+}

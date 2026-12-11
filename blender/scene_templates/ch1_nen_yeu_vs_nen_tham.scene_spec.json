@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "ch1_nen_yeu_vs_nen_tham",
+  "name": "Chương 1 (1.2.2): Phân biệt Nền đất yếu (Lún/Trượt) và Nền thấm (Xói ngầm/Đẩy ngược)",
+  "description": "Mô hình song song hai loại nền cần xử lý trọng tâm trong giáo trình: (Trái) Nền bùn sét yếu bão hòa độ rỗng cao dễ lún lớn & trồi trượt khi gia tải; (Phải) Nền cát sỏi/đá nứt nẻ chịu dòng thấm chênh cột nước gây xói ngầm và đẩy nổi.",
+  "book_id": "660861c1-dde5-4f00-8756-19fb118c7a57",
+  "chapter_ref": "Chương 1",
+  "section_ref": "Mục 1.2.2 — Phân biệt Nền đất yếu và Nền thấm",
+  "learning_objectives": [
+    "Xác định các chỉ tiêu đặc trưng: e > 1,0, độ ẩm gần giới hạn chảy, cu < 25 kPa"
+  ],
+  "units": "meters",
+  "coordinate_system": {
+    "up_axis": "Z",
+    "right_axis": "X"
+  },
+  "dimensions": {
+    "width_m": 17.0,
+    "depth_m": 14.0,
+    "height_m": 13.0
+  },
+  "objects": [
+    {
+      "id": "ch1_nen_yeu_vs_nen_tham",
+      "name": "Chương 1 (1.2.2): Phân biệt Nền đất yếu (Lún/Trượt) và Nền thấm (Xói ngầm/Đẩy ngược)",
+      "category": "structure",
+      "generator": "ch1_nen_yeu_vs_nen_tham",
+      "visible_from_stage": 1
+    }
+  ],
+  "materials": [
+    {
+      "id": "Mat_Default",
+      "name": "Vật liệu địa kỹ thuật",
+      "base_color": [
+        0.42,
+        0.44,
+        0.46,
+        1.0
+      ],
+      "roughness": 0.72
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Ống mẫu đất nguyên dạng, cắt cánh"
+    }
+  ],
+  "geology_layers": [
+    {
+      "id": "layer_1",
+      "name": "Lớp 1: Đất đắp / Sét dẻo mềm",
+      "top_z": 0.0,
+      "bottom_z": -2.4,
+      "soil_type": "clay_soft",
+      "color": [
+        0.58,
+        0.44,
+        0.3,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_2",
+      "name": "Lớp 2: Bùn sét hữu cơ yếu",
+      "top_z": -2.4,
+      "bottom_z": -6.8,
+      "soil_type": "mud_soft",
+      "color": [
+        0.38,
+        0.34,
+        0.29,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_3",
+      "name": "Lớp 3: Cát hạt trung bão hòa",
+      "top_z": -6.8,
+      "bottom_z": -9.8,
+      "soil_type": "sand",
+      "color": [
+        0.76,
+        0.65,
+        0.42,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_4",
+      "name": "Lớp 4: Sét cứng / Đá chịu lực",
+      "top_z": -9.8,
+      "bottom_z": -13.2,
+      "soil_type": "bearing_rock",
+      "color": [
+        0.36,
+        0.39,
+        0.44,
+        1.0
+      ]
+    }
+  ],
+  "structural_elements": [
+    {
+      "name": "Chương 1 (1.2.2): Phân biệt Nền đất yếu (Lún/Trượt) và Nền thấm (Xói ngầm/Đẩy ngược)"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_main",
+      "name": "Góc nhìn kỹ thuật chính",
+      "location": [
+        10.0,
+        -23.0,
+        5.2
+      ],
+      "target": [
+        0.0,
+        0.8,
+        -1.2
+      ],
+      "lens_mm": 19
+    }
+  ],
+  "lighting": {
+    "preset": "studio_daylight",
+    "sun_energy": 3.5,
+    "ambient_strength": 0.9
+  },
+  "stages": [
+    {
+      "step_index": 1,
+      "title": "Nhận diện Nền đất yếu (Mục 1.2.2.1)",
+      "purpose": "Xác định các chỉ tiêu đặc trưng: e > 1,0, độ ẩm gần giới hạn chảy, cu < 25 kPa",
+      "tasks": [
+        "Quan sát lớp bùn sét nhão mực nước ngầm cao",
+        "Đánh giá hệ số thấm nhỏ (k = 10⁻⁷–10⁻⁹ cm/s) thoát nước chậm"
+      ],
+      "equipment_used": [
+        "Ống mẫu đất nguyên dạng, cắt cánh"
+      ],
+      "qc_checks": [
+        "Hệ số rỗng e, độ sệt B, lực dính cu"
+      ],
+      "technical_notes": "Đặc trưng: sức chịu tải thấp, biến dạng lớn, cố kết kéo dài nhiều năm.",
+      "source_ref": "Mục 1.2.2.1",
+      "frame_start": 1,
+      "frame_end": 6
+    },
+    {
+      "step_index": 2,
+      "title": "Hiện tượng lún lớn & trượt trồi ở Nền đất yếu khi chất tải",
+      "purpose": "Hiểu cơ chế áp lực nước lỗ rỗng tăng cao làm mất sức chống cắt",
+      "tasks": [
+        "Mô phỏng đắp tải nặng trực tiếp không gia cố dẫn tới cung trượt bên"
+      ],
+      "equipment_used": [
+        "Mốc quan trắc lún & ống đo nghiêng"
+      ],
+      "qc_checks": [
+        "Tốc độ lún & chuyển vị trồi hai bên chân khối đắp"
+      ],
+      "technical_notes": "Định hướng xử lý Chương 2: bấc thấm, đầm nén, cọc cát, cọc xi măng đất.",
+      "source_ref": "Mục 1.2.2.1",
+      "frame_start": 7,
+      "frame_end": 12
+    },
+    {
+      "step_index": 3,
+      "title": "Nhận diện Nền thấm & dòng chảy dưới công trình thủy lợi (Mục 1.2.2.2)",
+      "purpose": "Phân biệt đá nứt nẻ & tầng cuội sỏi cát có hệ số thấm k lớn",
+      "tasks": [
+        "Quan sát chênh lệch cột nước thượng – hạ lưu H tạo gradien thủy lực i"
+      ],
+      "equipment_used": [
+        "Thí nghiệm ép nước Lugeon (đá) / đổ nước (cát sỏi)"
+      ],
+      "qc_checks": [
+        "Lưu lượng thấm q (Lugeon) và gradien i"
+      ],
+      "technical_notes": "Gây thất thoát nước hồ chứa và tạo áp lực đẩy ngược dưới đáy đập.",
+      "source_ref": "Mục 1.2.2.2",
+      "frame_start": 13,
+      "frame_end": 18
+    },
+    {
+      "step_index": 4,
+      "title": "Nguy cơ Xói ngầm (Piping) & Đẩy ngược (Uplift) cần chống thấm",
+      "purpose": "Hiểu lý do phải cắt dòng thấm hoặc kéo dài đường thấm sang Chương 3",
+      "tasks": [
+        "Theo dõi gradien ra i_ra vượt giới hạn cuốn trôi hạt mịn hạ lưu (sủi mạch)"
+      ],
+      "equipment_used": [
+        "Ống đo áp lực thấm Piezometer"
+      ],
+      "qc_checks": [
+        "Kiểm tra i_ra < [i_cp] theo công thức chống xói"
+      ],
+      "technical_notes": "Định hướng xử lý Chương 3: màn khoan phụt xi măng/sét, tường hào bentonite.",
+      "source_ref": "Mục 1.2.2.2",
+      "frame_start": 19,
+      "frame_end": 24
+    }
+  ],
+  "animations": [
+    {
+      "target": "ch1_nen_yeu_vs_nen_tham",
+      "type": "staged_construction"
+    }
+  ],
+  "labels": [
+    {
+      "id": "lbl_main",
+      "text": "Chương 1 (1.2.2): Phân biệt Nền đất yếu (Lún/Trượt) và Nền thấm (Xói ngầm/Đẩy ngược)",
+      "anchor_position": [
+        0.0,
+        0.0,
+        1.2
+      ]
+    }
+  ],
+  "annotations": [],
+  "principle_description": "Mô hình song song hai loại nền cần xử lý trọng tâm trong giáo trình: (Trái) Nền bùn sét yếu bão hòa độ rỗng cao dễ lún lớn & trồi trượt khi gia tải; (Phải) Nền cát sỏi/đá nứt nẻ chịu dòng thấm chênh cột nước gây xói ngầm và đẩy nổi.",
+  "input_parameters": {
+    "hydraulic_head_m": 10
+  },
+  "simulation_level": 1,
+  "simplification_note": "So sánh định tính vector dòng thấm & mặt trượt cung tròn để sinh viên chọn đúng nhóm công nghệ Chương 2 (xử lý nền yếu) hay Chương 3 (xử lý nền thấm).",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 1, Mục 1.2.2.1 – 1.2.2.2 (PDF tr. 19–24)"
+  },
+  "review_status": "pending_review",
+  "output_formats": [
+    "blend",
+    "glb",
+    "png_frames",
+    "mp4",
+    "webp_preview",
+    "webp_thumb"
+  ]
+}

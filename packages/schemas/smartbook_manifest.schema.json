@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tlu.edu.vn/schemas/smartbook/smartbook_manifest.schema.json",
+  "title": "SmartBook Content Package Manifest (.smartbook.zip)",
+  "type": "object",
+  "required": [
+    "package_format_version",
+    "exported_at",
+    "book",
+    "version",
+    "chapters",
+    "sections",
+    "pages",
+    "hotspots",
+    "resources",
+    "review_questions",
+    "integrity"
+  ],
+  "properties": {
+    "package_format_version": { "type": "string", "const": "2.0.0" },
+    "exported_at": { "type": "string" },
+    "book": {
+      "type": "object",
+      "required": ["id", "slug", "title", "domain", "language"],
+      "properties": {
+        "id": { "type": "string" },
+        "slug": { "type": "string" },
+        "title": { "type": "string" },
+        "domain": { "type": "string" },
+        "language": { "type": "string" },
+        "authors": { "type": "array", "items": { "type": "string" } },
+        "publisher_info": { "type": "object" },
+        "license": { "type": "string" }
+      }
+    },
+    "version": {
+      "type": "object",
+      "required": ["id", "version_label", "status", "pdf_path", "pdf_sha256"],
+      "properties": {
+        "id": { "type": "string" },
+        "version_label": { "type": "string" },
+        "status": { "type": "string" },
+        "pdf_path": { "type": "string" },
+        "pdf_sha256": { "type": "string" }
+      }
+    },
+    "chapters": { "type": "array", "items": { "type": "object" } },
+    "sections": { "type": "array", "items": { "type": "object" } },
+    "pages": { "type": "array", "items": { "type": "object" } },
+    "hotspots": { "type": "array", "items": { "type": "object" } },
+    "resources": { "type": "array", "items": { "type": "object" } },
+    "glossary_terms": { "type": "array", "items": { "type": "object" } },
+    "concept_maps": { "type": "array", "items": { "type": "object" } },
+    "simulations": { "type": "array", "items": { "type": "object" } },
+    "review_questions": { "type": "array", "items": { "type": "object" } },
+    "question_hints": { "type": "array", "items": { "type": "object" } },
+    "practice_questions": { "type": "array", "items": { "type": "object" } },
+    "integrity": {
+      "type": "object",
+      "required": ["file_hashes"],
+      "properties": {
+        "file_hashes": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    }
+  }
+}

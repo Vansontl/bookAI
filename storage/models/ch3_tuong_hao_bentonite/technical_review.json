@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch3_tuong_hao_bentonite",
+  "simulation_level": 1,
+  "simplification_note": "Minh họa rãnh hào đào liên tục không có khớp nối rời như cừ thép, phù hợp chống thấm đê/đập vùng cát pha sỏi.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 3, Mục 3.4 (PDF tr. 144–147)"
+  },
+  "review_status": "pending_review"
+}

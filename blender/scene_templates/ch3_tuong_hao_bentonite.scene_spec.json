@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "ch3_tuong_hao_bentonite",
+  "name": "Chương 3 (3.4): Chống thấm bằng Tường hào Bentonite (Slurry Trench)",
+  "description": "Mô phỏng công nghệ đào rãnh liên tục bằng gầu ngoạm thủy lực hoặc máy đào gầu sâu giữ thành tuyệt đối bằng dung dịch sét bentonite cao hơn MNN tối thiểu 90 cm, vệ sinh khí nén đáy hào, trộn đất–bentonite (hoặc xi măng–bentonite) lấp hào trượt đều theo dốc tự nhiên tạo màn tường chống thấm liên tục qua tầng thấm sâu.",
+  "book_id": "660861c1-dde5-4f00-8756-19fb118c7a57",
+  "chapter_ref": "Chương 3",
+  "section_ref": "Mục 3.4 — Chống thấm bằng Tường hào Bentonite",
+  "learning_objectives": [
+    "Định hướng chính xác tuyến hào, chống sập mép mặt và cấp dung dịch giữ thành"
+  ],
+  "units": "meters",
+  "coordinate_system": {
+    "up_axis": "Z",
+    "right_axis": "X"
+  },
+  "dimensions": {
+    "width_m": 17.0,
+    "depth_m": 14.0,
+    "height_m": 14.0
+  },
+  "objects": [
+    {
+      "id": "ch3_tuong_hao_bentonite",
+      "name": "Chương 3 (3.4): Chống thấm bằng Tường hào Bentonite (Slurry Trench)",
+      "category": "structure",
+      "generator": "ch3_tuong_hao_bentonite",
+      "visible_from_stage": 1
+    }
+  ],
+  "materials": [
+    {
+      "id": "Mat_Default",
+      "name": "Vật liệu địa kỹ thuật",
+      "base_color": [
+        0.42,
+        0.44,
+        0.46,
+        1.0
+      ],
+      "roughness": 0.72
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Trạm trộn bồn thủy lực bentonite, đồng hồ cân tỷ trọng & phễu Marsh"
+    }
+  ],
+  "geology_layers": [
+    {
+      "id": "layer_1",
+      "name": "Lớp 1: Đất đắp / Sét dẻo mềm",
+      "top_z": 0.0,
+      "bottom_z": -2.4,
+      "soil_type": "clay_soft",
+      "color": [
+        0.58,
+        0.44,
+        0.3,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_2",
+      "name": "Lớp 2: Bùn sét hữu cơ yếu",
+      "top_z": -2.4,
+      "bottom_z": -6.8,
+      "soil_type": "mud_soft",
+      "color": [
+        0.38,
+        0.34,
+        0.29,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_3",
+      "name": "Lớp 3: Cát hạt trung bão hòa",
+      "top_z": -6.8,
+      "bottom_z": -9.8,
+      "soil_type": "sand",
+      "color": [
+        0.76,
+        0.65,
+        0.42,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_4",
+      "name": "Lớp 4: Sét cứng / Đá chịu lực",
+      "top_z": -9.8,
+      "bottom_z": -13.2,
+      "soil_type": "bearing_rock",
+      "color": [
+        0.36,
+        0.39,
+        0.44,
+        1.0
+      ]
+    }
+  ],
+  "structural_elements": [
+    {
+      "name": "Chương 3 (3.4): Chống thấm bằng Tường hào Bentonite (Slurry Trench)"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_main",
+      "name": "Góc nhìn kỹ thuật chính",
+      "location": [
+        9.5,
+        -23.5,
+        5.4
+      ],
+      "target": [
+        0.0,
+        0.8,
+        -1.0
+      ],
+      "lens_mm": 19
+    }
+  ],
+  "lighting": {
+    "preset": "studio_daylight",
+    "sun_energy": 3.5,
+    "ambient_strength": 0.9
+  },
+  "stages": [
+    {
+      "step_index": 1,
+      "title": "Đắp tường dẫn hướng miệng hào & vận hành trạm trộn Bentonite",
+      "purpose": "Định hướng chính xác tuyến hào, chống sập mép mặt và cấp dung dịch giữ thành",
+      "tasks": [
+        "Xây 2 tường dẫn hướng dọc tuyến hào",
+        "Khuấy trộn bentonite cấp cho hồ chứa trương nở ≥ 24 giờ đạt tỷ trọng 1,03–1,12"
+      ],
+      "equipment_used": [
+        "Trạm trộn bồn thủy lực bentonite, đồng hồ cân tỷ trọng & phễu Marsh"
+      ],
+      "qc_checks": [
+        "Độ nhớt Marsh 32–45 giây",
+        "Độ pH 7–10"
+      ],
+      "technical_notes": "Mặt thoáng bentonite trong hào phải luôn duy trì cao hơn MNN ≥ 0,9–1,2 m.",
+      "source_ref": "Mục 3.4.1",
+      "frame_start": 1,
+      "frame_end": 6
+    },
+    {
+      "step_index": 2,
+      "title": "Đào hào liên tục tới tầng không thấm kết hợp bơm bù Bentonite",
+      "purpose": "Tạo khe hào liên hoàn không bị sạt vách nhờ áp lực thủy tĩnh của dung dịch",
+      "tasks": [
+        "Đào liên tiếp một hướng bằng gầu ngoạm / máy đào cần dài ngàm xuống tầng sét/đá đáy ≥ 1,0 m",
+        "Vừa múc đất lên vừa bơm dung dịch bù giữ đầy mực"
+      ],
+      "equipment_used": [
+        "Cần trục gắn gầu ngoạm thủy lực / máy đào cần vươn dài",
+        "Bơm bùn tuần hoàn"
+      ],
+      "qc_checks": [
+        "Kiểm tra mực dung dịch liên tục",
+        "Chiều sâu ngàm tầng cách nước"
+      ],
+      "technical_notes": "Hướng vòi bơm bentonite tránh thổi trực tiếp làm xói lở vách hào.",
+      "source_ref": "Mục 3.4.1",
+      "frame_start": 7,
+      "frame_end": 12
+    },
+    {
+      "step_index": 3,
+      "title": "Vệ sinh làm sạch đáy hào bằng thổi rửa khí nén (Airlift)",
+      "purpose": "Loại bỏ hoàn toàn lớp cát lắng tụ dưới đáy hào tránh tạo kẽ hở thấm tập trung",
+      "tasks": [
+        "Hạ ống thổi lắng hoặc đầu gầu rà đáy hào",
+        "Lọc tách cát lẫn trong bentonite đáy trước khi lấp tường"
+      ],
+      "equipment_used": [
+        "Máy nén khí, bơm hút cặn lắng tuần hoàn, sàng tách cát"
+      ],
+      "qc_checks": [
+        "Hàm lượng cát trong dung dịch đáy < 4%",
+        "Chiều dày cặn lắng đáy < 10 cm"
+      ],
+      "technical_notes": "Nếu bỏ sót cặn cát dưới đáy, dòng thấm sẽ luồn dưới chân tường.",
+      "source_ref": "Mục 3.4.2",
+      "frame_start": 13,
+      "frame_end": 18
+    },
+    {
+      "step_index": 4,
+      "title": "Trộn vật liệu đất–bentonite / xi măng–bentonite & lấp hào từ một đầu",
+      "purpose": "Đẩy nhẹ dung dịch bentonite lên trên, lấp kín hào bằng hỗn hợp chống thấm dẻo",
+      "tasks": [
+        "Trộn đất đắp + bentonite (+ xi măng) đạt độ sụt 10–15 cm",
+        "Đổ lấp ban đầu qua ống tremie chạm đáy rồi ủi trượt tiến dần đẩy bentonite đi trước, đắp đất sét phủ đỉnh hào"
+      ],
+      "equipment_used": [
+        "Máy trộn vật liệu tường hào, ống tremie, máy ủi"
+      ],
+      "qc_checks": [
+        "Hệ số thấm K mẫu đúc tường ≤ 10⁻⁶ – 10⁻⁷ cm/s",
+        "Độ sụt vật liệu lấp"
+      ],
+      "technical_notes": "Phủ đỉnh hào bằng lớp đất sét đầm chặt giữ ẩm lâu dài.",
+      "source_ref": "Mục 3.4.3–3.4.7",
+      "frame_start": 19,
+      "frame_end": 24
+    }
+  ],
+  "animations": [
+    {
+      "target": "ch3_tuong_hao_bentonite",
+      "type": "staged_construction"
+    }
+  ],
+  "labels": [
+    {
+      "id": "lbl_main",
+      "text": "Chương 3 (3.4): Chống thấm bằng Tường hào Bentonite (Slurry Trench)",
+      "anchor_position": [
+        0.0,
+        0.0,
+        1.2
+      ]
+    }
+  ],
+  "annotations": [],
+  "principle_description": "Mô phỏng công nghệ đào rãnh liên tục bằng gầu ngoạm thủy lực hoặc máy đào gầu sâu giữ thành tuyệt đối bằng dung dịch sét bentonite cao hơn MNN tối thiểu 90 cm, vệ sinh khí nén đáy hào, trộn đất–bentonite (hoặc xi măng–bentonite) lấp hào trượt đều theo dốc tự nhiên tạo màn tường chống thấm liên tục qua tầng thấm sâu.",
+  "input_parameters": {
+    "trench_width_cm": 80,
+    "backfill_mode": 1
+  },
+  "simulation_level": 1,
+  "simplification_note": "Minh họa rãnh hào đào liên tục không có khớp nối rời như cừ thép, phù hợp chống thấm đê/đập vùng cát pha sỏi.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 3, Mục 3.4 (PDF tr. 144–147)"
+  },
+  "review_status": "pending_review",
+  "output_formats": [
+    "blend",
+    "glb",
+    "png_frames",
+    "mp4",
+    "webp_preview",
+    "webp_thumb"
+  ]
+}

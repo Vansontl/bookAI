@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch6_giam_sat_iot_dms_gis",
+  "simulation_level": 1,
+  "simplification_note": "Toàn bộ chuỗi tín hiệu và ngưỡng cảnh báo trong cảnh là dữ liệu mô phỏng phục vụ học tập kiến trúc IoT–DMS–GIS (Mục 6.4–6.5).",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 6, Mục 6.4 – 6.5 (PDF tr. 283–290)"
+  },
+  "review_status": "pending_review"
+}

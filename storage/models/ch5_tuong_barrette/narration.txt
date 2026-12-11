@@ -1,0 +1,4 @@
+[0.0s - 2.5s] Giai đoạn 1: Thi công tường dẫn hướng BTCT & trạm xử lý Bentonite tuần hoàn. Cố định trục tường barrette, dẫn gầu ngoạm thẳng đứng và dự trữ bentonite cấp hố đào
+[2.5s - 5.0s] Giai đoạn 2: Đào panel xen kẽ (Primary → Secondary) bằng Gầu ngoạm thủy lực. Tạo khe rãnh sâu 20–45 m thẳng đứng dưới áp lực giữ vách bentonite không gây rung nhà hàng xóm
+[5.0s - 7.5s] Giai đoạn 3: Đặt thanh cữ khớp nối Stop-end & hạ lồng cốt thép tường Barrette. Tạo khớp liên kết kín nước PVC Waterstop giữa các panel cạnh nhau và đặt cốt thép chịu uốn
+[7.5s - 10.0s] Giai đoạn 4: Đổ bê tông qua Hai ống Tremie song song & Rút dần thanh cừ Stop-end. Đảm bảo mặt bê tông dâng đồng đều trong khe hẹp tránh kẹt rỗ bùn hai đầu panel

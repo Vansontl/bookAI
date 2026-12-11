@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch6_bim_4d_digital_twin",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T21:10:52+0700",
+  "frame_count": 18,
+  "blend_path": "storage\\models\\ch6_bim_4d_digital_twin\\scene.blend",
+  "glb_url": "/storage/models/ch6_bim_4d_digital_twin/model.glb",
+  "video_url": "/storage/videos/ch6_bim_4d_digital_twin.mp4",
+  "preview_url": "/storage/models/ch6_bim_4d_digital_twin/preview.webp",
+  "thumbnail_url": "/storage/models/ch6_bim_4d_digital_twin/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch6_bim_4d_digital_twin.vtt",
+  "captions_srt": "storage\\models\\ch6_bim_4d_digital_twin\\captions.srt",
+  "narration_txt": "storage\\models\\ch6_bim_4d_digital_twin\\narration.txt"
+}

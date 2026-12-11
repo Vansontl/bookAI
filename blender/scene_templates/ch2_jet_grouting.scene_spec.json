@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "ch2_jet_grouting",
+  "name": "Chương 2 (2.6.3): Cọc xi măng đất bằng Phụt vữa áp lực cao (Jet Grouting S / D / T)",
+  "description": "Mô phỏng máy khoan phụt áp lực cao có bộ cần đa đường ống và đầu phun (monitor): khoan dẫn tới đáy -> xoay và rút nâng dần từ dưới lên kết hợp phun tia cắt xói siêu âm 200–400 atm theo 3 công nghệ (S: đơn pha vữa; D: hai pha vữa + khí nén; T: ba pha nước + khí cắt đất rồi phụt vữa) tạo trụ soilcrete Ø 0,8–2,5 m.",
+  "book_id": "660861c1-dde5-4f00-8756-19fb118c7a57",
+  "chapter_ref": "Chương 2",
+  "section_ref": "Mục 2.6.3 — Cọc xi măng đất Phụt vữa áp lực cao (Jet Grouting)",
+  "learning_objectives": [
+    "Chuẩn bị cụm bơm triplex, máy nén khí và hào thu hồi bùn xi măng trào lên cổ hố"
+  ],
+  "units": "meters",
+  "coordinate_system": {
+    "up_axis": "Z",
+    "right_axis": "X"
+  },
+  "dimensions": {
+    "width_m": 17.0,
+    "depth_m": 14.0,
+    "height_m": 14.0
+  },
+  "objects": [
+    {
+      "id": "ch2_jet_grouting",
+      "name": "Chương 2 (2.6.3): Cọc xi măng đất bằng Phụt vữa áp lực cao (Jet Grouting S / D / T)",
+      "category": "structure",
+      "generator": "ch2_jet_grouting",
+      "visible_from_stage": 1
+    }
+  ],
+  "materials": [
+    {
+      "id": "Mat_Default",
+      "name": "Vật liệu địa kỹ thuật",
+      "base_color": [
+        0.42,
+        0.44,
+        0.46,
+        1.0
+      ],
+      "roughness": 0.72
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Trạm trộn & bơm siêu cao áp 400 atm, máy nén khí 0,7–1,0 MPa"
+    }
+  ],
+  "geology_layers": [
+    {
+      "id": "layer_1",
+      "name": "Lớp 1: Đất đắp / Sét dẻo mềm",
+      "top_z": 0.0,
+      "bottom_z": -2.4,
+      "soil_type": "clay_soft",
+      "color": [
+        0.58,
+        0.44,
+        0.3,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_2",
+      "name": "Lớp 2: Bùn sét hữu cơ yếu",
+      "top_z": -2.4,
+      "bottom_z": -6.8,
+      "soil_type": "mud_soft",
+      "color": [
+        0.38,
+        0.34,
+        0.29,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_3",
+      "name": "Lớp 3: Cát hạt trung bão hòa",
+      "top_z": -6.8,
+      "bottom_z": -9.8,
+      "soil_type": "sand",
+      "color": [
+        0.76,
+        0.65,
+        0.42,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_4",
+      "name": "Lớp 4: Sét cứng / Đá chịu lực",
+      "top_z": -9.8,
+      "bottom_z": -13.2,
+      "soil_type": "bearing_rock",
+      "color": [
+        0.36,
+        0.39,
+        0.44,
+        1.0
+      ]
+    }
+  ],
+  "structural_elements": [
+    {
+      "name": "Chương 2 (2.6.3): Cọc xi măng đất bằng Phụt vữa áp lực cao (Jet Grouting S / D / T)"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_main",
+      "name": "Góc nhìn kỹ thuật chính",
+      "location": [
+        9.5,
+        -23.0,
+        5.2
+      ],
+      "target": [
+        0.2,
+        0.8,
+        -1.2
+      ],
+      "lens_mm": 19
+    }
+  ],
+  "lighting": {
+    "preset": "studio_daylight",
+    "sun_energy": 3.5,
+    "ambient_strength": 0.9
+  },
+  "stages": [
+    {
+      "step_index": 1,
+      "title": "Lắp đặt trạm bơm siêu cao áp (200–400 atm) & đào hố thu bùn trào",
+      "purpose": "Chuẩn bị cụm bơm triplex, máy nén khí và hào thu hồi bùn xi măng trào lên cổ hố",
+      "tasks": [
+        "Bố trí máy bơm vữa cao áp 20–45 MPa và máy nén khí",
+        "Đào rãnh thu bùn thừa quanh điểm khoan"
+      ],
+      "equipment_used": [
+        "Trạm trộn & bơm siêu cao áp 400 atm, máy nén khí 0,7–1,0 MPa"
+      ],
+      "qc_checks": [
+        "Áp lực thử van vòi phun",
+        "Độ kín khớp xoay cấp liệu đa kênh"
+      ],
+      "technical_notes": "Nếu nghẹt vòi phun áp suất tăng đột biến gây mất an toàn ống mềm.",
+      "source_ref": "Mục 2.6.3.4",
+      "frame_start": 1,
+      "frame_end": 6
+    },
+    {
+      "step_index": 2,
+      "title": "Khoan dẫn lỗ đường kính nhỏ tới đáy cọc thiết kế",
+      "purpose": "Đưa đầu vòi phun (monitor) qua các lớp địa tầng cứng/chật hẹp xuống cao độ đáy",
+      "tasks": [
+        "Khoan xoay tuần hoàn bùn bentonite/nước tới cao trình đáy cọc",
+        "Kiểm tra đường kính tia thông thoáng"
+      ],
+      "equipment_used": [
+        "Máy khoan Jet Grouting nhỏ gọn, cần khoan 1/2/3 đường ống"
+      ],
+      "qc_checks": [
+        "Độ thẳng đứng ≤ 1%",
+        "Cao độ đáy lỗ khoan"
+      ],
+      "technical_notes": "Thiết bị gọn giúp thi công ngay cả nơi tĩnh không thấp dưới gầm cầu/nhà xưởng.",
+      "source_ref": "Mục 2.6.3.5",
+      "frame_start": 7,
+      "frame_end": 12
+    },
+    {
+      "step_index": 3,
+      "title": "Phụt tia siêu cao áp cắt xói xoay nâng dần từ dưới lên (S / D / T)",
+      "purpose": "Phá vỡ cấu trúc đất xung quanh và thay trộn thành khối soilcrete đường kính lớn",
+      "tasks": [
+        "Chuyển van đáy sang bép phun ngang (vận tốc tia ≥ 100 m/s)",
+        "Xoay đều 5–20 vòng/phút đồng thời nâng cần từng nấc 2–5 cm từ dưới lên",
+        "Quan sát bùn trào ngược liên tục lên mặt đất"
+      ],
+      "equipment_used": [
+        "Đầu phun Monitor (S: 1 tia; D: vữa+khí; T: nước+khí+vữa)"
+      ],
+      "qc_checks": [
+        "Áp lực vữa/khí/nước từng giây",
+        "Tốc độ nâng & vòng quay",
+        "Đo đường kính thực tế"
+      ],
+      "technical_notes": "Phải giữ dòng bùn trào ngược thông thoát; tắc bùn trào sẽ làm phồng trồi mặt đường & móng nhà kế bên.",
+      "source_ref": "Mục 2.6.3.3 & 2.6.3.6",
+      "frame_start": 13,
+      "frame_end": 18
+    },
+    {
+      "step_index": 4,
+      "title": "Hoàn thiện cọc & khoan kiểm tra lõi / cắt mẫu đáy",
+      "purpose": "Xác nhận đường kính vùng gia cố và cường độ soilcrete đạt yêu cầu",
+      "tasks": [
+        "Khoan lấy lõi xiên qua mép ngoài cọc để kiểm chứng đường kính hiệu dụng",
+        "Nén thử mẫu thu hồi và lõi khoan sau 28 ngày"
+      ],
+      "equipment_used": [
+        "Máy khoan lõi xiên, thiết bị siêu âm"
+      ],
+      "qc_checks": [
+        "Đường kính tạo cột S (~0,7m), D (~1,3m), T (~2,0–2,5m)"
+      ],
+      "technical_notes": "Công nghệ ba pha (T) cho đường kính lớn nhất trong đất sét chặt.",
+      "source_ref": "Mục 2.6.3 & 2.6.4",
+      "frame_start": 19,
+      "frame_end": 24
+    }
+  ],
+  "animations": [
+    {
+      "target": "ch2_jet_grouting",
+      "type": "staged_construction"
+    }
+  ],
+  "labels": [
+    {
+      "id": "lbl_main",
+      "text": "Chương 2 (2.6.3): Cọc xi măng đất bằng Phụt vữa áp lực cao (Jet Grouting S / D / T)",
+      "anchor_position": [
+        0.0,
+        0.0,
+        1.2
+      ]
+    }
+  ],
+  "annotations": [],
+  "principle_description": "Mô phỏng máy khoan phụt áp lực cao có bộ cần đa đường ống và đầu phun (monitor): khoan dẫn tới đáy -> xoay và rút nâng dần từ dưới lên kết hợp phun tia cắt xói siêu âm 200–400 atm theo 3 công nghệ (S: đơn pha vữa; D: hai pha vữa + khí nén; T: ba pha nước + khí cắt đất rồi phụt vữa) tạo trụ soilcrete Ø 0,8–2,5 m.",
+  "input_parameters": {
+    "jet_system": 2,
+    "pressure_mpa": 32
+  },
+  "simulation_level": 1,
+  "simplification_note": "Cho phép chuyển đổi trực tiếp giữa 3 biến thể S (1 tia), D (2 tia khí bọc), T (3 tia nước-khí-vữa) để thấy rõ sự mở rộng đường kính cọc.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 2, Mục 2.6.3 (PDF tr. 92–97)"
+  },
+  "review_status": "pending_review",
+  "output_formats": [
+    "blend",
+    "glb",
+    "png_frames",
+    "mp4",
+    "webp_preview",
+    "webp_thumb"
+  ]
+}

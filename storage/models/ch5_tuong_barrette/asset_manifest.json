@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch5_tuong_barrette",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T21:40:10+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch5_tuong_barrette\\scene.blend",
+  "glb_url": "/storage/models/ch5_tuong_barrette/model.glb",
+  "video_url": "/storage/videos/ch5_tuong_barrette.mp4",
+  "preview_url": "/storage/models/ch5_tuong_barrette/preview.webp",
+  "thumbnail_url": "/storage/models/ch5_tuong_barrette/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch5_tuong_barrette.vtt",
+  "captions_srt": "storage\\models\\ch5_tuong_barrette\\captions.srt",
+  "narration_txt": "storage\\models\\ch5_tuong_barrette\\narration.txt"
+}

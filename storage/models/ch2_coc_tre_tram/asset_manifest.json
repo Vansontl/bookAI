@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch2_coc_tre_tram",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T21:38:41+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch2_coc_tre_tram\\scene.blend",
+  "glb_url": "/storage/models/ch2_coc_tre_tram/model.glb",
+  "video_url": "/storage/videos/ch2_coc_tre_tram.mp4",
+  "preview_url": "/storage/models/ch2_coc_tre_tram/preview.webp",
+  "thumbnail_url": "/storage/models/ch2_coc_tre_tram/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch2_coc_tre_tram.vtt",
+  "captions_srt": "storage\\models\\ch2_coc_tre_tram\\captions.srt",
+  "narration_txt": "storage\\models\\ch2_coc_tre_tram\\narration.txt"
+}

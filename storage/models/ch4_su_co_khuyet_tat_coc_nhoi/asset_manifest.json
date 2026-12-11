@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch4_su_co_khuyet_tat_coc_nhoi",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T22:09:13+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch4_su_co_khuyet_tat_coc_nhoi\\scene.blend",
+  "glb_url": "/storage/models/ch4_su_co_khuyet_tat_coc_nhoi/model.glb",
+  "video_url": "/storage/videos/ch4_su_co_khuyet_tat_coc_nhoi.mp4",
+  "preview_url": "/storage/models/ch4_su_co_khuyet_tat_coc_nhoi/preview.webp",
+  "thumbnail_url": "/storage/models/ch4_su_co_khuyet_tat_coc_nhoi/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch4_su_co_khuyet_tat_coc_nhoi.vtt",
+  "captions_srt": "storage\\models\\ch4_su_co_khuyet_tat_coc_nhoi\\captions.srt",
+  "narration_txt": "storage\\models\\ch4_su_co_khuyet_tat_coc_nhoi\\narration.txt"
+}

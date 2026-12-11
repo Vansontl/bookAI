@@ -1,0 +1,4 @@
+[0.0s - 2.5s] Giai đoạn 1: Định vị & hạ đầu rung Vibroflot kết hợp tia nước mũi. Xuyên nhanh xuống tầng cát rời cần xử lý nhờ hóa lỏng cục bộ quanh đầu rung
+[2.5s - 5.0s] Giai đoạn 2: Giữ rung tại đáy & chuyển sang tia nước biên (hoặc khí nén). Khởi tạo vùng hạt cát tái sắp xếp chặt từ đáy hố rung lên
+[5.0s - 7.5s] Giai đoạn 3: Lèn bù cát/sỏi & kéo rút đầu rung từng phân đoạn 0,5 m. Bù phần thể tích đất cát giảm rỗng và tạo cột cát nén chặt tới mặt đất
+[7.5s - 10.0s] Giai đoạn 4: Lu là lớp mặt 1,0 m & thí nghiệm CPT/SPT nghiệm thu. Đầm chặt lại tầng cát mặt bị xáo trộn bởi nước tràn

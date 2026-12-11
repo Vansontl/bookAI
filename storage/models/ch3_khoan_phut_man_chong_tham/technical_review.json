@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch3_khoan_phut_man_chong_tham",
+  "simulation_level": 1,
+  "simplification_note": "Cấp 1 — Mô hình hóa dải màn chống thấm định tính theo giáo trình Chương 3.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 3"
+  },
+  "review_status": "pending_review"
+}

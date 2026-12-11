@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,500
+Giai đoạn 1: Bước 1: Chuẩn bị hố đào nông & lớp bê tông lót đáy — Tạo mặt phẳng sạch, giữ không mất nước xi măng khi đổ bê tông móng
+
+2
+00:00:02,500 --> 00:00:05,000
+Giai đoạn 2: Bước 2: So sánh Móng đơn & Móng băng dưới tường / hàng cột — Hiểu phạm vi dùng khi diện tích đáy móng riêng lẻ < 50% diện tích nhà
+
+3
+00:00:05,000 --> 00:00:07,500
+Giai đoạn 3: Bước 3: Móng bè bản phẳng & Móng bè có sườn tăng cứng — Phân bố tải trọng trên toàn diện tích đáy công trình giảm áp lực p xuống nền yếu
+
+4
+00:00:07,500 --> 00:00:10,000
+Giai đoạn 4: Bước 4: Quan sát vùng ảnh hưởng ứng suất truyền sâu xuống nền — Hiểu nguyên tắc bề rộng móng B lớn làm bầu ứng suất ăn sâu vào tầng đất yếu dưới sâu

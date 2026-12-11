@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch6_bim_4d_digital_twin",
+  "simulation_level": 1,
+  "simplification_note": "Cấp 1 — Mô phỏng minh họa BIM 4D & cảm biến IoT phục vụ học tập Chương 6; chuỗi dữ liệu hiển thị mang tính giảng dạy.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 6"
+  },
+  "review_status": "pending_review"
+}

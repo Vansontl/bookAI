@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch2_khoan_tron_sau_cdm",
+  "simulation_level": 1,
+  "simplification_note": "Minh họa mô hình hình học đường kính cọc trùng nhau (0,6–1,0 m) tạo tường chắn/khối gia cố CDM; không thay thế thiết kế hàm lượng xi măng thực tế.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 2, Mục 2.6.1 – 2.6.2 & 2.6.4 (PDF tr. 88–92, 97)"
+  },
+  "review_status": "pending_review"
+}

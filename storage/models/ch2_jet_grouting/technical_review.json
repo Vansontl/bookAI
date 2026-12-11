@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch2_jet_grouting",
+  "simulation_level": 1,
+  "simplification_note": "Cho phép chuyển đổi trực tiếp giữa 3 biến thể S (1 tia), D (2 tia khí bọc), T (3 tia nước-khí-vữa) để thấy rõ sự mở rộng đường kính cọc.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 2, Mục 2.6.3 (PDF tr. 92–97)"
+  },
+  "review_status": "pending_review"
+}

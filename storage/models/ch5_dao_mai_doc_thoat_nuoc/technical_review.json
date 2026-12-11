@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch5_dao_mai_doc_thoat_nuoc",
+  "simulation_level": 1,
+  "simplification_note": "Áp dụng khi mặt bằng công trường rộng không sát công trình lân cận và mực đất ổn định dưới góc mái dốc tính toán.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 5, Mục 5.1 – 5.2.1 (PDF tr. 216–221)"
+  },
+  "review_status": "pending_review"
+}

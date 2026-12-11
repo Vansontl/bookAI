@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tlu.edu.vn/schemas/smartbook/storyboard.schema.json",
+  "title": "TLU SmartBook Video & Interactive Storyboard",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "storyboard_id",
+    "scene_id",
+    "title",
+    "video_type",
+    "learning_objectives",
+    "source_references",
+    "target_audience",
+    "estimated_duration_sec",
+    "fps",
+    "scenes"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "storyboard_id": { "type": "string" },
+    "scene_id": { "type": "string" },
+    "title": { "type": "string" },
+    "video_type": {
+      "type": "string",
+      "enum": ["principle", "sequence", "thematic", "anatomy", "incident", "comparison"]
+    },
+    "learning_objectives": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "source_references": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "target_audience": { "type": "string" },
+    "estimated_duration_sec": { "type": "number", "exclusiveMinimum": 0 },
+    "fps": { "type": "integer", "minimum": 12, "maximum": 60 },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "order",
+          "stage_index",
+          "title",
+          "start_sec",
+          "end_sec",
+          "camera_id",
+          "visible_objects",
+          "motion_description",
+          "narration_vi",
+          "subtitle_vi"
+        ],
+        "properties": {
+          "order": { "type": "integer", "minimum": 1 },
+          "stage_index": { "type": "integer", "minimum": 1 },
+          "title": { "type": "string" },
+          "start_sec": { "type": "number", "minimum": 0 },
+          "end_sec": { "type": "number", "exclusiveMinimum": 0 },
+          "camera_id": { "type": "string" },
+          "visible_objects": { "type": "array", "items": { "type": "string" } },
+          "motion_description": { "type": "string" },
+          "narration_vi": { "type": "string" },
+          "subtitle_vi": { "type": "string" },
+          "technical_labels": { "type": "array", "items": { "type": "string" } },
+          "notes": { "type": "string" },
+          "prompt_question": { "type": "string" }
+        }
+      }
+    }
+  }
+}

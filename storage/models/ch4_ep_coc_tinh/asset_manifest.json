@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch4_ep_coc_tinh",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T21:41:46+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch4_ep_coc_tinh\\scene.blend",
+  "glb_url": "/storage/models/ch4_ep_coc_tinh/model.glb",
+  "video_url": "/storage/videos/ch4_ep_coc_tinh.mp4",
+  "preview_url": "/storage/models/ch4_ep_coc_tinh/preview.webp",
+  "thumbnail_url": "/storage/models/ch4_ep_coc_tinh/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch4_ep_coc_tinh.vtt",
+  "captions_srt": "storage\\models\\ch4_ep_coc_tinh\\captions.srt",
+  "narration_txt": "storage\\models\\ch4_ep_coc_tinh\\narration.txt"
+}

@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch2_khoan_tron_sau_cdm",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T21:41:32+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch2_khoan_tron_sau_cdm\\scene.blend",
+  "glb_url": "/storage/models/ch2_khoan_tron_sau_cdm/model.glb",
+  "video_url": "/storage/videos/ch2_khoan_tron_sau_cdm.mp4",
+  "preview_url": "/storage/models/ch2_khoan_tron_sau_cdm/preview.webp",
+  "thumbnail_url": "/storage/models/ch2_khoan_tron_sau_cdm/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch2_khoan_tron_sau_cdm.vtt",
+  "captions_srt": "storage\\models\\ch2_khoan_tron_sau_cdm\\captions.srt",
+  "narration_txt": "storage\\models\\ch2_khoan_tron_sau_cdm\\narration.txt"
+}

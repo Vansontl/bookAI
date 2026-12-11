@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch1_cau_tao_ba_pha_mong",
+  "simulation_level": 1,
+  "simplification_note": "Cấp 1 — Mô hình trực quan sư phạm Chương 1, phục vụ giảng dạy nguyên lý truyền tải trọng.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 1"
+  },
+  "review_status": "pending_review"
+}

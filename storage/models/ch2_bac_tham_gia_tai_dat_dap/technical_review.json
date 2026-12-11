@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch2_bac_tham_gia_tai_dat_dap",
+  "simulation_level": 2,
+  "simplification_note": "Thể hiện trực quan biến dạng lún theo 3 cấp đắp đất gia tải, dòng nước thoát lên qua đệm cát và bộ quan trắc cố kết hiện trường.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 2, Mục 2.3.2.5 – 2.3.2.6 (PDF tr. 57–67)"
+  },
+  "review_status": "pending_review"
+}

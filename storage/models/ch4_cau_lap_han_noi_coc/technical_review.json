@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch4_cau_lap_han_noi_coc",
+  "simulation_level": 2,
+  "simplification_note": "Hiển thị vị trí móc cẩu chuẩn 0,207L ≈ 0,21L (cọc dài) hoặc 0,29L ≈ 0,3L (cọc ngắn) và con kê vận chuyển tránh nứt gãy cọc.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 4, Mục 4.1.2 (PDF tr. 153–155)"
+  },
+  "review_status": "pending_review"
+}

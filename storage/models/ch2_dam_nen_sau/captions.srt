@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,500
+Giai đoạn 1: Rải lớp đệm cát sỏi làm việc & định vị lưới điểm đợt 1 — Tạo mặt bằng chịu tải cho cẩu nặng và thoát áp lực nước lỗ rỗng thặng dư
+
+2
+00:00:02,500 --> 00:00:05,000
+Giai đoạn 2: Nâng quả tạ thép nặng 10–40 tấn & thả rơi tự do đợt 1 — Truyền năng lượng xung kích W·H phá vỡ cấu trúc rỗng rời rạc sâu bên dưới
+
+3
+00:00:05,000 --> 00:00:07,500
+Giai đoạn 3: San lấp hố đầm, nghỉ chờ tiêu tán áp lực & nện đợt xen kẽ — Nén chặt đồng đều cả vùng đất giữa các điểm lưới chính
+
+4
+00:00:07,500 --> 00:00:10,000
+Giai đoạn 4: Đầm là bề mặt năng lượng thấp & kiểm tra SPT/CPT sau xử lý — Làm chặt tầng 1,5 m bề mặt bị xáo động sau các đợt nện sâu

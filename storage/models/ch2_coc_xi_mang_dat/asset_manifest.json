@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch2_coc_xi_mang_dat",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T23:12:51+0700",
+  "frame_count": 36,
+  "blend_path": "storage\\models\\ch2_coc_xi_mang_dat\\scene.blend",
+  "glb_url": "/storage/models/ch2_coc_xi_mang_dat/model.glb",
+  "video_url": "/storage/videos/ch2_coc_xi_mang_dat.mp4",
+  "preview_url": "/storage/models/ch2_coc_xi_mang_dat/preview.webp",
+  "thumbnail_url": "/storage/models/ch2_coc_xi_mang_dat/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch2_coc_xi_mang_dat.vtt",
+  "captions_srt": "storage\\models\\ch2_coc_xi_mang_dat\\captions.srt",
+  "narration_txt": "storage\\models\\ch2_coc_xi_mang_dat\\narration.txt"
+}

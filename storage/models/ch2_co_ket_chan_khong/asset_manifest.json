@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch2_co_ket_chan_khong",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T21:38:28+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch2_co_ket_chan_khong\\scene.blend",
+  "glb_url": "/storage/models/ch2_co_ket_chan_khong/model.glb",
+  "video_url": "/storage/videos/ch2_co_ket_chan_khong.mp4",
+  "preview_url": "/storage/models/ch2_co_ket_chan_khong/preview.webp",
+  "thumbnail_url": "/storage/models/ch2_co_ket_chan_khong/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch2_co_ket_chan_khong.vtt",
+  "captions_srt": "storage\\models\\ch2_co_ket_chan_khong\\captions.srt",
+  "narration_txt": "storage\\models\\ch2_co_ket_chan_khong\\narration.txt"
+}

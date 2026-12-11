@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:02,500
+Giai đoạn 1: Phân biệt Phụt 1 chiều vs Phụt Tuần hoàn (Mục 3.2.3.1 – 3.2.3.2) — Hiểu tại sao hố khoan sâu phải dùng vòi tuần hoàn 2 đường ống tránh tắc lắng xi măng
+
+2
+00:00:02,500 --> 00:00:05,000
+Giai đoạn 2: Quy trình Phụt Từ trên xuống (Top-Down) cho đá nứt nẻ mạnh sập thành — Gia cố từ tầng nông xuống tầng sâu tạo nút tự giữ để nâng áp lực phụt các tầng dưới
+
+3
+00:00:05,000 --> 00:00:07,500
+Giai đoạn 3: Quy trình Phụt Từ dưới lên (Bottom-Up) cho đá bền thành hố — Rút ngắn thời gian thi công khi thành lỗ khoan không bị sập vách

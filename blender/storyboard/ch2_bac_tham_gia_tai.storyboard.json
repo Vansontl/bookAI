@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "storyboard_id": "sb_ch2_bac_tham",
+  "scene_id": "ch2_bac_tham_gia_tai",
+  "title": "Nguyên lý Bấc thấm PVD & Đắp gia tải trước nền đất yếu",
+  "video_type": "principle",
+  "learning_objectives": [
+    "Trực quan hóa sự hình thành lưới thoát nước thẳng đứng và đắp gia tải cố kết."
+  ],
+  "source_references": [
+    "Chương 2 — Giáo trình Công nghệ xử lý nền móng"
+  ],
+  "target_audience": "Sinh viên Đại học Thủy lợi",
+  "estimated_duration_sec": 4.0,
+  "fps": 12,
+  "scenes": [
+    {
+      "order": 1,
+      "stage_index": 1,
+      "title": "Cắm lưới bấc thấm",
+      "start_sec": 0.0,
+      "end_sec": 2.0,
+      "camera_id": "cam_main",
+      "visible_objects": [
+        "pvd_grid"
+      ],
+      "motion_description": "Cắm tuần tự các dải bấc thấm PVD và trải tầng đệm cát",
+      "narration_vi": "Cắm lưới bấc thấm thẳng đứng PVD xuyên qua lớp bùn sét yếu kết nối lên đệm cát thoát nước.",
+      "subtitle_vi": "Cắm lưới bấc thấm thẳng đứng PVD & trải lớp đệm cát thoát nước."
+    },
+    {
+      "order": 2,
+      "stage_index": 2,
+      "title": "Đắp gia tải",
+      "start_sec": 2.0,
+      "end_sec": 4.0,
+      "camera_id": "cam_main",
+      "visible_objects": [
+        "pvd_grid"
+      ],
+      "motion_description": "Đắp đất gia tải tăng dần ứng suất gây thoát nước cố kết",
+      "narration_vi": "Đắp đất gia tải trước từng đợt để ép nước lỗ rỗng thoát ra qua các bấc thấm.",
+      "subtitle_vi": "Đắp gia tải từng đợt ép nước lỗ rỗng thoát qua bấc thấm."
+    }
+  ]
+}

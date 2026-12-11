@@ -1,0 +1,113 @@
+"""FastAPI entrypoint for TLU SmartBook Studio v2.0."""
+from __future__ import annotations
+
+from contextlib import asynccontextmanager
+import mimetypes
+from pathlib import Path
+
+import jwt
+mimetypes.add_type("text/javascript", ".mjs")
+mimetypes.add_type("application/javascript", ".js")
+
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+
+from .config import ROOT_DIR, settings
+from .database import init_db
+from .routers import admin, auth, books, factory, hotspots, lab, learning, studio, system, teaching
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    settings.storage_path.mkdir(parents=True, exist_ok=True)
+    for sub in ["originals", "pdf", "images", "models", "videos", "previews", "assets", "figure_models", "audio", "packages", "exports"]:
+        (settings.storage_path / sub).mkdir(parents=True, exist_ok=True)
+    init_db()
+    yield
+
+
+app = FastAPI(
+    title="TLU SmartBook Studio API",
+    description="Intelligent Interactive Textbook and Virtual Learning Platform API",
+    version="2.0.0",
+    lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173", "http://127.0.0.1:4173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Public media assets (GLB models, MP4 videos, VTT subtitles, previews). These are platform-generated learning media.
+# Textbook page images and protected PDFs are NOT mounted statically: they require authentication (see below).
+for public_sub in ["models", "videos", "previews", "assets", "figure_models"]:
+    sub_dir = settings.storage_path / public_sub
+    sub_dir.mkdir(parents=True, exist_ok=True)
+    app.mount(f"/storage/{public_sub}", StaticFiles(directory=str(sub_dir)), name=f"storage_{public_sub}")
+
+IMAGES_DIR = (settings.storage_path / "images").resolve()
+IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+PUBLIC_IMAGE_PREFIXES = ("cover", "tlu_logo", "logo")
+
+
+@app.get("/storage/images/{file_path:path}", include_in_schema=False)
+def serve_storage_image(
+    file_path: str,
+    request: Request,
+    access_token: str | None = Query(default=None),
+):
+    """Covers/logo are public; extracted textbook figures require a valid login (Bearer header or ?access_token=)."""
+    target = (IMAGES_DIR / file_path).resolve()
+    if not target.is_relative_to(IMAGES_DIR) or not target.is_file():
+        raise HTTPException(status_code=404, detail="Không tìm thấy hình ảnh.")
+    if not target.name.lower().startswith(PUBLIC_IMAGE_PREFIXES):
+        token = access_token
+        auth_header = request.headers.get("authorization", "")
+        if not token and auth_header.lower().startswith("bearer "):
+            token = auth_header[7:].strip()
+        if not token:
+            raise HTTPException(status_code=401, detail="Hình ảnh giáo trình yêu cầu đăng nhập.")
+        try:
+            jwt.decode(token, settings.jwt_secret_key, algorithms=[settings.jwt_algorithm])
+        except jwt.PyJWTError as exc:
+            raise HTTPException(status_code=401, detail="Phiên đăng nhập không hợp lệ.") from exc
+    return FileResponse(str(target))
+
+app.include_router(auth.router, prefix="/api/v1")
+app.include_router(system.router, prefix="/api/v1")
+app.include_router(books.router, prefix="/api/v1")
+app.include_router(hotspots.router, prefix="/api/v1")
+app.include_router(studio.router, prefix="/api/v1")
+app.include_router(learning.router, prefix="/api/v1")
+app.include_router(lab.router, prefix="/api/v1")
+app.include_router(factory.router, prefix="/api/v1")
+app.include_router(teaching.router, prefix="/api/v1")
+app.include_router(admin.router, prefix="/api/v1")
+
+
+@app.get("/api/health")
+def health():
+    return {"status": "ok", "service": "TLU SmartBook Studio API", "version": "2.0.0"}
+
+
+# Optional production Single Page App serving when `apps/web/dist` is built
+WEB_DIST = (ROOT_DIR / "apps" / "web" / "dist").resolve()
+if WEB_DIST.exists() and (WEB_DIST / "index.html").exists():
+    assets_dir = WEB_DIST / "assets"
+    if assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="web_assets")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa(full_path: str):
+        if full_path.startswith(("api/", "storage/")):
+            raise HTTPException(status_code=404, detail="Not found")
+        candidate = (WEB_DIST / full_path).resolve()
+        if full_path and candidate.is_file() and candidate.is_relative_to(WEB_DIST):
+            mt = "text/javascript" if candidate.suffix == ".mjs" else None
+            return FileResponse(str(candidate), media_type=mt)
+        return FileResponse(str(WEB_DIST / "index.html"))

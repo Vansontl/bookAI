@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch3_su_co_khoan_phut_bang37",
+  "simulation_level": 1,
+  "simplification_note": "Cho phép chuyển đổi 4 kịch bản sự cố để sinh viên quan sát hiện tượng ngầm gây sự cố và hành động khắc phục đúng nguyên tắc.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 3, Mục 3.3.9 – Bảng 3.7 & Mục 3.2.8 (PDF tr. 124–126, 142–144)"
+  },
+  "review_status": "pending_review"
+}

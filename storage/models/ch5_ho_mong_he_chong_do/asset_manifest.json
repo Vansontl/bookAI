@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch5_ho_mong_he_chong_do",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T23:14:33+0700",
+  "frame_count": 36,
+  "blend_path": "storage\\models\\ch5_ho_mong_he_chong_do\\scene.blend",
+  "glb_url": "/storage/models/ch5_ho_mong_he_chong_do/model.glb",
+  "video_url": "/storage/videos/ch5_ho_mong_he_chong_do.mp4",
+  "preview_url": "/storage/models/ch5_ho_mong_he_chong_do/preview.webp",
+  "thumbnail_url": "/storage/models/ch5_ho_mong_he_chong_do/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch5_ho_mong_he_chong_do.vtt",
+  "captions_srt": "storage\\models\\ch5_ho_mong_he_chong_do\\captions.srt",
+  "narration_txt": "storage\\models\\ch5_ho_mong_he_chong_do\\narration.txt"
+}

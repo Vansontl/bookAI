@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch5_neo_trong_dat",
+  "simulation_level": 1,
+  "simplification_note": "Hiển thị rõ phân tách 3 bộ phận neo: Đầu neo & bản đệm trên tường vây, Chiều dài tự do xuyên qua mặt trượt giả định, và Bầu neo gồ nhám trong vùng đất ổn định.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 5, Mục 5.2.3.2 & 5.6 (PDF tr. 229–232, 259–265)"
+  },
+  "review_status": "pending_review"
+}

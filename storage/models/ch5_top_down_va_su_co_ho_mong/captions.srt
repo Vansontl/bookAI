@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:02,500
+Giai đoạn 1: Phương pháp Top-Down: Hạ cột Kingpost & Tường vây Barrette — Truyền tải sàn tầng hầm xuống cọc khoan nhồi giúp thi công vừa lên phần thân vừa đào sâu hầm
+
+2
+00:00:02,500 --> 00:00:05,000
+Giai đoạn 2: Đào đất qua lỗ mở sàn tầng trệt -> hầm B1 -> hầm B2 (chống đỡ bằng bản sàn BTCT) — Thay thế hệ thanh chống thép tạm bằng chính sàn bê tông cốt thép vĩnh cửu độ cứng lớn
+
+3
+00:00:05,000 --> 00:00:07,500
+Giai đoạn 3: Nhận diện Sự cố Mục 5.3.5: Rò khớp cừ chảy cát, Trồi đáy & Lún nhà lân cận — Phát hiện sớm dấu hiệu sụt đất ngoài tường và xử lý kịp thời

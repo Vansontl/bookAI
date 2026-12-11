@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch3_phut_phan_doan_tuan_hoan",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T22:07:28+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch3_phut_phan_doan_tuan_hoan\\scene.blend",
+  "glb_url": "/storage/models/ch3_phut_phan_doan_tuan_hoan/model.glb",
+  "video_url": "/storage/videos/ch3_phut_phan_doan_tuan_hoan.mp4",
+  "preview_url": "/storage/models/ch3_phut_phan_doan_tuan_hoan/preview.webp",
+  "thumbnail_url": "/storage/models/ch3_phut_phan_doan_tuan_hoan/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch3_phut_phan_doan_tuan_hoan.vtt",
+  "captions_srt": "storage\\models\\ch3_phut_phan_doan_tuan_hoan\\captions.srt",
+  "narration_txt": "storage\\models\\ch3_phut_phan_doan_tuan_hoan\\narration.txt"
+}

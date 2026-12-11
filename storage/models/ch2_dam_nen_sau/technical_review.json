@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch2_dam_nen_sau",
+  "simulation_level": 1,
+  "simplification_note": "Sóng ứng suất hình cầu/torus dưới hố đầm minh họa định tính chiều sâu ảnh hưởng H ≈ α·√(W·h).",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 2, Mục 2.1.4.2 (PDF tr. 33–38)"
+  },
+  "review_status": "pending_review"
+}

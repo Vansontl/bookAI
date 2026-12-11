@@ -1,0 +1,47 @@
+# BÁO CÁO KIỂM THỬ VÀ NGHIỆM THU — TLU SMARTBOOK STUDIO (`TEST_REPORT.md`)
+
+> Báo cáo chỉ ghi nhận trạng thái **PASS** đối với các bài kiểm thử đã chạy thực tế sau lần chỉnh sửa mã nguồn cuối cùng và đối chứng kết quả đầu ra trực tiếp. Các nội dung đòi hỏi hội đồng giảng viên / chuyên gia địa kỹ thuật nghiệm thu chuyên môn được ghi nhận rõ trạng thái **Pending Expert Review** theo đúng nguyên tắc bảo toàn và kiểm duyệt học liệu.
+
+## 1. Môi trường Hệ thống (`scripts/doctor.py`)
+- **Hệ điều hành & Phần cứng:** Windows 11 (AMD64), Python 3.12.10 (`.venv\Scripts\python.exe`), Node/npm trong workspace
+- **Blender & Video Pipeline:** **Blender 4.5.17 LTS** (`D:\AI_nenmong\tools\blender-4.5.17-windows-x64\blender.exe`, engine `BLENDER_EEVEE_NEXT`), `FFmpeg 9.0.2`
+- **Chuyển đổi tài liệu nguồn:** Microsoft Word (`WINWORD.EXE`) — đủ 6/6 tệp `.docx` gốc
+
+## 2. Kết quả Thực thi các Bộ Kiểm thử Tự động (Sau chỉnh sửa cuối)
+
+| Bộ kiểm thử | Lệnh chạy | Kết quả thực tế | Bằng chứng / Ghi chú |
+|---|---|---|---|
+| **Backend Pytest (API, Auth-Gate, MindMap, AI Exam Coach, 45 Quy trình 3D + YouTube Refs, 36 Thiết bị 3D, 96 Hotspot Hình 3D + 11 GLB, Audio TTS Đọc sách, RBAC, Đa giáo trình, Schema)** | `.\.venv\Scripts\pytest.exe tests\api -v` | **17 passed, 0 failed** (17.08s) | `test_api_core.py` (14/14, gồm `test_book_audio_narration_endpoints_and_auth_guard` xác thực `401` khóa khách, MP3 giọng nữ/nam chuẩn `audio/mpeg`, chuẩn hóa đơn vị kỹ thuật và snippet synthesis; `test_true_figure_3d_mappings_and_youtube_refs` kiểm chứng `Hình 1.1.`, `Hình 1.2.`, `Hình 2.36.`, `Hình 5.4.`, `Hình 6.9.` + 45/45 `youtube_refs`; `test_96_figure_hotspots_have_3d_overlay_links_and_integrity`; `test_virtual_lab_45_simulations_and_36_equipment_assets`; MindMap + Ôn thi AI), `test_scalability_multibook.py` (1/1), `test_schemas_and_generators.py` (2/2) |
+| **Frontend Unit Tests (Vitest)** | `cd apps/web ; npx vitest run` | **3 passed, 0 failed** (812ms) | `apps/web/src/__tests__/smoke.test.tsx` (Hotspot `[0..1]`, badge phân cấp mô phỏng, mốc thời gian `AudioChunk`) |
+| **Frontend Build (TypeScript + Vite)** | `cd apps/web ; npx tsc -b ; npm run build` | **Exit 0** (10.67s) | 2752 modules transformed, build ra `apps/web/dist/` (bao gồm `BookAudioPlayer.tsx`, `ReaderPage.tsx`, `Book3DFlipReader.tsx`, `LibraryPage.tsx` tinh gọn, `Transparent3DFigureOverlay.tsx`, `EquipmentModels.tsx`, `VirtualLabPage.tsx`) |
+| **Playwright Real-Browser E2E (Desktop 1440×900 & Mobile 390×844)** | `.\.venv\Scripts\python.exe tests\e2e\test_e2e_desktop_and_mobile.py` | **20 passed, 0 failed** (`all_passed: true`) | `tests/e2e/e2e_report.json`: `unexpected_console_errors: 0`, `page_errors: 0`, `server_500s: 0` (2 log `401` chủ ý ở `AuthGateCard`); kiểm tra **Phát âm thanh đọc sách** (`BookAudioPlayer` tải MP3 giọng nữ/nam, bảng **Lời đọc** đồng bộ câu, `e2e_reader_audio_player.png`), Trang chủ tinh gọn (`e2e_library_guest.png`), bấm vào hình sách mở `Transparent3DFigureOverlay` xoay 360° (`e2e_reader_figure_3d_transparent.png`), video 24fps + **Video Thực tế YouTube** (`e2e_lab_video_youtube.png`), `/equipment` (`imgs=36, canvas=1`, `e2e_equipment_3d.png`) & Mobile `scrollWidth=390` |
+| **Vietnamese Neural Audio Narration Cache (`edge-tts 7.4.2`)** | `.\.venv\Scripts\python.exe scripts\pregenerate_book_audio.py` | **26 tệp MP3 + JSON mốc câu hoàn tất (0 lỗi)** | Lưu đệm sẵn 23 trang trọng tâm Chương 1–6 (giọng nữ `vi-VN-HoaiMyNeural`) + 3 trang mở đầu Chương 1 (giọng nam `vi-VN-NamMinhNeural`), định dạng `24000 Hz / 48 kbps mono MP3` kèm mốc `SentenceBoundary` và dự phòng `window.speechSynthesis` |
+| **Calculation Plugin Verification** | `/api/v1/lab/calculations/verify` | **11/11 PASS** | Thực thi trên UI Virtual Lab & trong Pytest (`test_calculations_verify_and_bounds`) |
+| **Blender 4.5.17 LTS Factory Batch, Equipment Turntable & Figure GLB** | `run_blender_factory_batch.py` + `render_equipment_assets.py` + `render_equipment_assets.py --figures` + `upgrade_all_45_videos_smooth_loop.py` | **45/45 video 24fps + 36/36 thiết bị + 11/11 Figure GLB hoàn tất** | Đủ 45/45 cảnh `.blend`, `.glb`, `.mp4` chuẩn **24 fps lặp liên tục (~7.29s)**, `.vtt`, `.srt`, `preview.webp`, `thumbnail.webp` trong `ASSET_INVENTORY.json`; 36/36 thiết bị grounded `z=0` tại `storage/assets/*/model.glb`; 11/11 mô hình đúng bản chất hình sách tại `storage/figure_models/*/model.glb` |
+| **Windows Launcher Scripts** | `cmd.exe /c "D:\AI_nenmong\TLU-SmartBook-Studio\start_TLU_SmartBook.bat --check"` | **Exit 0** (`[CHECK PASS]`) | Tự phát hiện cổng rảnh/đang chạy và kiểm chứng HTTP 200 |
+
+## 3. Đánh giá Chi tiết theo Tiêu chí Nghiệm thu
+
+| STT | Tiêu chí nghiệm thu | Trạng thái | Minh chứng xác thực |
+|---|---|---|---|
+| 1 | Nhập đầy đủ 6 chương giáo trình Công nghệ xử lý nền móng | **PASS** | `CONTENT_INVENTORY.json`: 6 chương, 6 tệp DOCX bất biến kèm SHA-256 |
+| 2 | Đầy đủ trang, hình ảnh, bảng biểu, công thức từ bản PDF chuyển từ Word | **PASS** | 296 trang PDF, 367 mục, 96 hình (214 ảnh), 59 bảng, 59 công thức |
+| 3 | Bắt buộc đăng nhập trước khi mở nội dung sách, PDF, ảnh hình vẽ và hotspot | **PASS** | `access_scope='authenticated'`, JWT bảo vệ `/books/{id}`, `/pdf`, `/search`, `/hotspots`, `/storage/images/*`; E2E xác nhận khách thấy `AuthGateCard` và `canvas=0` |
+| 4 | Hiệu ứng sách 3D lật trang, cong góc, hai/một trang, tông giấy đọc, âm thanh lật trang tắt mặc định & **phát âm thanh đọc nội dung sách tiếng Việt** | **PASS** | `Book3DFlipReader.tsx` + `BookAudioPlayer.tsx` (`canvas_count=2`, `e2e_reader_audio_player.png`, `test_book_audio_narration_endpoints_and_auth_guard`) |
+| 5 | Kích khoảng trống trên trang phóng to vector 50–400% rõ nét | **PASS** | Kiểm chứng E2E `Page click opens Vector Zoom reader mode: zoom_ui=True` |
+| 6 | Hotspot tọa độ chuẩn hóa `[0..1]` hoạt động đúng ở mọi mức zoom, giữ toàn vẹn & bấm trực tiếp vào **96 hình ảnh** trong sách bật mô hình 3D đúng bản chất trên nền trong suốt xoay chuột 360° | **PASS** | `/hotspots/check-integrity` (`issues: []`), `test_96_figure_hotspots_have_3d_overlay_links_and_integrity`, `test_true_figure_3d_mappings_and_youtube_refs` (khẳng định `Hình 1.1`, `Hình 1.2`, `Hình 2.36`, `Hình 5.4`, `Hình 6.9` nạp đúng 11 Figure GLB + asset chuyên biệt) & E2E `e2e_reader_figure_3d_transparent.png` |
+| 7 | Sơ đồ tư duy tương tác tự tạo theo chương/từ khóa, chỉnh sửa kéo thả & lưu cá nhân | **PASS** | `MindMapStudio.tsx` + `/learning/books/{id}/mindmaps/generate` & CRUD `/user-mindmaps`; Pytest & E2E (`svg_nodes=35`) PASS |
+| 8 | Có đủ **45 mô hình quy trình 3D WebGL** tự động chuyển động, **45 video 24 fps chạy lặp liên tục + video YouTube thực tế** kèm **Thư viện 36 Máy móc & Cấu kiện 3D chân thực (`/equipment`)** | **PASS** | Kiểm tra trực quan `preview.png` (máy khoan, lu rung khớp nối gập, ép tĩnh có dầm di chuyển, cẩu xích, máy đào gầu rỗng răng, cọc & thiết bị siêu âm...), `ffprobe` 24fps ~7.29s, 26 video YouTube kiểm chứng oEmbed, E2E `e2e_equipment_3d.png` & `e2e_lab_video_youtube.png` |
+| 9 | Mô phỏng & Blender thể hiện từng bước thi công có timeline & thuyết minh quy trình theo đúng giáo trình | **PASS** | Timeline từng giai đoạn trên `Web3DViewer` + Blender keyframes cho toàn bộ **45 mô hình** (`test_virtual_lab_45_simulations_and_36_equipment_assets`) |
+| 10 | Toàn bộ 44 câu hỏi ôn tập cuối 6 chương có đủ gợi ý 3 cấp độ & Trợ lý AI ôn thi | **PASS** | `AiExamCoachPanel.tsx` (Hỏi đáp dẫn nguồn trang, Luyện Vấn đáp Viva, Đề thi thử bấm giờ) + E2E (`qa=True, oral=True, mock=True`) |
+| 11 | Không cung cấp đáp án hoàn chỉnh (kể cả khi hỏi trực tiếp Trợ lý AI) | **PASS** | E2E `guardrail=True` + Pytest xác nhận AI trả về chỉ dẫn 3 cấp |
+| 12 | Tìm kiếm tiếng Việt có dấu & không dấu dẫn tới đúng trang + `Ctrl+K` tìm nhanh | **PASS** | `test_foundation_book_completeness_and_search_authenticated` |
+| 13 | Lưu tiến độ đọc, dấu trang, ghi chú cá nhân, bản nháp bài làm & sơ đồ tư duy cá nhân | **PASS** | Đồng bộ JWT server API + fallback `IndexedDB` (`offlineDb.ts`) |
+| 14 | Trang Author Studio, 3D Factory, Teaching Studio & Admin Center hoạt động & có AuthGateCard | **PASS** | E2E xác minh tất cả các route trên trình duyệt sau đăng nhập Admin/Student |
+| 15 | Phân quyền RBAC nhiều vai trò & bảo vệ tuyến biên tập | **PASS** | `test_rbac_permissions_and_admin_endpoints` xác nhận student bị chặn `403`, admin truy cập `200` |
+| 16 | Chức năng cốt lõi chạy đầy đủ khi `AI_MODE=offline_curated` (Zero Paid API) | **PASS** | Toàn bộ hệ thống & trợ lý AI ôn thi chạy mặc định `offline_curated` không cần API key trả phí |
+| 17 | Không có nút giả, dữ liệu mô phỏng IoT/PLAXIS Chương 6 được ghi nhãn rõ ràng | **PASS** | Dashboard Chương 6 ghi rõ nhãn mô phỏng giáo dục, Bài C5 có cảnh báo khảo sát thiếu |
+| 18 | Hệ thống hỗ trợ đa giáo trình, không mã hóa cứng cho 1 môn học | **PASS** | `test_multibook_ingestion_publishing_and_shared_resource_reuse` |
+| 19 | Xuất gói `.smartbook.zip` chuẩn Schema, Excel rà soát & bài giảng PPTX/DOCX/PDF/QR | **PASS** | Đã kiểm chứng ZIP-slip guard, export `.xlsx`, `.pptx`, `.docx`, `.pdf` và SVG QR |
+| 20 | Khởi chạy nhanh 1 nhấp chuột trên Windows bằng `.bat` (`start_TLU_SmartBook.bat`, `start_dev.bat`) | **PASS** | `start_TLU_SmartBook.bat --check` thoát mã 0, phục vụ HTTP 200 |
+| 21 | Độ chính xác chuyên môn học liệu AI hỗ trợ biên soạn, 3D kịch bản, cờ rà soát gốc | **Pending Expert Review** | Giữ trạng thái `pending_review` chờ hội đồng bộ môn & tác giả nghiệm thu theo [CONTENT_REVIEW.md](CONTENT_REVIEW.md) |

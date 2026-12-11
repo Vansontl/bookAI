@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch1_nen_yeu_vs_nen_tham",
+  "simulation_level": 1,
+  "simplification_note": "So sánh định tính vector dòng thấm & mặt trượt cung tròn để sinh viên chọn đúng nhóm công nghệ Chương 2 (xử lý nền yếu) hay Chương 3 (xử lý nền thấm).",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 1, Mục 1.2.2.1 – 1.2.2.2 (PDF tr. 19–24)"
+  },
+  "review_status": "pending_review"
+}

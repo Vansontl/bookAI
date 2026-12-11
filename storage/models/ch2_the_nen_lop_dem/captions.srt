@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,500
+Giai đoạn 1: Đào bóc tầng đất yếu tới cao trình đáy đệm — Loại bỏ hoàn toàn hoặc một phần tầng đất yếu chịu tải kém sát đáy móng
+
+2
+00:00:02,500 --> 00:00:05,000
+Giai đoạn 2: Trải vải địa kỹ thuật phân cách & neo mép — Ngăn đất bùn yếu bên dưới trồi lẫn vào hạt cát/đá dăm lớp đệm và tăng gia cường kéo
+
+3
+00:00:05,000 --> 00:00:07,500
+Giai đoạn 3: Đắp và đầm chặt từng lớp đệm cát / cấp phối đá dăm (25–30 cm) — Tạo tầng đệm cứng hơn phân tán ứng suất đáy móng giảm áp lực xuống lớp yếu bên dưới
+
+4
+00:00:07,500 --> 00:00:10,000
+Giai đoạn 4: Nghiệm thu lớp đệm & thi công bê tông lót móng — Xác nhận sức chịu tải quy ước R_đệm đủ đặt móng nông

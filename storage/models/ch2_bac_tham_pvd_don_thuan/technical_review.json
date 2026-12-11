@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch2_bac_tham_pvd_don_thuan",
+  "simulation_level": 1,
+  "simplification_note": "Tách riêng phần thi công bấc thấm (Mục 2.3.1) khỏi công nghệ hút chân không (Mục 2.3.2) để sinh viên nắm chắc chi tiết trục tâm 60×120 mm, quả dọi và neo đầu bấc.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 2, Mục 2.3.1.4 – 2.3.1.6 (PDF tr. 50–56)"
+  },
+  "review_status": "pending_review"
+}

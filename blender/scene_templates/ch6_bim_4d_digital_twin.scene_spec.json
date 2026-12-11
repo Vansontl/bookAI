@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "ch6_bim_4d_digital_twin",
+  "name": "Chương 6: Mô hình BIM 4D, Clash Detection & Digital Twin Quan trắc IoT",
+  "description": "Thể hiện 3 phân kỳ tiến độ thi công 4D trên mặt bằng móng (hoàn thiện, lắp thép ván khuôn, mô hình dự kiến BIM), cảnh báo xung đột đường ống ngầm và mạng cảm biến Inclinometer/Piezometer/LoRaWAN năng lượng mặt trời.",
+  "book_id": "660861c1-dde5-4f00-8756-19fb118c7a57",
+  "chapter_ref": "Chương 6",
+  "section_ref": "Mục 6.1 – 6.4 — BIM 4D, IoT & Digital Twin",
+  "learning_objectives": [
+    "Hiểu cách liên kết tiến độ thời gian vào mô hình BIM 3D (BIM 4D) và phát hiện xung đột (Clash Detection) trước thi công.",
+    "Nhận diện vai trò hệ cảm biến địa kỹ thuật IoT theo dõi lún, nghiêng và áp lực nước lỗ rỗng."
+  ],
+  "units": "meters",
+  "coordinate_system": {
+    "up_axis": "Z",
+    "right_axis": "X"
+  },
+  "dimensions": {
+    "width_m": 18.0,
+    "depth_m": 14.0,
+    "height_m": 14.0
+  },
+  "objects": [
+    {
+      "id": "bim4d_site",
+      "name": "Công trường BIM 4D & Trạm IoT",
+      "category": "sensor",
+      "generator": "build_bim4d_iot_site",
+      "visible_from_stage": 1
+    }
+  ],
+  "materials": [
+    {
+      "id": "Mat_BIM_Ghost",
+      "name": "Khối BIM 4D dự kiến",
+      "base_color": [
+        0.06,
+        0.58,
+        0.92,
+        0.44
+      ],
+      "roughness": 0.18
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Trạm quan trắc tự động Inclinometer / Piezometer / Solar LoRaWAN"
+    }
+  ],
+  "geology_layers": [
+    {
+      "id": "layer_1",
+      "name": "Lớp 1: Đất đắp / Sét dẻo mềm",
+      "top_z": 0.0,
+      "bottom_z": -2.4,
+      "soil_type": "clay_soft",
+      "color": [
+        0.58,
+        0.44,
+        0.3,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_2",
+      "name": "Lớp 2: Bùn sét hữu cơ yếu",
+      "top_z": -2.4,
+      "bottom_z": -6.8,
+      "soil_type": "mud_soft",
+      "color": [
+        0.38,
+        0.34,
+        0.29,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_3",
+      "name": "Lớp 3: Cát hạt trung bão hòa",
+      "top_z": -6.8,
+      "bottom_z": -9.8,
+      "soil_type": "sand",
+      "color": [
+        0.76,
+        0.65,
+        0.42,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_4",
+      "name": "Lớp 4: Sét cứng / Đá chịu lực",
+      "top_z": -9.8,
+      "bottom_z": -13.2,
+      "soil_type": "bearing_rock",
+      "color": [
+        0.36,
+        0.39,
+        0.44,
+        1.0
+      ]
+    }
+  ],
+  "structural_elements": [
+    {
+      "name": "3 phân đoạn đài cọc theo tiến độ 4D + Giao cắt đường ống hạ tầng"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_main",
+      "name": "Tổng quan BIM 4D & Mạng IoT",
+      "location": [
+        10.0,
+        -23.5,
+        5.8
+      ],
+      "target": [
+        0.2,
+        1.0,
+        -0.8
+      ],
+      "lens_mm": 19
+    }
+  ],
+  "lighting": {
+    "preset": "studio_daylight",
+    "sun_energy": 3.6,
+    "ambient_strength": 0.9
+  },
+  "stages": [
+    {
+      "step_index": 1,
+      "title": "Phối hợp mô hình BIM 3D/4D & Kiểm tra xung đột",
+      "purpose": "Phát hiện sớm va chạm giữa đài móng/cọc dự kiến và tuyến ống hạ tầng ngầm trước khi khoan.",
+      "tasks": [
+        "Liên kết tiến độ WBS với khối đài cọc 4D",
+        "Chạy Clash Detection xử lý va chạm tuyến ống"
+      ],
+      "equipment_used": [
+        "Mô hình phối hợp BIM 4D"
+      ],
+      "qc_checks": [
+        "Báo cáo xung đột #CR-04 đã xử lý"
+      ],
+      "technical_notes": "Số liệu cảm biến trong bài tập là dữ liệu minh họa giáo dục, không thay thế quan trắc hiện trường.",
+      "source_ref": "Chương 6",
+      "frame_start": 1,
+      "frame_end": 18
+    },
+    {
+      "step_index": 2,
+      "title": "Đồng bộ dữ liệu quan trắc IoT lên Digital Twin",
+      "purpose": "Theo dõi diễn biến chuyển vị ngang, mực nước ngầm và độ lún trong suốt quá trình thi công.",
+      "tasks": [
+        "Thu thập dữ liệu Inclinometer & Piezometer",
+        "Đối chiếu ngưỡng cảnh báo trên bảng điều khiển Digital Twin"
+      ],
+      "equipment_used": [
+        "Cảm biến Inclinometer",
+        "Trạm LoRaWAN"
+      ],
+      "qc_checks": [
+        "Ngưỡng cảnh báo cấp 1/2/3"
+      ],
+      "technical_notes": "Cảnh báo vượt ngưỡng cần kiểm tra lại thiết bị đo và hiện trường ngay.",
+      "source_ref": "Chương 6",
+      "frame_start": 19,
+      "frame_end": 36
+    }
+  ],
+  "animations": [
+    {
+      "target": "bim4d_site",
+      "type": "clash_pulse"
+    }
+  ],
+  "labels": [
+    {
+      "id": "lbl_clash",
+      "text": "Cảnh báo Clash xung đột ống ngầm",
+      "anchor_position": [
+        3.4,
+        0.35,
+        -2.9
+      ]
+    }
+  ],
+  "annotations": [],
+  "principle_description": "Số hóa vòng đời thi công nền móng qua liên kết BIM 4D tiến độ, phát hiện xung đột hình học và truyền dữ liệu cảm biến IoT thời gian thực.",
+  "input_parameters": {
+    "progress_pct": 65,
+    "sensors_online": 6
+  },
+  "simulation_level": 1,
+  "simplification_note": "Cấp 1 — Mô phỏng minh họa BIM 4D & cảm biến IoT phục vụ học tập Chương 6; chuỗi dữ liệu hiển thị mang tính giảng dạy.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 6"
+  },
+  "review_status": "approved",
+  "output_formats": [
+    "blend",
+    "glb",
+    "png_frames",
+    "mp4",
+    "webp_preview",
+    "webp_thumb"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "draft": {
+    "description": "Fast layout, stage transitions, and smooth 24fps continuous animation (960x540, EEVEE Next).",
+    "engine": "BLENDER_EEVEE_NEXT",
+    "width": 960,
+    "height": 540,
+    "fps": 24,
+    "samples": 6,
+    "frame_step": 1,
+    "ffmpeg_crf": 24,
+    "ffmpeg_preset": "veryfast"
+  },
+  "standard": {
+    "description": "Full HD lecture & study animation profile (1080p, 24 fps, EEVEE Next).",
+    "engine": "BLENDER_EEVEE_NEXT",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "samples": 24,
+    "frame_step": 1,
+    "ffmpeg_crf": 20,
+    "ffmpeg_preset": "medium"
+  },
+  "high_quality": {
+    "description": "High-fidelity Cycles GPU / EEVEE profile for publication figures and flagship clips.",
+    "engine": "CYCLES",
+    "width": 1920,
+    "height": 1080,
+    "fps": 24,
+    "samples": 48,
+    "frame_step": 1,
+    "ffmpeg_crf": 17,
+    "ffmpeg_preset": "slow"
+  },
+  "mobile": {
+    "description": "Lightweight 720p H.264 stream optimized for mobile phones and slow campus Wi-Fi.",
+    "engine": "BLENDER_EEVEE_NEXT",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "samples": 12,
+    "frame_step": 1,
+    "ffmpeg_crf": 25,
+    "ffmpeg_preset": "fast"
+  }
+}

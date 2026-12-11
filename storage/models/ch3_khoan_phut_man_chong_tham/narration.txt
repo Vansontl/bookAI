@@ -1,0 +1,2 @@
+[0.0s - 2.5s] Giai đoạn 1: Khoan lỗ cấp I & Cấp II. Khoan phụt lỗ cách quãng trước khi khoan xen kẽ lấp kín.
+[2.5s - 5.0s] Giai đoạn 2: Phụt vữa khép kín màn chống thấm. Các vùng khuếch tán vữa giao nhau tạo tường màn giảm hệ số thấm K.

@@ -1,0 +1,4 @@
+[0.0s - 2.5s] Giai đoạn 1: Định vị lưới cọc & kiểm tra vật liệu cát hạt trung–thô. Bố trí lưới tam giác/vuông đúng tỷ lệ thay thế diện tích Ac/At
+[2.5s - 5.0s] Giai đoạn 2: Hạ ống vách thép đường kính 30–80 cm tới đáy tầng yếu. Tạo khuôn giữ vách xuyên đất yếu mà không làm sập bùn vào lòng ống
+[5.0s - 7.5s] Giai đoạn 3: Nhồi từng mẻ cát bão hòa & đầm rung vừa rút dần ống vách. Bung mở van mũi, ép cát nở ngang chèn chặt thành vách tạo trụ cát đặc
+[7.5s - 10.0s] Giai đoạn 4: Rải lớp đệm cát mặt & nghiệm thu SPT / Thử tải cọc cát. Kết nối đầu cọc cát với đệm thoát nước ngang và kiểm tra cường độ nền hỗn hợp

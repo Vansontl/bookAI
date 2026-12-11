@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch2_the_nen_lop_dem",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T21:38:21+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch2_the_nen_lop_dem\\scene.blend",
+  "glb_url": "/storage/models/ch2_the_nen_lop_dem/model.glb",
+  "video_url": "/storage/videos/ch2_the_nen_lop_dem.mp4",
+  "preview_url": "/storage/models/ch2_the_nen_lop_dem/preview.webp",
+  "thumbnail_url": "/storage/models/ch2_the_nen_lop_dem/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch2_the_nen_lop_dem.vtt",
+  "captions_srt": "storage\\models\\ch2_the_nen_lop_dem\\captions.srt",
+  "narration_txt": "storage\\models\\ch2_the_nen_lop_dem\\narration.txt"
+}

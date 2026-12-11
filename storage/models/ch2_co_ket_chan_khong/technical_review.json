@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch2_co_ket_chan_khong",
+  "simulation_level": 2,
+  "simplification_note": "Độ võng màng kín khí tỷ lệ định tính với áp suất chân không (kPa); mô phỏng cơ chế nén đẳng hướng giúp đất co vào tâm không bị trồi biên.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 2, Mục 2.3.2 (PDF tr. 58–71)"
+  },
+  "review_status": "pending_review"
+}

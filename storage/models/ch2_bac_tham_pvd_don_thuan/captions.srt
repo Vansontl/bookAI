@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:02,500
+Giai đoạn 1: B1: Dọn mặt bằng, đắp lớp đệm cát thoát nước dưới (0,5 m) — Tạo tầng làm việc cho xe cắm bấc và dẫn nước thoát ngang sau khi cắm
+
+2
+00:00:02,500 --> 00:00:05,000
+Giai đoạn 2: B2: Định vị lưới cọc mốc (Ô vuông / Tam giác) & Lắp cuộn bấc thấm — Đảm bảo cự ly bấc đều đúng lưới tính toán (0,8–2,0 m)
+
+3
+00:00:05,000 --> 00:00:07,500
+Giai đoạn 3: B3: Ép trục tâm xuống hết chiều sâu thiết kế (kiểm tra quả dọi & vạch cm) — Đưa dải thoát nước xuyên qua toàn bộ tầng bùn yếu tới lớp cát chịu nước
+
+4
+00:00:07,500 --> 00:00:10,000
+Giai đoạn 4: B4: Rút trục cắm lên & cắt đầu bấc nhô cao ≥ 20 cm — Giữ đầu bấc liên thông vào lớp cát đệm ngang bên trên
+
+5
+00:00:10,000 --> 00:00:12,500
+Giai đoạn 5: B5: Rải bổ sung cát đệm bảo vệ đầu bấc & nghiệm thu — Chôn kín đầu bấc vào tầng thoát nước ngang chống tắc bùn

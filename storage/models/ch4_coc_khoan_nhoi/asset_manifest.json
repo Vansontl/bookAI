@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch4_coc_khoan_nhoi",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T23:13:50+0700",
+  "frame_count": 60,
+  "blend_path": "storage\\models\\ch4_coc_khoan_nhoi\\scene.blend",
+  "glb_url": "/storage/models/ch4_coc_khoan_nhoi/model.glb",
+  "video_url": "/storage/videos/ch4_coc_khoan_nhoi.mp4",
+  "preview_url": "/storage/models/ch4_coc_khoan_nhoi/preview.webp",
+  "thumbnail_url": "/storage/models/ch4_coc_khoan_nhoi/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch4_coc_khoan_nhoi.vtt",
+  "captions_srt": "storage\\models\\ch4_coc_khoan_nhoi\\captions.srt",
+  "narration_txt": "storage\\models\\ch4_coc_khoan_nhoi\\narration.txt"
+}

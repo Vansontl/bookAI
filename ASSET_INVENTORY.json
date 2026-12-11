@@ -1,0 +1,2389 @@
+{
+  "generated_scenes": [
+    {
+      "scene_id": "ch1_cau_tao_ba_pha_mong",
+      "simulation_slug": "ch1-three-phase-soil-foundations",
+      "job_id": "d0b32e7d-6be3-4845-bc63-108fbc6c9658",
+      "outputs": {
+        "scene_id": "ch1_cau_tao_ba_pha_mong",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:09:22+0700",
+        "frame_count": 18,
+        "blend_path": "storage\\models\\ch1_cau_tao_ba_pha_mong\\scene.blend",
+        "glb_url": "/storage/models/ch1_cau_tao_ba_pha_mong/model.glb",
+        "video_url": "/storage/videos/ch1_cau_tao_ba_pha_mong.mp4",
+        "preview_url": "/storage/models/ch1_cau_tao_ba_pha_mong/preview.webp",
+        "thumbnail_url": "/storage/models/ch1_cau_tao_ba_pha_mong/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch1_cau_tao_ba_pha_mong.vtt",
+        "captions_srt": "storage\\models\\ch1_cau_tao_ba_pha_mong\\captions.srt",
+        "narration_txt": "storage\\models\\ch1_cau_tao_ba_pha_mong\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2184781,
+          "sha256": "5818b582e8b3ab571ed3fe2fdb3fefcbf9b06f1664e4d20c3c4920b54f41fb4d"
+        },
+        "model.glb": {
+          "bytes": 165688,
+          "sha256": "7f8191cd0b46ce0263e9637ff88341a157cbe09d26a2c5e00433809da4b0d351"
+        },
+        "animation.mp4": {
+          "bytes": 43608,
+          "sha256": "c84e43c5857960726d69bd863ba2ec29853cdb62967b17d7ab5e53480defe8b5"
+        },
+        "preview.webp": {
+          "bytes": 15912,
+          "sha256": "a245f600c931fce159e1d5d5f3d8e69fe68088f56aff2428384410e958b6092d"
+        },
+        "thumbnail.webp": {
+          "bytes": 7178,
+          "sha256": "e269801130e8efb7316278a2cbf31d05d1911108db90a598ba9b0c614a61b63e"
+        },
+        "captions.vtt": {
+          "bytes": 452,
+          "sha256": "82d8174082e0c00bb4e00b22dc2bf2056feddbe9442a2fad2c83f65b8018e5a5"
+        },
+        "captions.srt": {
+          "bytes": 448,
+          "sha256": "80a0ab19741584477f7c227c1ea45986a2e8fcb16af2c2f7919a33ebc71ddfbb"
+        },
+        "narration.txt": {
+          "bytes": 398,
+          "sha256": "5586bb388f699d74740ae850e34ffd70c2ceaddda53087238ed7b26af7df258f"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_bac_tham_gia_tai",
+      "simulation_slug": "ch2-pvd-preloading-vacuum",
+      "job_id": "8d47f54b-bf19-44ec-81d4-1e3ab7f1c66d",
+      "outputs": {
+        "scene_id": "ch2_bac_tham_gia_tai",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T23:12:30+0700",
+        "frame_count": 36,
+        "blend_path": "storage\\models\\ch2_bac_tham_gia_tai\\scene.blend",
+        "glb_url": "/storage/models/ch2_bac_tham_gia_tai/model.glb",
+        "video_url": "/storage/videos/ch2_bac_tham_gia_tai.mp4",
+        "preview_url": "/storage/models/ch2_bac_tham_gia_tai/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_bac_tham_gia_tai/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_bac_tham_gia_tai.vtt",
+        "captions_srt": "storage\\models\\ch2_bac_tham_gia_tai\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_bac_tham_gia_tai\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 3547765,
+          "sha256": "968d8aad0b4606a1bd746cc262ad87a923177f87e1fec71067b03a8658f792b1"
+        },
+        "model.glb": {
+          "bytes": 410192,
+          "sha256": "e083ccb747116aa92d384c371bc7caca41f56b75914dbffebc937aeb441b6013"
+        },
+        "animation.mp4": {
+          "bytes": 145950,
+          "sha256": "dde19a5a1e1ed7c9c467e7a375562577f4e089e60c0f114b5230ec170ec70c1a"
+        },
+        "preview.webp": {
+          "bytes": 13582,
+          "sha256": "738955006dae2815918371383bd28da99acb59eaa2973620e28b0bb1cce9bf5e"
+        },
+        "thumbnail.webp": {
+          "bytes": 6492,
+          "sha256": "15e188746a6a6d2a26b3dc00ce5c50fede7a4d677fe467cf2c05e5e9f1bcc702"
+        },
+        "captions.vtt": {
+          "bytes": 246,
+          "sha256": "0c497fd2edabd7f0a88e7b29953e952a7a021aecacc54c8352f92be18dcb70d5"
+        },
+        "captions.srt": {
+          "bytes": 242,
+          "sha256": "3812dff5859fca130e42fc23d924fea29890a889b443b04dc97d3bcb27299672"
+        },
+        "narration.txt": {
+          "bytes": 263,
+          "sha256": "2ddd29d874ea7b17744ed22e2a35c75cdb8029c9c9a4880c359b16b90caba87f"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_coc_xi_mang_dat",
+      "simulation_slug": "ch2-soil-cement-dsm-vs-jet",
+      "job_id": "51b14c14-0f0b-4ff9-9f0a-32ddb82e2f72",
+      "outputs": {
+        "scene_id": "ch2_coc_xi_mang_dat",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T23:12:51+0700",
+        "frame_count": 36,
+        "blend_path": "storage\\models\\ch2_coc_xi_mang_dat\\scene.blend",
+        "glb_url": "/storage/models/ch2_coc_xi_mang_dat/model.glb",
+        "video_url": "/storage/videos/ch2_coc_xi_mang_dat.mp4",
+        "preview_url": "/storage/models/ch2_coc_xi_mang_dat/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_coc_xi_mang_dat/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_coc_xi_mang_dat.vtt",
+        "captions_srt": "storage\\models\\ch2_coc_xi_mang_dat\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_coc_xi_mang_dat\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 4605132,
+          "sha256": "c6e3c5d1e86c23a460cc0a5bd24f190a0de50ab9f51d71bb18c0030e2cf862be"
+        },
+        "model.glb": {
+          "bytes": 645624,
+          "sha256": "6e7fa139568d1c9f5e5010615bc7437af0522721dc3ddafe68701148ce375601"
+        },
+        "animation.mp4": {
+          "bytes": 170435,
+          "sha256": "d42946cdd0d978a055c77b10ef5c034412c213f643ed76c4bb476b22935eae5f"
+        },
+        "preview.webp": {
+          "bytes": 15576,
+          "sha256": "ee6386319e35fe2428ccf03cfe11568df0b220ff51f0c4961d836d4ddf6b7bed"
+        },
+        "thumbnail.webp": {
+          "bytes": 7196,
+          "sha256": "569677e6a1bed754479ba016a14aa920880793e3d00431f8aec349d1b920a8ee"
+        },
+        "captions.vtt": {
+          "bytes": 413,
+          "sha256": "2ce659229bd78e0c7916324238ce673ef5b22d3bf1e1e4a10249795bc0445a6b"
+        },
+        "captions.srt": {
+          "bytes": 409,
+          "sha256": "9fd4db4b3140d89d9a0b7126d73902b7d49aa3cb6944ead1b6801d5f660fbe62"
+        },
+        "narration.txt": {
+          "bytes": 359,
+          "sha256": "33569aafcbebb002b483d230660c47395659fa12f876e307466b4d0001a7ea74"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_dam_nen_coc_cat_tre",
+      "simulation_slug": "ch2-other-soft-ground-methods",
+      "job_id": "a21be585-1a05-45e0-88c4-220a7405877f",
+      "outputs": {
+        "scene_id": "ch2_dam_nen_coc_cat_tre",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T23:13:08+0700",
+        "frame_count": 36,
+        "blend_path": "storage\\models\\ch2_dam_nen_coc_cat_tre\\scene.blend",
+        "glb_url": "/storage/models/ch2_dam_nen_coc_cat_tre/model.glb",
+        "video_url": "/storage/videos/ch2_dam_nen_coc_cat_tre.mp4",
+        "preview_url": "/storage/models/ch2_dam_nen_coc_cat_tre/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_dam_nen_coc_cat_tre/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_dam_nen_coc_cat_tre.vtt",
+        "captions_srt": "storage\\models\\ch2_dam_nen_coc_cat_tre\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_dam_nen_coc_cat_tre\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 4294451,
+          "sha256": "02b8ac6f81d15f0f1e6571417440a01a5d257685582e9fa3aaaa7ce83d85bcc8"
+        },
+        "model.glb": {
+          "bytes": 548212,
+          "sha256": "86c964a1a50e849d3e74128a7e5caf44745b708e1c89b6fae00b8b67b9b37820"
+        },
+        "animation.mp4": {
+          "bytes": 168380,
+          "sha256": "d6c022afb9d8374d46f857545385d29ead725e7d89b1f4cacc5836419fdfa183"
+        },
+        "preview.webp": {
+          "bytes": 17022,
+          "sha256": "4b69f86b6950ab5c260cf264808aa7c7561583a1fca9969929c894a305c88901"
+        },
+        "thumbnail.webp": {
+          "bytes": 7710,
+          "sha256": "50e21a1ab376445b7bbf2eb6eeb10e321d02556746a376d626225b67dc7406ef"
+        },
+        "captions.vtt": {
+          "bytes": 468,
+          "sha256": "c88eb7b60f2e8c8b1b3e097c69712a7039a26cdef40846ce109357cc5bccfe37"
+        },
+        "captions.srt": {
+          "bytes": 464,
+          "sha256": "0a53a829e78167f4252a287108d742ed523655f20545ed7a5d9e82ba65d34e84"
+        },
+        "narration.txt": {
+          "bytes": 414,
+          "sha256": "024d5affe74af844c85368cea4aea82430425eb2e82291dc11ddc53a3135fc86"
+        }
+      }
+    },
+    {
+      "scene_id": "ch3_khoan_phut_man_chong_tham",
+      "simulation_slug": "ch3-grout-curtain-sleeve-pipe",
+      "job_id": "c7cebafc-21ad-4a5f-b7ef-f5354e301ef0",
+      "outputs": {
+        "scene_id": "ch3_khoan_phut_man_chong_tham",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:09:59+0700",
+        "frame_count": 18,
+        "blend_path": "storage\\models\\ch3_khoan_phut_man_chong_tham\\scene.blend",
+        "glb_url": "/storage/models/ch3_khoan_phut_man_chong_tham/model.glb",
+        "video_url": "/storage/videos/ch3_khoan_phut_man_chong_tham.mp4",
+        "preview_url": "/storage/models/ch3_khoan_phut_man_chong_tham/preview.webp",
+        "thumbnail_url": "/storage/models/ch3_khoan_phut_man_chong_tham/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch3_khoan_phut_man_chong_tham.vtt",
+        "captions_srt": "storage\\models\\ch3_khoan_phut_man_chong_tham\\captions.srt",
+        "narration_txt": "storage\\models\\ch3_khoan_phut_man_chong_tham\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 3150246,
+          "sha256": "f7f495fd2f5e70f469e5c0b91939d3815010370122d029628afede8516bb4fc7"
+        },
+        "model.glb": {
+          "bytes": 203208,
+          "sha256": "c5bef92e0c246eba0b4a73b6e71f42e4687a2c47030ceef29f170d3c01ed27db"
+        },
+        "animation.mp4": {
+          "bytes": 42882,
+          "sha256": "b458486deaae835937b13033330c844dbaf0466fb1e3c0a7592a86f01a8f35f0"
+        },
+        "preview.webp": {
+          "bytes": 14290,
+          "sha256": "30489052ea5a6abdd50e9005c2812dcafe23eee2e476a5d8835365a4c46edbe0"
+        },
+        "thumbnail.webp": {
+          "bytes": 6612,
+          "sha256": "cd52cd132b5344dc98728667bbc791297813031f3915ce4cb1edd04740ff1359"
+        },
+        "captions.vtt": {
+          "bytes": 349,
+          "sha256": "065f489006d7b00a03e97be980140a7887adfe95006468883373a1544b4631a1"
+        },
+        "captions.srt": {
+          "bytes": 345,
+          "sha256": "b45a4074431c1b8a1ec7659a91ceef54fb4a952cadea8fd4848fb07020741f76"
+        },
+        "narration.txt": {
+          "bytes": 295,
+          "sha256": "28206a97025f3e8787350cd622d9a2d7b8920a767eedea881736084483b64785"
+        }
+      }
+    },
+    {
+      "scene_id": "ch4_coc_khoan_nhoi",
+      "simulation_slug": "ch4-bored-pile-construction",
+      "job_id": "87a92d34-db9c-4b23-86f8-355cce8d5320",
+      "outputs": {
+        "scene_id": "ch4_coc_khoan_nhoi",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T23:13:50+0700",
+        "frame_count": 60,
+        "blend_path": "storage\\models\\ch4_coc_khoan_nhoi\\scene.blend",
+        "glb_url": "/storage/models/ch4_coc_khoan_nhoi/model.glb",
+        "video_url": "/storage/videos/ch4_coc_khoan_nhoi.mp4",
+        "preview_url": "/storage/models/ch4_coc_khoan_nhoi/preview.webp",
+        "thumbnail_url": "/storage/models/ch4_coc_khoan_nhoi/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch4_coc_khoan_nhoi.vtt",
+        "captions_srt": "storage\\models\\ch4_coc_khoan_nhoi\\captions.srt",
+        "narration_txt": "storage\\models\\ch4_coc_khoan_nhoi\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 7250572,
+          "sha256": "98f9758ab8c61bddbee697127ebe4405a0c5de9663fcd60820c1dd459be21538"
+        },
+        "model.glb": {
+          "bytes": 1031600,
+          "sha256": "c19e6b7b22fc9c2d9e472bd1a970c5b84260dbd405baeea1f2c7e9bb5508bab8"
+        },
+        "animation.mp4": {
+          "bytes": 212538,
+          "sha256": "ad7615907538edadca49ca65aaa3c6bf34307c65858c20b5f14047ba24288e1f"
+        },
+        "preview.webp": {
+          "bytes": 17144,
+          "sha256": "64726d7909db0de88ec1e31ce710aaa815fce3e5a078c6bc7d946935dffba80f"
+        },
+        "thumbnail.webp": {
+          "bytes": 8152,
+          "sha256": "26e051bbed08930f67ea3359fd0b5a7f49f8cda81411d1c4eacb8aa14ebad3f5"
+        },
+        "captions.vtt": {
+          "bytes": 590,
+          "sha256": "aee3522bfadd6ad10a19daa8e3c359cf46853615fab1352998d963657f6c9647"
+        },
+        "captions.srt": {
+          "bytes": 595,
+          "sha256": "9555f22be218df42d5a4e36797a38d0f7199d24c96f0614553bd22598f7b660e"
+        },
+        "narration.txt": {
+          "bytes": 614,
+          "sha256": "fd99e8a94f1654432aa123e1f24125adf7b368fc47a04bd8197e83509b8e6476"
+        }
+      }
+    },
+    {
+      "scene_id": "ch4_coc_duc_san_ep_dong",
+      "simulation_slug": "ch4-precast-driven-press-steel",
+      "job_id": "3b928a7e-f154-4d80-b653-b160ebaf9779",
+      "outputs": {
+        "scene_id": "ch4_coc_duc_san_ep_dong",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T23:14:08+0700",
+        "frame_count": 36,
+        "blend_path": "storage\\models\\ch4_coc_duc_san_ep_dong\\scene.blend",
+        "glb_url": "/storage/models/ch4_coc_duc_san_ep_dong/model.glb",
+        "video_url": "/storage/videos/ch4_coc_duc_san_ep_dong.mp4",
+        "preview_url": "/storage/models/ch4_coc_duc_san_ep_dong/preview.webp",
+        "thumbnail_url": "/storage/models/ch4_coc_duc_san_ep_dong/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch4_coc_duc_san_ep_dong.vtt",
+        "captions_srt": "storage\\models\\ch4_coc_duc_san_ep_dong\\captions.srt",
+        "narration_txt": "storage\\models\\ch4_coc_duc_san_ep_dong\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 3948764,
+          "sha256": "0b0b0f5791350f2505f17559f770d4165855ed79f66f5cf6e46c67c3367f6f4c"
+        },
+        "model.glb": {
+          "bytes": 469944,
+          "sha256": "561a18dac9b01f756302915b5d4f6e1af191ca66e47088206f0cdb84c58f40b5"
+        },
+        "animation.mp4": {
+          "bytes": 150742,
+          "sha256": "ec6e8007167409d86545f8b5db7c16f7cca8127fb80a345a504dcbf11f7f4653"
+        },
+        "preview.webp": {
+          "bytes": 14892,
+          "sha256": "eaa9084f7aad5830494b2a17913ffeab9c237d264e12a607644d9a0548270cdb"
+        },
+        "thumbnail.webp": {
+          "bytes": 7138,
+          "sha256": "c481e66dbe60e4a382fc9b7aaa96bf2caeafd86af5c9b5d586f5965715a7b21b"
+        },
+        "captions.vtt": {
+          "bytes": 466,
+          "sha256": "1a848601db523970dffcb78be087de6335e3c812584af7872e20c9be5b0111e9"
+        },
+        "captions.srt": {
+          "bytes": 462,
+          "sha256": "2a11b3a6977264b33a75c949be7c635fa25457d22b888ba8762d837add734bc3"
+        },
+        "narration.txt": {
+          "bytes": 412,
+          "sha256": "7c648d34da499b90dc5c41c70b4207ea6aa8dbc34cbd44a15cdb569b9ae5636e"
+        }
+      }
+    },
+    {
+      "scene_id": "ch5_ho_mong_he_chong_do",
+      "simulation_slug": "ch5-deep-excavation-urban",
+      "job_id": "b26ce94d-8ef0-4262-9c45-e95e332662a4",
+      "outputs": {
+        "scene_id": "ch5_ho_mong_he_chong_do",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T23:14:33+0700",
+        "frame_count": 36,
+        "blend_path": "storage\\models\\ch5_ho_mong_he_chong_do\\scene.blend",
+        "glb_url": "/storage/models/ch5_ho_mong_he_chong_do/model.glb",
+        "video_url": "/storage/videos/ch5_ho_mong_he_chong_do.mp4",
+        "preview_url": "/storage/models/ch5_ho_mong_he_chong_do/preview.webp",
+        "thumbnail_url": "/storage/models/ch5_ho_mong_he_chong_do/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch5_ho_mong_he_chong_do.vtt",
+        "captions_srt": "storage\\models\\ch5_ho_mong_he_chong_do\\captions.srt",
+        "narration_txt": "storage\\models\\ch5_ho_mong_he_chong_do\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 5696480,
+          "sha256": "b43f5df426ada36ad1f1aec9ff7fcd56ace28f497c6db4cee49ca5588e5fd520"
+        },
+        "model.glb": {
+          "bytes": 781684,
+          "sha256": "e1c905ad15f6e97871734babf0e3ba17d254d59e5b7cccec8eaf79cabb94a8bf"
+        },
+        "animation.mp4": {
+          "bytes": 195842,
+          "sha256": "898047d3fa1be110fa4e9127ac266fa3c7abfceb1970336c532e0cf5ad88bfc9"
+        },
+        "preview.webp": {
+          "bytes": 19550,
+          "sha256": "4c5d0d367f91185a372da6fd7e074b17c4e2d0c8f41eb2adf7fd5fb92d8037ab"
+        },
+        "thumbnail.webp": {
+          "bytes": 9358,
+          "sha256": "12a3ea0b139d9bc4c61bb32b8796725569cd6bc0b920c89f8a1f6e76c615c082"
+        },
+        "captions.vtt": {
+          "bytes": 382,
+          "sha256": "99b18e1f3b5f08194560f923c89fa6b947250bd46f24c7c7cd41443669e77fc4"
+        },
+        "captions.srt": {
+          "bytes": 378,
+          "sha256": "e5672fda80c975a493155a68e5560d6a6c9e29a0f151a73730ec6bfef563362e"
+        },
+        "narration.txt": {
+          "bytes": 328,
+          "sha256": "102d723461d656fefbc2cae92a7f86032fb7c2b8b74bb7a9b298dd625718a297"
+        }
+      }
+    },
+    {
+      "scene_id": "ch6_bim_4d_digital_twin",
+      "simulation_slug": "ch6-bim4d-iot-digital-twin",
+      "job_id": "4bb9bde1-f665-4044-8c77-fc64e5dc98ed",
+      "outputs": {
+        "scene_id": "ch6_bim_4d_digital_twin",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:10:52+0700",
+        "frame_count": 18,
+        "blend_path": "storage\\models\\ch6_bim_4d_digital_twin\\scene.blend",
+        "glb_url": "/storage/models/ch6_bim_4d_digital_twin/model.glb",
+        "video_url": "/storage/videos/ch6_bim_4d_digital_twin.mp4",
+        "preview_url": "/storage/models/ch6_bim_4d_digital_twin/preview.webp",
+        "thumbnail_url": "/storage/models/ch6_bim_4d_digital_twin/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch6_bim_4d_digital_twin.vtt",
+        "captions_srt": "storage\\models\\ch6_bim_4d_digital_twin\\captions.srt",
+        "narration_txt": "storage\\models\\ch6_bim_4d_digital_twin\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 4477285,
+          "sha256": "a64a277a685595cf5f51746eb7b6e07071279b0bcd66aec25abab711295416cf"
+        },
+        "model.glb": {
+          "bytes": 479452,
+          "sha256": "e117f26f169fa48dd578a7630fd8184b343ddd35609c14774c78f12bb08b4064"
+        },
+        "animation.mp4": {
+          "bytes": 51279,
+          "sha256": "9bc86d20b5853c021bf2a3a10b0d92b9c089c8c533a48a9c1546fc5436c9737d"
+        },
+        "preview.webp": {
+          "bytes": 17422,
+          "sha256": "3f8986d35541347f9dfd0cba128d63e2b5d4b62744e88647260df94a35217f91"
+        },
+        "thumbnail.webp": {
+          "bytes": 7998,
+          "sha256": "eb0ee6c8cc59ffb933685b595b85b094e38114d79b89b9c99db59db654c10392"
+        },
+        "captions.vtt": {
+          "bytes": 473,
+          "sha256": "13eb59ad671160f907996b6935734681b709667f8898462b76404efad9e6c944"
+        },
+        "captions.srt": {
+          "bytes": 469,
+          "sha256": "b98e02c7a056e510fd5c2aa2ba7461f8d52a4c38c83d4348ced2b507c4cfa98c"
+        },
+        "narration.txt": {
+          "bytes": 419,
+          "sha256": "df8e9460abd8680e05479c40d9c0c92cb8ecc857893b61f7f2ba204ec1ae5462"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_dam_nen_sau",
+      "simulation_slug": "ch2-dynamic-compaction",
+      "job_id": "9af652af-8079-4e86-888f-0e273861d168",
+      "outputs": {
+        "scene_id": "ch2_dam_nen_sau",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:37:46+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch2_dam_nen_sau\\scene.blend",
+        "glb_url": "/storage/models/ch2_dam_nen_sau/model.glb",
+        "video_url": "/storage/videos/ch2_dam_nen_sau.mp4",
+        "preview_url": "/storage/models/ch2_dam_nen_sau/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_dam_nen_sau/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_dam_nen_sau.vtt",
+        "captions_srt": "storage\\models\\ch2_dam_nen_sau\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_dam_nen_sau\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2512179,
+          "sha256": "3b97da341e6e49a022bf96a64b5656f927f47e7726582b11fdd522fa7f3b1903"
+        },
+        "model.glb": {
+          "bytes": 218760,
+          "sha256": "7185415e4a12a3ed5505c3f8f98f90929f3d3f56abed7de37b17fb8984e2ee7a"
+        },
+        "animation.mp4": {
+          "bytes": 34892,
+          "sha256": "7604fe321a2daa1d36abaafe48237e0d8b2c1fcd857ae824ac97ffecdec6941b"
+        },
+        "preview.webp": {
+          "bytes": 14288,
+          "sha256": "3e432dc3cdec5dbdd692615e4a1618a68b33f93b5606e3fb36d67f47f20484d5"
+        },
+        "thumbnail.webp": {
+          "bytes": 6352,
+          "sha256": "a91e90335ef665e434ce93e615b824b9b690533df08519a06bac483af865947e"
+        },
+        "captions.vtt": {
+          "bytes": 901,
+          "sha256": "976898cf4d771169c6fa722e9333ec49fb80dd7e844840101a3fb5ffe0e20dad"
+        },
+        "captions.srt": {
+          "bytes": 903,
+          "sha256": "92fd8736749c24f78682621840582f458159ebf67650078698b78c2b6fbf58a5"
+        },
+        "narration.txt": {
+          "bytes": 804,
+          "sha256": "086402428b98015d7305116aab5dafb9a0ff4ff68422f5bbe22fcc0bb4878f48"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_dam_nen_be_mat",
+      "simulation_slug": "ch2-surface-compaction",
+      "job_id": "c6e92131-dd75-4a27-b9de-824c4aa88a5c",
+      "outputs": {
+        "scene_id": "ch2_dam_nen_be_mat",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:38:07+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch2_dam_nen_be_mat\\scene.blend",
+        "glb_url": "/storage/models/ch2_dam_nen_be_mat/model.glb",
+        "video_url": "/storage/videos/ch2_dam_nen_be_mat.mp4",
+        "preview_url": "/storage/models/ch2_dam_nen_be_mat/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_dam_nen_be_mat/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_dam_nen_be_mat.vtt",
+        "captions_srt": "storage\\models\\ch2_dam_nen_be_mat\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_dam_nen_be_mat\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 1902201,
+          "sha256": "12791332c5ef3c2110c717e08621464fc647aa30355255ec09fbb1cbf1e6902f"
+        },
+        "model.glb": {
+          "bytes": 76268,
+          "sha256": "f1145265ec5f8e11938598927ccd74db946b96fa1f9115984bd6659250aea462"
+        },
+        "animation.mp4": {
+          "bytes": 32949,
+          "sha256": "5a86adb3f1369a4ccb91e11c92df90f81ae746d1894e1a477957ff191a155d06"
+        },
+        "preview.webp": {
+          "bytes": 13504,
+          "sha256": "db2eecb4529c06076ad2108a3b6cc29f39d53bc176fbe9838dff7db8a52f4c65"
+        },
+        "thumbnail.webp": {
+          "bytes": 6082,
+          "sha256": "79154fba3d9858e9cc31a4b4f232f8439aa74c50fb3c442af49ab661dfb81ba8"
+        },
+        "captions.vtt": {
+          "bytes": 834,
+          "sha256": "e009864438b29de3944e3e57927d3cdda2a9345cfc7006d5e3a77198cbe5c620"
+        },
+        "captions.srt": {
+          "bytes": 836,
+          "sha256": "35c166231489ef597e7c0d6702d89751ed9bd3d94064bbcce14b50ce27751f07"
+        },
+        "narration.txt": {
+          "bytes": 737,
+          "sha256": "2d5774e10f4e6a385cb42f17b0f5b7263e0bd829fafb53befdfdbd395a2b5394"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_dam_chan_dong_sau",
+      "simulation_slug": "ch2-vibro-compaction",
+      "job_id": "3e4f0915-f3c6-4488-9202-c87a0d84fd2e",
+      "outputs": {
+        "scene_id": "ch2_dam_chan_dong_sau",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:38:14+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch2_dam_chan_dong_sau\\scene.blend",
+        "glb_url": "/storage/models/ch2_dam_chan_dong_sau/model.glb",
+        "video_url": "/storage/videos/ch2_dam_chan_dong_sau.mp4",
+        "preview_url": "/storage/models/ch2_dam_chan_dong_sau/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_dam_chan_dong_sau/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_dam_chan_dong_sau.vtt",
+        "captions_srt": "storage\\models\\ch2_dam_chan_dong_sau\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_dam_chan_dong_sau\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2549726,
+          "sha256": "6ed31bcaa8e4b740c0bbaad591a63113abc0ef0cacb966e4537d7f3dffb507f6"
+        },
+        "model.glb": {
+          "bytes": 211272,
+          "sha256": "b771266b54982847479d019c102b58a87a3cedfad88207dd5d78bfae5122d21c"
+        },
+        "animation.mp4": {
+          "bytes": 34828,
+          "sha256": "203331fef6be1be005614027efe47657a2cbd15b24d890d4f2489e4a5b603512"
+        },
+        "preview.webp": {
+          "bytes": 14762,
+          "sha256": "8a85798ea7adb5be3612094d84855875f644e67e68fa435ae9fd9ce667326c33"
+        },
+        "thumbnail.webp": {
+          "bytes": 6698,
+          "sha256": "31df99167b688acb399c904d44b29ecf0787bbf1e108770f8cb3e48c19df99de"
+        },
+        "captions.vtt": {
+          "bytes": 861,
+          "sha256": "d65136282b2f850122f05ef37b3ad06a4c767bed05ae75ad239edbf644981c1c"
+        },
+        "captions.srt": {
+          "bytes": 863,
+          "sha256": "d2e1ef7356a1f6c06283e46313b603ef23a6900a6445ed48889a113c418076a7"
+        },
+        "narration.txt": {
+          "bytes": 764,
+          "sha256": "0baa44a6cb841b9705722086ae4d1a27031d1da6d671489feb6ccadfb9fd6835"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_the_nen_lop_dem",
+      "simulation_slug": "ch2-soil-replacement-cushion",
+      "job_id": "80b57633-d907-4518-9721-b828aac7ee5a",
+      "outputs": {
+        "scene_id": "ch2_the_nen_lop_dem",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:38:21+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch2_the_nen_lop_dem\\scene.blend",
+        "glb_url": "/storage/models/ch2_the_nen_lop_dem/model.glb",
+        "video_url": "/storage/videos/ch2_the_nen_lop_dem.mp4",
+        "preview_url": "/storage/models/ch2_the_nen_lop_dem/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_the_nen_lop_dem/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_the_nen_lop_dem.vtt",
+        "captions_srt": "storage\\models\\ch2_the_nen_lop_dem\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_the_nen_lop_dem\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2066778,
+          "sha256": "7da2883e61b41e56379a15a025ae5157d5af4d203b1ad1c96b1883475d61265c"
+        },
+        "model.glb": {
+          "bytes": 81912,
+          "sha256": "908b5c26eaacca3094b671d2e2fdbac458a004df4f6d760e1f6781cde6cba1b4"
+        },
+        "animation.mp4": {
+          "bytes": 33361,
+          "sha256": "5752a2e02c996eb9e4cce3d9db4343c1db3d708869a1f37f7eb95d1c8164bf95"
+        },
+        "preview.webp": {
+          "bytes": 14076,
+          "sha256": "a29b28608d78a062a966f29c1ef1218702ddfc8d5d28bd7ca9df0a65a5ea682c"
+        },
+        "thumbnail.webp": {
+          "bytes": 6042,
+          "sha256": "e90d38f246d3160c01c9ceaa38d200d60c3974b8a89a0a29ec9f934d98a7b72d"
+        },
+        "captions.vtt": {
+          "bytes": 898,
+          "sha256": "60b1c017579d63c8f7c1025e75513bebafb7a0dc9ab3c56d14083d10ffd73e55"
+        },
+        "captions.srt": {
+          "bytes": 900,
+          "sha256": "359f6d6dc7baf8c5a83876c09e05374e5f64732bb450faa835e3c48e4d546e7a"
+        },
+        "narration.txt": {
+          "bytes": 801,
+          "sha256": "cb2493971c689309740533152baa00591b3f9080fb3d68ecb157539ec34f0006"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_co_ket_chan_khong",
+      "simulation_slug": "ch2-vacuum-consolidation",
+      "job_id": "0e8d1505-257e-40f5-b143-5d4a0cbbf327",
+      "outputs": {
+        "scene_id": "ch2_co_ket_chan_khong",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:38:28+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch2_co_ket_chan_khong\\scene.blend",
+        "glb_url": "/storage/models/ch2_co_ket_chan_khong/model.glb",
+        "video_url": "/storage/videos/ch2_co_ket_chan_khong.mp4",
+        "preview_url": "/storage/models/ch2_co_ket_chan_khong/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_co_ket_chan_khong/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_co_ket_chan_khong.vtt",
+        "captions_srt": "storage\\models\\ch2_co_ket_chan_khong\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_co_ket_chan_khong\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2171862,
+          "sha256": "c1a37acdefa4b0451c9f6c848a38bb7f28eb8c54a66f5b9f32022a6d927350b5"
+        },
+        "model.glb": {
+          "bytes": 117276,
+          "sha256": "fe3b33ab58b2d46d0f18c3063144059b17dd8481db6157564bb71b00af6802dc"
+        },
+        "animation.mp4": {
+          "bytes": 30860,
+          "sha256": "d6edf5fcd6f3988b1e72aeb16dcae7b9a2e1a1c5805b027edc959fe6c8501ffc"
+        },
+        "preview.webp": {
+          "bytes": 12896,
+          "sha256": "aeb025e77904cccf66c3769dde3d361d6b177ac0fa1f29c2fb970d119b5b235a"
+        },
+        "thumbnail.webp": {
+          "bytes": 6104,
+          "sha256": "dbac9bdb69133dfa33568be689c5ef790a477dd94ad73c84344a63c39452f226"
+        },
+        "captions.vtt": {
+          "bytes": 952,
+          "sha256": "cb50a2929f3a7529bc0c738b1514f3f6c1a89488a511f16513dde55b80fcf06f"
+        },
+        "captions.srt": {
+          "bytes": 954,
+          "sha256": "377b7cddbf86092b6a85746b921f037a887f8104b2bcc81bb2031ed8a8c20ee4"
+        },
+        "narration.txt": {
+          "bytes": 855,
+          "sha256": "d4d9b9d6b0ed7e69c84f083ca23d1f4a7326d591c578780aeeeb9997a793f86a"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_coc_cat",
+      "simulation_slug": "ch2-sand-piles",
+      "job_id": "bfecd5a3-dc94-4cda-865f-81a7d8281e99",
+      "outputs": {
+        "scene_id": "ch2_coc_cat",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:38:35+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch2_coc_cat\\scene.blend",
+        "glb_url": "/storage/models/ch2_coc_cat/model.glb",
+        "video_url": "/storage/videos/ch2_coc_cat.mp4",
+        "preview_url": "/storage/models/ch2_coc_cat/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_coc_cat/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_coc_cat.vtt",
+        "captions_srt": "storage\\models\\ch2_coc_cat\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_coc_cat\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2453448,
+          "sha256": "6f9426c7d1359f64d1631d28344238d05f5b92b43ca2fa2ffc4d426b3e9eb2ad"
+        },
+        "model.glb": {
+          "bytes": 207576,
+          "sha256": "3e195619a42633ca9be1617bd363bbe4164bfbe6123a637c5761fdcd4964173f"
+        },
+        "animation.mp4": {
+          "bytes": 34524,
+          "sha256": "199155eacad3943949aff987be274ea12d9ca88f3c53b04ec83286130ed471ec"
+        },
+        "preview.webp": {
+          "bytes": 14766,
+          "sha256": "0e87442c42a52827ddf482c5139f73c4c9113997ccdbbd4590707ea6586453bf"
+        },
+        "thumbnail.webp": {
+          "bytes": 6704,
+          "sha256": "e1528757534034718d5f2ed700725c385b82ce5400f4f2e8fc213dca32bf36f7"
+        },
+        "captions.vtt": {
+          "bytes": 900,
+          "sha256": "b76a0d54db4a56471bb2fdd0f0abbcee8fed7c23a19dac758a7f042d09d04431"
+        },
+        "captions.srt": {
+          "bytes": 902,
+          "sha256": "15f0cecbae59e3f02bf45012a1fc79fe678eaad85e4987301906aa8d395f244a"
+        },
+        "narration.txt": {
+          "bytes": 803,
+          "sha256": "7e2c63ec739bb4d8f57caf036a2118c12186979f6ecc7d06adaf07e7fa5b90ad"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_coc_tre_tram",
+      "simulation_slug": "ch2-bamboo-melaleuca-piles",
+      "job_id": "de32e636-03f4-47a1-a4ac-3fdeca6b3910",
+      "outputs": {
+        "scene_id": "ch2_coc_tre_tram",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:38:41+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch2_coc_tre_tram\\scene.blend",
+        "glb_url": "/storage/models/ch2_coc_tre_tram/model.glb",
+        "video_url": "/storage/videos/ch2_coc_tre_tram.mp4",
+        "preview_url": "/storage/models/ch2_coc_tre_tram/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_coc_tre_tram/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_coc_tre_tram.vtt",
+        "captions_srt": "storage\\models\\ch2_coc_tre_tram\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_coc_tre_tram\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 1993143,
+          "sha256": "2e870728f3128755ee5bd5052369f849f4b2510da82ee5432f31b8edefa0b27e"
+        },
+        "model.glb": {
+          "bytes": 111704,
+          "sha256": "26c20a2e3314c46c35c69d17fb05bee6db357a47f7ffbad49eafec1d63e41542"
+        },
+        "animation.mp4": {
+          "bytes": 33793,
+          "sha256": "d8d8282beca426a8ad515f4b299e71541d59c29206787aeb054ebd845fa823d9"
+        },
+        "preview.webp": {
+          "bytes": 14154,
+          "sha256": "51ae13c8e83375e3be1331d1a8c48cc07389b8a4c7a4b909a50db7438e7592d4"
+        },
+        "thumbnail.webp": {
+          "bytes": 6348,
+          "sha256": "91d439577f87e574be923a0922fdc38ab891860e388b04d5100e27ef162fa5c8"
+        },
+        "captions.vtt": {
+          "bytes": 905,
+          "sha256": "5e0253d783e968411a1b73fbb1ff960224d58803ad03f6ac629260ee00effdd1"
+        },
+        "captions.srt": {
+          "bytes": 907,
+          "sha256": "2db2acd3b03cd1aaf24b643c412c503900f92babd481914a84693a1902a63593"
+        },
+        "narration.txt": {
+          "bytes": 808,
+          "sha256": "9fc9eb656ea5b19b7ad74fabd0c124941aa8c5d4da0588c601a592deda80d88e"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_khoan_tron_sau_cdm",
+      "simulation_slug": "ch2-dsm-deep-soil-mixing",
+      "job_id": "7f7f7480-5281-4d5e-98aa-9b68edaaf1d8",
+      "outputs": {
+        "scene_id": "ch2_khoan_tron_sau_cdm",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:41:32+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch2_khoan_tron_sau_cdm\\scene.blend",
+        "glb_url": "/storage/models/ch2_khoan_tron_sau_cdm/model.glb",
+        "video_url": "/storage/videos/ch2_khoan_tron_sau_cdm.mp4",
+        "preview_url": "/storage/models/ch2_khoan_tron_sau_cdm/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_khoan_tron_sau_cdm/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_khoan_tron_sau_cdm.vtt",
+        "captions_srt": "storage\\models\\ch2_khoan_tron_sau_cdm\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_khoan_tron_sau_cdm\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2796492,
+          "sha256": "16234c5e6cdac99db49928df7eb7e0b503e6e84e23eb6fd5c8f90682d7251e47"
+        },
+        "model.glb": {
+          "bytes": 251940,
+          "sha256": "ee911087800c7f18ea9a3a6ef8680c46498abf17583ee988fbac281620ff82da"
+        },
+        "animation.mp4": {
+          "bytes": 29150,
+          "sha256": "3f38ffa6e6223d371d534b5de8e243c1011597e1f37cf8d035b7ac94ffc316e9"
+        },
+        "preview.webp": {
+          "bytes": 10850,
+          "sha256": "969f9ce9b81f325792911b32c4d2c8deb2e7b47ab25ee92dac1fc0cba157f04b"
+        },
+        "thumbnail.webp": {
+          "bytes": 4880,
+          "sha256": "47a33c4c3ebae3c891674e2fd393986c20fbe39fba855dcff84b9446d9d3f7d6"
+        },
+        "captions.vtt": {
+          "bytes": 949,
+          "sha256": "603aab55deeb99f69f66848b2f059df1b020dfaaf4e681323eb5c7801a48a14d"
+        },
+        "captions.srt": {
+          "bytes": 951,
+          "sha256": "f3c879e54790351a4dfa8c5c9ef47d227ac830dc75192abfb01f2b9dbaec60c8"
+        },
+        "narration.txt": {
+          "bytes": 852,
+          "sha256": "8ce1c49881d70d063af92626d97c46976b8a5479fc62767e4e6f52e12a949c74"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_jet_grouting",
+      "simulation_slug": "ch2-jet-grouting",
+      "job_id": "60f76d9b-f00e-432e-8d6d-93cd2b190861",
+      "outputs": {
+        "scene_id": "ch2_jet_grouting",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:38:56+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch2_jet_grouting\\scene.blend",
+        "glb_url": "/storage/models/ch2_jet_grouting/model.glb",
+        "video_url": "/storage/videos/ch2_jet_grouting.mp4",
+        "preview_url": "/storage/models/ch2_jet_grouting/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_jet_grouting/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_jet_grouting.vtt",
+        "captions_srt": "storage\\models\\ch2_jet_grouting\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_jet_grouting\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2050021,
+          "sha256": "b77e21a6ac49e0798eff61a3b802b9c77c5fb8dcee2b3884ce9396a52594a36d"
+        },
+        "model.glb": {
+          "bytes": 110200,
+          "sha256": "2646f9117ae92b417ff18ef7d0af501a1b098c42dd11deb404ea5fdcc450a56d"
+        },
+        "animation.mp4": {
+          "bytes": 29454,
+          "sha256": "a4fc07d948ed0eade8b3ae707fe958107bc6372414ee11f7077ae0571c3f7ac7"
+        },
+        "preview.webp": {
+          "bytes": 12002,
+          "sha256": "f8e646c2353b1bf0e1a2740f19a54f68c7ed072f6d02a5026720d19e9315820a"
+        },
+        "thumbnail.webp": {
+          "bytes": 5472,
+          "sha256": "be36bd86e016a44b07d211f527caa0d4198d27f11f09686f8c0ae3709413ef61"
+        },
+        "captions.vtt": {
+          "bytes": 924,
+          "sha256": "e1864dd9962ac9f84bf2838a5b40af1af4bc6f732c2d036c7684731c0baa2cd1"
+        },
+        "captions.srt": {
+          "bytes": 926,
+          "sha256": "2c54c527e875118a755163aef50b2391c90ba12b50a6489f9188f13ffee8b0c2"
+        },
+        "narration.txt": {
+          "bytes": 827,
+          "sha256": "216b4a3fcdd55eadca90ba01cf966021b19fa87f5c4bf3bf616fd8048fd3df2d"
+        }
+      }
+    },
+    {
+      "scene_id": "ch3_khoan_phut_nen_da",
+      "simulation_slug": "ch3-rock-grouting-curtain",
+      "job_id": "6029f3d1-8ceb-4caf-af27-26091027ab0c",
+      "outputs": {
+        "scene_id": "ch3_khoan_phut_nen_da",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:41:38+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch3_khoan_phut_nen_da\\scene.blend",
+        "glb_url": "/storage/models/ch3_khoan_phut_nen_da/model.glb",
+        "video_url": "/storage/videos/ch3_khoan_phut_nen_da.mp4",
+        "preview_url": "/storage/models/ch3_khoan_phut_nen_da/preview.webp",
+        "thumbnail_url": "/storage/models/ch3_khoan_phut_nen_da/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch3_khoan_phut_nen_da.vtt",
+        "captions_srt": "storage\\models\\ch3_khoan_phut_nen_da\\captions.srt",
+        "narration_txt": "storage\\models\\ch3_khoan_phut_nen_da\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2619325,
+          "sha256": "f81d483bd7f587edac1b09dcd4d0986275e472f3ed3da9fd1be2c27f439b87de"
+        },
+        "model.glb": {
+          "bytes": 150508,
+          "sha256": "d59bf7e4d449416be4267c2fdcd802de0e94b085bfa7a18bccc2f8c71100324f"
+        },
+        "animation.mp4": {
+          "bytes": 27889,
+          "sha256": "bcf96e498173cde134675d4987280e713111a2c307f309ff8f37bd4ac138e432"
+        },
+        "preview.webp": {
+          "bytes": 10340,
+          "sha256": "c26bc9954916df17dd0a524e773cb382100cb7ce1496742c74995b318f2fdec8"
+        },
+        "thumbnail.webp": {
+          "bytes": 5088,
+          "sha256": "036ba36cbb66259d3c0b76edfd2367500f95175ebe14ac8e6dfc8d3c7b515f50"
+        },
+        "captions.vtt": {
+          "bytes": 984,
+          "sha256": "859032544ed4574e805137a5a55da594853a5a5166e583ff2e8689cdf9a6e303"
+        },
+        "captions.srt": {
+          "bytes": 986,
+          "sha256": "9eeb0e37cd1b95d64c69c70bbc4e367aca0503dc5691d8eccf60017ba0db19ca"
+        },
+        "narration.txt": {
+          "bytes": 887,
+          "sha256": "3da70b93a92ddfc3d1d6c32e3a1d3aee701eed5e4632cbe30bd9e9ac39ec6a32"
+        }
+      }
+    },
+    {
+      "scene_id": "ch3_ong_mang_sec_cat_soi",
+      "simulation_slug": "ch3-sleeve-pipe-sand-gravel",
+      "job_id": "0818823c-2d6c-45ff-9fc0-12d1f11fd061",
+      "outputs": {
+        "scene_id": "ch3_ong_mang_sec_cat_soi",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:39:09+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch3_ong_mang_sec_cat_soi\\scene.blend",
+        "glb_url": "/storage/models/ch3_ong_mang_sec_cat_soi/model.glb",
+        "video_url": "/storage/videos/ch3_ong_mang_sec_cat_soi.mp4",
+        "preview_url": "/storage/models/ch3_ong_mang_sec_cat_soi/preview.webp",
+        "thumbnail_url": "/storage/models/ch3_ong_mang_sec_cat_soi/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch3_ong_mang_sec_cat_soi.vtt",
+        "captions_srt": "storage\\models\\ch3_ong_mang_sec_cat_soi\\captions.srt",
+        "narration_txt": "storage\\models\\ch3_ong_mang_sec_cat_soi\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2249868,
+          "sha256": "b1f1338f814c6a55b210c43599f3da0b0964b4226c6d802d9dafc846f49a26fa"
+        },
+        "model.glb": {
+          "bytes": 154996,
+          "sha256": "e8fd0d15686e51b6df6d7a42705c2f8b23338be2d8116e749fb7fddff5aa3519"
+        },
+        "animation.mp4": {
+          "bytes": 34998,
+          "sha256": "88628838592c95ee4fbd696f0f347aa899c7ef4dad6818fcad57e3f68ed7a553"
+        },
+        "preview.webp": {
+          "bytes": 15544,
+          "sha256": "c95248a27b38e774ea615a16e73572b3dc83d4751a02d18623e8c1d96ac3d5e8"
+        },
+        "thumbnail.webp": {
+          "bytes": 6548,
+          "sha256": "567edd9eb55305462f2f92fcc0f1cada5f31877392066b56347312ffe32f01d3"
+        },
+        "captions.vtt": {
+          "bytes": 952,
+          "sha256": "eba92755c45fbf466bc3532946c0c8f1570afee0d566add72c71b0e5ddb7c112"
+        },
+        "captions.srt": {
+          "bytes": 954,
+          "sha256": "326d7307fe40aee13e4a576b5b54f91012f49374abc591026a79f665c5e66d6e"
+        },
+        "narration.txt": {
+          "bytes": 855,
+          "sha256": "b7d3095744b5caf73f4af33c293abb3ed8e63d850129b62f432db5973387a9a4"
+        }
+      }
+    },
+    {
+      "scene_id": "ch3_tuong_hao_bentonite",
+      "simulation_slug": "ch3-bentonite-slurry-trench",
+      "job_id": "cf03da75-7aab-45a5-aba8-9cbe5116199a",
+      "outputs": {
+        "scene_id": "ch3_tuong_hao_bentonite",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:39:17+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch3_tuong_hao_bentonite\\scene.blend",
+        "glb_url": "/storage/models/ch3_tuong_hao_bentonite/model.glb",
+        "video_url": "/storage/videos/ch3_tuong_hao_bentonite.mp4",
+        "preview_url": "/storage/models/ch3_tuong_hao_bentonite/preview.webp",
+        "thumbnail_url": "/storage/models/ch3_tuong_hao_bentonite/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch3_tuong_hao_bentonite.vtt",
+        "captions_srt": "storage\\models\\ch3_tuong_hao_bentonite\\captions.srt",
+        "narration_txt": "storage\\models\\ch3_tuong_hao_bentonite\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2789913,
+          "sha256": "7afcbdf5cb291d4252433eed231c1a9c7f292d40f868d72b7bcf0901a55f0f19"
+        },
+        "model.glb": {
+          "bytes": 227332,
+          "sha256": "46a581577ec32ed80c13d25cfd08a4c0b59265e738df6175e522cb71cc531cfe"
+        },
+        "animation.mp4": {
+          "bytes": 38644,
+          "sha256": "f8de3d37d17a2bd65da01a52eb32770e4a3e29a478c1e741fb9f31e993917fc7"
+        },
+        "preview.webp": {
+          "bytes": 16728,
+          "sha256": "123d88d98041f4739b11f2c5c3b601dfc2201437a06eafc9d223d8257e0cad33"
+        },
+        "thumbnail.webp": {
+          "bytes": 6646,
+          "sha256": "af531767be9703c42a306b6e213753b5c57d6ffd345ab960816265798b4ce6b3"
+        },
+        "captions.vtt": {
+          "bytes": 965,
+          "sha256": "387c522b6d6f2d6e4341db67d04911e25e50ab95c8a3d5d98e1faf38aaca1fb5"
+        },
+        "captions.srt": {
+          "bytes": 967,
+          "sha256": "34d5df144d81b56e4b4654cbde02ab26d337fb61679fb085a3108195a092c0fd"
+        },
+        "narration.txt": {
+          "bytes": 868,
+          "sha256": "2a481d9eeda3dd250ba2a2a9a989a18ffd4baebb3d426e6b3b0ef248bf6ab7b3"
+        }
+      }
+    },
+    {
+      "scene_id": "ch4_dong_coc_bua_diesel",
+      "simulation_slug": "ch4-driven-precast-pile",
+      "job_id": "c899feca-deda-45de-bbac-a29b057ab2e4",
+      "outputs": {
+        "scene_id": "ch4_dong_coc_bua_diesel",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:39:25+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch4_dong_coc_bua_diesel\\scene.blend",
+        "glb_url": "/storage/models/ch4_dong_coc_bua_diesel/model.glb",
+        "video_url": "/storage/videos/ch4_dong_coc_bua_diesel.mp4",
+        "preview_url": "/storage/models/ch4_dong_coc_bua_diesel/preview.webp",
+        "thumbnail_url": "/storage/models/ch4_dong_coc_bua_diesel/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch4_dong_coc_bua_diesel.vtt",
+        "captions_srt": "storage\\models\\ch4_dong_coc_bua_diesel\\captions.srt",
+        "narration_txt": "storage\\models\\ch4_dong_coc_bua_diesel\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2775479,
+          "sha256": "17b09c86a950d842ab5e7badc55efa7a8c02676b1485c27e5447bff30d52245c"
+        },
+        "model.glb": {
+          "bytes": 238716,
+          "sha256": "1626c375187184c3d50fec7b6149d039c3be1a65662e65654958f8167d3ff0c6"
+        },
+        "animation.mp4": {
+          "bytes": 31497,
+          "sha256": "7b1b31be8b7bf61c150e9a63348cd7eec8438fc6914c9f173b4419a2b1f2aa2f"
+        },
+        "preview.webp": {
+          "bytes": 12664,
+          "sha256": "35cbc55e60a96967174b634be50c9668be59094f7df69b5b4b9eb61a0c7de645"
+        },
+        "thumbnail.webp": {
+          "bytes": 5806,
+          "sha256": "7beb281e84f121f72fb6c0d757fd15e4ce3c48588ba66c7c35fc3698537d4eef"
+        },
+        "captions.vtt": {
+          "bytes": 943,
+          "sha256": "06a4dff7ccdfc34a32460be267c9e4a70c65225ed788cbdf39855dcadd6e2a50"
+        },
+        "captions.srt": {
+          "bytes": 945,
+          "sha256": "8bbc7bd99b32719f5d7e180b11ea606c924d19fe9c6b924e28932d09dd939e5f"
+        },
+        "narration.txt": {
+          "bytes": 846,
+          "sha256": "eaa017f3295efcad2868db6df9ae2f9d50cebfa6b8c0abc9816fc0fef6e1176d"
+        }
+      }
+    },
+    {
+      "scene_id": "ch4_ep_coc_tinh",
+      "simulation_slug": "ch4-static-pile-pressing",
+      "job_id": "310a3d53-e974-47fa-8800-606bde628d6e",
+      "outputs": {
+        "scene_id": "ch4_ep_coc_tinh",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:41:46+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch4_ep_coc_tinh\\scene.blend",
+        "glb_url": "/storage/models/ch4_ep_coc_tinh/model.glb",
+        "video_url": "/storage/videos/ch4_ep_coc_tinh.mp4",
+        "preview_url": "/storage/models/ch4_ep_coc_tinh/preview.webp",
+        "thumbnail_url": "/storage/models/ch4_ep_coc_tinh/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch4_ep_coc_tinh.vtt",
+        "captions_srt": "storage\\models\\ch4_ep_coc_tinh\\captions.srt",
+        "narration_txt": "storage\\models\\ch4_ep_coc_tinh\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2766323,
+          "sha256": "bd27505fa3dab4c5c3c809c65be6132c6b2ce1b518de66df488d119d7e7b08b4"
+        },
+        "model.glb": {
+          "bytes": 262176,
+          "sha256": "3564852abac556b6f2941e6dedabe65d5bc953318f500328327d2837a90bb9c8"
+        },
+        "animation.mp4": {
+          "bytes": 30804,
+          "sha256": "57a4bccd90f0a904d886a727c64a04434686dc3b89ae94d91da26f91153b52a4"
+        },
+        "preview.webp": {
+          "bytes": 12794,
+          "sha256": "6ae03ae36ee2d413233ba866d301ef5635af15aef84c0a6949acf4403c74e089"
+        },
+        "thumbnail.webp": {
+          "bytes": 6212,
+          "sha256": "7fd66a979a6e968f566fe6155f053c48014c433f41f807b49fc8d9eae1a37f8f"
+        },
+        "captions.vtt": {
+          "bytes": 951,
+          "sha256": "240d13ec248625a35f3f1a4d7c4ffddf37d0bbccde0c1d47c6be1a9588b5ab58"
+        },
+        "captions.srt": {
+          "bytes": 953,
+          "sha256": "1a90fa02305ce3e01a59daa6830c985b80765211d44e8270127fec939669dbed"
+        },
+        "narration.txt": {
+          "bytes": 854,
+          "sha256": "9628fc94867eda53cee23b59b765315ba99eb55b92832a5163382edde9acfc33"
+        }
+      }
+    },
+    {
+      "scene_id": "ch4_rung_ha_coc",
+      "simulation_slug": "ch4-vibratory-pile-driving",
+      "job_id": "355c9fd3-82ed-498b-a191-341430701705",
+      "outputs": {
+        "scene_id": "ch4_rung_ha_coc",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:39:39+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch4_rung_ha_coc\\scene.blend",
+        "glb_url": "/storage/models/ch4_rung_ha_coc/model.glb",
+        "video_url": "/storage/videos/ch4_rung_ha_coc.mp4",
+        "preview_url": "/storage/models/ch4_rung_ha_coc/preview.webp",
+        "thumbnail_url": "/storage/models/ch4_rung_ha_coc/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch4_rung_ha_coc.vtt",
+        "captions_srt": "storage\\models\\ch4_rung_ha_coc\\captions.srt",
+        "narration_txt": "storage\\models\\ch4_rung_ha_coc\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2729047,
+          "sha256": "a38afd6f582f8757854c56f381b657576dfcd47ee72a3f616db87f19492b4406"
+        },
+        "model.glb": {
+          "bytes": 219528,
+          "sha256": "04e18f8fa60d090891e267117e49e5ab8aa354472ecae7c0a1f083fc3a2e72d5"
+        },
+        "animation.mp4": {
+          "bytes": 34682,
+          "sha256": "363b235c119a6e0a12596f3091cf90f49d1213fe4bf42e7c4943984e99871f22"
+        },
+        "preview.webp": {
+          "bytes": 14160,
+          "sha256": "6b25a6ced84392a814f1cd2c6293ababc264e5cd52a5a20a41ec14137f028bfa"
+        },
+        "thumbnail.webp": {
+          "bytes": 6400,
+          "sha256": "bef47e708629d4acf9095917631be4ea15f8cea011c807a31842adfb255528e7"
+        },
+        "captions.vtt": {
+          "bytes": 729,
+          "sha256": "abb469144458cbaef22577321439de4758ff18243e730077f480a281a5fd28a1"
+        },
+        "captions.srt": {
+          "bytes": 728,
+          "sha256": "250691a330a80210e93c42a258eed1d3dc0c4c87029987d09e546af1d9e3d48f"
+        },
+        "narration.txt": {
+          "bytes": 653,
+          "sha256": "bb5f60eb417c532b05e419551aa5c010c00fd467467dfb8ad90c1d664bb764d8"
+        }
+      }
+    },
+    {
+      "scene_id": "ch4_thi_cong_coc_thep",
+      "simulation_slug": "ch4-steel-pile-construction",
+      "job_id": "ccefd181-bb0d-4812-91bc-ad2c3551e58e",
+      "outputs": {
+        "scene_id": "ch4_thi_cong_coc_thep",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:39:47+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch4_thi_cong_coc_thep\\scene.blend",
+        "glb_url": "/storage/models/ch4_thi_cong_coc_thep/model.glb",
+        "video_url": "/storage/videos/ch4_thi_cong_coc_thep.mp4",
+        "preview_url": "/storage/models/ch4_thi_cong_coc_thep/preview.webp",
+        "thumbnail_url": "/storage/models/ch4_thi_cong_coc_thep/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch4_thi_cong_coc_thep.vtt",
+        "captions_srt": "storage\\models\\ch4_thi_cong_coc_thep\\captions.srt",
+        "narration_txt": "storage\\models\\ch4_thi_cong_coc_thep\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2938660,
+          "sha256": "45aae26c8c662809dee4e4a25214d55279ca4978018ab571786abe98b38b6e46"
+        },
+        "model.glb": {
+          "bytes": 238064,
+          "sha256": "87a1971d2105228ac92143b0525fd040521896fcd21e527c1db966f5536ba277"
+        },
+        "animation.mp4": {
+          "bytes": 35969,
+          "sha256": "84223d9204181059b2484cdc212e3bb5c6d6d2c05c7143c51c3700e1a1f02082"
+        },
+        "preview.webp": {
+          "bytes": 15408,
+          "sha256": "98007c39853505b381ddf4bc704f8f3e53f14adf79006037b28a599d69fd5073"
+        },
+        "thumbnail.webp": {
+          "bytes": 7108,
+          "sha256": "a555a4d670d056defc2abe77a92b35845136b689ccf850ee28b788fc1abc6177"
+        },
+        "captions.vtt": {
+          "bytes": 983,
+          "sha256": "9005a47e7efc6af5361b115643c1beef020aba09cd509a95dce660affbf62ee5"
+        },
+        "captions.srt": {
+          "bytes": 985,
+          "sha256": "b3b36168e03532b4c3ef949ecf64a2b6cf0bc40d6312b4b4a7e58b52a3de6efb"
+        },
+        "narration.txt": {
+          "bytes": 886,
+          "sha256": "a11d261035e045faf6fec052bcde1a85598f6d1ebd409cde0f09567cc0ec0bfa"
+        }
+      }
+    },
+    {
+      "scene_id": "ch5_cu_larsen_giang_chong",
+      "simulation_slug": "ch5-larsen-sheet-pile-strut",
+      "job_id": "a8ec0d29-effc-409e-aa96-b470d1d86996",
+      "outputs": {
+        "scene_id": "ch5_cu_larsen_giang_chong",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:39:55+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch5_cu_larsen_giang_chong\\scene.blend",
+        "glb_url": "/storage/models/ch5_cu_larsen_giang_chong/model.glb",
+        "video_url": "/storage/videos/ch5_cu_larsen_giang_chong.mp4",
+        "preview_url": "/storage/models/ch5_cu_larsen_giang_chong/preview.webp",
+        "thumbnail_url": "/storage/models/ch5_cu_larsen_giang_chong/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch5_cu_larsen_giang_chong.vtt",
+        "captions_srt": "storage\\models\\ch5_cu_larsen_giang_chong\\captions.srt",
+        "narration_txt": "storage\\models\\ch5_cu_larsen_giang_chong\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 3288957,
+          "sha256": "295e6151486e869ef0cb35b6a3bc6e3a88481ffb580bddebe348c64c9a4c97ee"
+        },
+        "model.glb": {
+          "bytes": 298184,
+          "sha256": "fe89364c71bad1241cf037cac7f15774414939ba2b0239c884707c5d384bc0f3"
+        },
+        "animation.mp4": {
+          "bytes": 38548,
+          "sha256": "9e11590c3026f8abc9228bd0e1a9ae8e5dc88f2f3ff97dc1c20ffd9483e2b2c4"
+        },
+        "preview.webp": {
+          "bytes": 16318,
+          "sha256": "cce82cdcbc2ba2069b4f765bdabb09526d8d067c25774c7ea6ed95e67c331c7a"
+        },
+        "thumbnail.webp": {
+          "bytes": 7870,
+          "sha256": "421158920b35340e595767762e4316456e038e87d9b3164c3a8e58b168e6fa65"
+        },
+        "captions.vtt": {
+          "bytes": 971,
+          "sha256": "fb57eafb49d46058039a408a757f0486c5268e5b03f80a206fcf7a37f320b6c2"
+        },
+        "captions.srt": {
+          "bytes": 973,
+          "sha256": "fd3e6441b55da2c26b9c3da168c644b9b5704939d65d2563733728ee424e742d"
+        },
+        "narration.txt": {
+          "bytes": 874,
+          "sha256": "a65182bee2104b3d7dc9804c12a5e3b65e6178e18e6a91fb0998ef314a00b3e5"
+        }
+      }
+    },
+    {
+      "scene_id": "ch5_cu_bt_du_ung_luc",
+      "simulation_slug": "ch5-prestressed-concrete-sheet-pile",
+      "job_id": "73d9200c-4081-4449-8133-e27610cb76b3",
+      "outputs": {
+        "scene_id": "ch5_cu_bt_du_ung_luc",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:40:02+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch5_cu_bt_du_ung_luc\\scene.blend",
+        "glb_url": "/storage/models/ch5_cu_bt_du_ung_luc/model.glb",
+        "video_url": "/storage/videos/ch5_cu_bt_du_ung_luc.mp4",
+        "preview_url": "/storage/models/ch5_cu_bt_du_ung_luc/preview.webp",
+        "thumbnail_url": "/storage/models/ch5_cu_bt_du_ung_luc/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch5_cu_bt_du_ung_luc.vtt",
+        "captions_srt": "storage\\models\\ch5_cu_bt_du_ung_luc\\captions.srt",
+        "narration_txt": "storage\\models\\ch5_cu_bt_du_ung_luc\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2840157,
+          "sha256": "fa333757c8a44fc844e2fac0dd40e949de8456dc8cd384c78a03980044815ac5"
+        },
+        "model.glb": {
+          "bytes": 238380,
+          "sha256": "b2dcac8ea677fc0638fb2f5ab3ea199c6edc65746395d8d3478c4f4efeb66c71"
+        },
+        "animation.mp4": {
+          "bytes": 35775,
+          "sha256": "78c7026a3a8bc838c59ca92e5403ff65b74ecb4a95cb74984c6b5f6c0ab66fee"
+        },
+        "preview.webp": {
+          "bytes": 14684,
+          "sha256": "e75fb940d9b5be5f7eb525143e3581fbca4462e61a993befc91f2d30adaac94a"
+        },
+        "thumbnail.webp": {
+          "bytes": 6592,
+          "sha256": "2f24303f06f095e8fbbb2752e753d30891137e8cfbfea8a641277e5ba2463d74"
+        },
+        "captions.vtt": {
+          "bytes": 1004,
+          "sha256": "c641539413235094a9ccf60ea70ef9ec2c7ad5707ecf1712083f358b1009e5d5"
+        },
+        "captions.srt": {
+          "bytes": 1006,
+          "sha256": "841aade385a76cf0651327e0d94cc3da62490473cda8d9c6434e06098a90faba"
+        },
+        "narration.txt": {
+          "bytes": 907,
+          "sha256": "09d16719e8345b74f3a3ac1fbecfd4d7b1464cd23a58abd6d760bdf46ccf6a31"
+        }
+      }
+    },
+    {
+      "scene_id": "ch5_tuong_barrette",
+      "simulation_slug": "ch5-barrette-diaphragm-wall",
+      "job_id": "1fc1a6b3-9360-4ac6-9c47-c0fe67b3ebb2",
+      "outputs": {
+        "scene_id": "ch5_tuong_barrette",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:40:10+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch5_tuong_barrette\\scene.blend",
+        "glb_url": "/storage/models/ch5_tuong_barrette/model.glb",
+        "video_url": "/storage/videos/ch5_tuong_barrette.mp4",
+        "preview_url": "/storage/models/ch5_tuong_barrette/preview.webp",
+        "thumbnail_url": "/storage/models/ch5_tuong_barrette/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch5_tuong_barrette.vtt",
+        "captions_srt": "storage\\models\\ch5_tuong_barrette\\captions.srt",
+        "narration_txt": "storage\\models\\ch5_tuong_barrette\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2906424,
+          "sha256": "5180c8da94fa81dbccc634965e2e5448bc494e825064a1a71cef47d4894042ca"
+        },
+        "model.glb": {
+          "bytes": 237500,
+          "sha256": "8674d28ad27f4d74fbe33d73737514ed5a35fa2d5c3a3077152035ed942c2373"
+        },
+        "animation.mp4": {
+          "bytes": 39122,
+          "sha256": "8a32b8cfe4cb2c8d7c73cb78c0f4417bdfd32848383d34efa3f222220a689ac8"
+        },
+        "preview.webp": {
+          "bytes": 16874,
+          "sha256": "60b09b9cb5a0bd4b9104d619b5f955356cabcd06ce8ce92277ac32e489dc1c59"
+        },
+        "thumbnail.webp": {
+          "bytes": 7124,
+          "sha256": "acfafe040d41c37a2d8e825259141ad14f8aad489117a8a173393be18a175d67"
+        },
+        "captions.vtt": {
+          "bytes": 1008,
+          "sha256": "40b7f2bec1407965e83367814529a3e616143275b12f39c3983a1318b4d5950f"
+        },
+        "captions.srt": {
+          "bytes": 1010,
+          "sha256": "b9183a67bb535883846a26d2ce8ba789bb0b40e8bbf0e35f3a2cb804a841eef9"
+        },
+        "narration.txt": {
+          "bytes": 911,
+          "sha256": "5c5ad34d311bc9e9c3364e8dfb0f4cf10d9ef7d9e59b81124fef31111c66dbf8"
+        }
+      }
+    },
+    {
+      "scene_id": "ch5_neo_trong_dat",
+      "simulation_slug": "ch5-ground-anchors",
+      "job_id": "e36e2721-c0b5-4cf4-8852-83915a58c35d",
+      "outputs": {
+        "scene_id": "ch5_neo_trong_dat",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:40:18+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch5_neo_trong_dat\\scene.blend",
+        "glb_url": "/storage/models/ch5_neo_trong_dat/model.glb",
+        "video_url": "/storage/videos/ch5_neo_trong_dat.mp4",
+        "preview_url": "/storage/models/ch5_neo_trong_dat/preview.webp",
+        "thumbnail_url": "/storage/models/ch5_neo_trong_dat/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch5_neo_trong_dat.vtt",
+        "captions_srt": "storage\\models\\ch5_neo_trong_dat\\captions.srt",
+        "narration_txt": "storage\\models\\ch5_neo_trong_dat\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2755519,
+          "sha256": "b8833df82aeedb7a4a220edd3ca58ad7ccb3260e44aa744a1c500fc1ea7971b0"
+        },
+        "model.glb": {
+          "bytes": 245808,
+          "sha256": "1d4da35076dfd66aa210c6634b54de340c6a21851560088fb068914e5bc51607"
+        },
+        "animation.mp4": {
+          "bytes": 41388,
+          "sha256": "a2ef7ee0aca196040db5035a8fd9af10d3fe4c1e1c636d277e7080c826d669c2"
+        },
+        "preview.webp": {
+          "bytes": 17144,
+          "sha256": "5ccdf4e7cbdfc5bfb05a2603a8957e8525761aad43078e26c4cdb991fb4aaad3"
+        },
+        "thumbnail.webp": {
+          "bytes": 7884,
+          "sha256": "1c9c933fd1698e4b6abdfd27dd3e935c94fe23a93a56e826ef61b05e2c6aa2db"
+        },
+        "captions.vtt": {
+          "bytes": 1004,
+          "sha256": "9fa7157d8a5c7a6fc35cb773cdf0da35be3b73f130b20129152403cea918af31"
+        },
+        "captions.srt": {
+          "bytes": 1006,
+          "sha256": "3a19d83ccbeb77a62c3a01cf0ea167d10ab0cb871d2b2e8bde07091beccd024f"
+        },
+        "narration.txt": {
+          "bytes": 907,
+          "sha256": "f7af965a01bd2bba0760b97530c73d3817ac9b205e78d63565d95510936ced5a"
+        }
+      }
+    },
+    {
+      "scene_id": "ch5_be_tong_bit_day",
+      "simulation_slug": "ch5-bottom-sealing-plug",
+      "job_id": "7a95e440-9f80-44e0-991d-14e698bb03b3",
+      "outputs": {
+        "scene_id": "ch5_be_tong_bit_day",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:40:24+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch5_be_tong_bit_day\\scene.blend",
+        "glb_url": "/storage/models/ch5_be_tong_bit_day/model.glb",
+        "video_url": "/storage/videos/ch5_be_tong_bit_day.mp4",
+        "preview_url": "/storage/models/ch5_be_tong_bit_day/preview.webp",
+        "thumbnail_url": "/storage/models/ch5_be_tong_bit_day/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch5_be_tong_bit_day.vtt",
+        "captions_srt": "storage\\models\\ch5_be_tong_bit_day\\captions.srt",
+        "narration_txt": "storage\\models\\ch5_be_tong_bit_day\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2118872,
+          "sha256": "d5f1641af16f6b1e0532e8b2c4877c0ed05199f75e899d9d72b614dadb243f47"
+        },
+        "model.glb": {
+          "bytes": 106328,
+          "sha256": "93af770e545d58289112f394675f03ed59258be29879d29c7c45c369a51b2349"
+        },
+        "animation.mp4": {
+          "bytes": 37355,
+          "sha256": "9f2c7a10b9c2e68bb63f02c3f3c6257b38ca6e46a1fc5461fdbb4f810afbe16e"
+        },
+        "preview.webp": {
+          "bytes": 14956,
+          "sha256": "5fd3671ffe7081d28c32dd0b7c3b0931259fd2843649cbef0ada7e16b7393e52"
+        },
+        "thumbnail.webp": {
+          "bytes": 6516,
+          "sha256": "8305066140e95310b38ac63dee01688776ee9d1b0dc5c8c035319e1da071ce18"
+        },
+        "captions.vtt": {
+          "bytes": 1125,
+          "sha256": "7f32a38c65d020992778dbb1e50e6842b690a2f30a483f6351dfb4971e417b02"
+        },
+        "captions.srt": {
+          "bytes": 1127,
+          "sha256": "f83f017784df74f0400747642121f2ebdc89de6a13340fb84eddc09f2a82851c"
+        },
+        "narration.txt": {
+          "bytes": 1028,
+          "sha256": "024b390cb344e149f2ab2d7253e930816fbe7f3918ea33d1f795bc645c1fedcc"
+        }
+      }
+    },
+    {
+      "scene_id": "ch6_plaxis_staged_analysis",
+      "simulation_slug": "ch6-plaxis-staged-analysis",
+      "job_id": "db135643-8dea-474d-a726-9c0accb450ca",
+      "outputs": {
+        "scene_id": "ch6_plaxis_staged_analysis",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T21:40:36+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch6_plaxis_staged_analysis\\scene.blend",
+        "glb_url": "/storage/models/ch6_plaxis_staged_analysis/model.glb",
+        "video_url": "/storage/videos/ch6_plaxis_staged_analysis.mp4",
+        "preview_url": "/storage/models/ch6_plaxis_staged_analysis/preview.webp",
+        "thumbnail_url": "/storage/models/ch6_plaxis_staged_analysis/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch6_plaxis_staged_analysis.vtt",
+        "captions_srt": "storage\\models\\ch6_plaxis_staged_analysis\\captions.srt",
+        "narration_txt": "storage\\models\\ch6_plaxis_staged_analysis\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 1339528,
+          "sha256": "c604b01d1f95cbe80196dc0ecd5f285a8d26ca9e4eaca9cc9cd25ac981a461aa"
+        },
+        "model.glb": {
+          "bytes": 47032,
+          "sha256": "e1e61905e5053b03cd095ac6d98c87c86bd8bc5fe6e3ab7b6832c8ff93f9e3e1"
+        },
+        "animation.mp4": {
+          "bytes": 35386,
+          "sha256": "970bf2c6774a9c38cad7defaecb6dbae14f90655e3a6063c2d2fee1ddde04851"
+        },
+        "preview.webp": {
+          "bytes": 15212,
+          "sha256": "0974bdb25e99909644fa0a4d6c42cd63a8c1aaf9812e8d1dc09f9944f9553692"
+        },
+        "thumbnail.webp": {
+          "bytes": 6384,
+          "sha256": "1d6e0ae571d7dd6086ae3292f1af5c1f079d92ef1966df457bbdccb1478f086f"
+        },
+        "captions.vtt": {
+          "bytes": 1011,
+          "sha256": "7bd29ee1f346704e1db4fa08da4492b1dd02be971f1d6bf50d9f2eaf853b41c4"
+        },
+        "captions.srt": {
+          "bytes": 1013,
+          "sha256": "a56ccf3236965041a79161b59867aa547092d641ca32a8b171277c8b25e3ffe3"
+        },
+        "narration.txt": {
+          "bytes": 914,
+          "sha256": "e89bb5f35fa9a81437350bbc865d80fe69c7c72216b627aa61985c96921c57fa"
+        }
+      }
+    },
+    {
+      "scene_id": "ch1_mong_nong_ung_suat",
+      "simulation_slug": "ch1-shallow-foundations-stress",
+      "job_id": "6d0b1573-47e8-48b1-8cc7-161a78943451",
+      "outputs": {
+        "scene_id": "ch1_mong_nong_ung_suat",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:06:53+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch1_mong_nong_ung_suat\\scene.blend",
+        "glb_url": "/storage/models/ch1_mong_nong_ung_suat/model.glb",
+        "video_url": "/storage/videos/ch1_mong_nong_ung_suat.mp4",
+        "preview_url": "/storage/models/ch1_mong_nong_ung_suat/preview.webp",
+        "thumbnail_url": "/storage/models/ch1_mong_nong_ung_suat/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch1_mong_nong_ung_suat.vtt",
+        "captions_srt": "storage\\models\\ch1_mong_nong_ung_suat\\captions.srt",
+        "narration_txt": "storage\\models\\ch1_mong_nong_ung_suat\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 1783283,
+          "sha256": "38ca1eb4760ca4be2bf9530a404c6cf7f05f12ccf3bb4282ffb2548c3453796b"
+        },
+        "model.glb": {
+          "bytes": 127232,
+          "sha256": "5c1b11d57b470d757a6217d3406ef315fee500e271a9116a0fecedf135a8b5f1"
+        },
+        "animation.mp4": {
+          "bytes": 32311,
+          "sha256": "58d9dc9c99dec77bc41d9981d4772e4b174f927a7080b07fa0b4a2f0ad463aa4"
+        },
+        "preview.webp": {
+          "bytes": 13458,
+          "sha256": "44883f73ff84c02a5c148cabcc1098ad4069cc8e1614fa18735af160bf13fe61"
+        },
+        "thumbnail.webp": {
+          "bytes": 6486,
+          "sha256": "6642d787b24d65df48a60a7cd824a169180d6efb21996316d49b00ccf412f3a6"
+        },
+        "captions.vtt": {
+          "bytes": 930,
+          "sha256": "f73e3112ff0d67619047533dae2fa77ddb919d2efdb75e39e057e28189357997"
+        },
+        "captions.srt": {
+          "bytes": 932,
+          "sha256": "cf94196fdfec1d2ef63a4c05a59de73f1d7ba94aeca155c1c3cace41fd97092c"
+        },
+        "narration.txt": {
+          "bytes": 833,
+          "sha256": "68ccad71a44bfb53bd81cee4ad8e48ebb25add3b6f099bfcadcd6771e97fa472"
+        }
+      }
+    },
+    {
+      "scene_id": "ch1_nen_yeu_vs_nen_tham",
+      "simulation_slug": "ch1-weak-vs-permeable-soil",
+      "job_id": "126c8416-7b76-4e3a-9302-f7030a5e01d1",
+      "outputs": {
+        "scene_id": "ch1_nen_yeu_vs_nen_tham",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:07:00+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch1_nen_yeu_vs_nen_tham\\scene.blend",
+        "glb_url": "/storage/models/ch1_nen_yeu_vs_nen_tham/model.glb",
+        "video_url": "/storage/videos/ch1_nen_yeu_vs_nen_tham.mp4",
+        "preview_url": "/storage/models/ch1_nen_yeu_vs_nen_tham/preview.webp",
+        "thumbnail_url": "/storage/models/ch1_nen_yeu_vs_nen_tham/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch1_nen_yeu_vs_nen_tham.vtt",
+        "captions_srt": "storage\\models\\ch1_nen_yeu_vs_nen_tham\\captions.srt",
+        "narration_txt": "storage\\models\\ch1_nen_yeu_vs_nen_tham\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 1973838,
+          "sha256": "e8388ae158839a61a72586e8aac020156eb4792100b9807ef58a47d7ee689146"
+        },
+        "model.glb": {
+          "bytes": 101876,
+          "sha256": "bd7ab9ac9b525580f542d50503784691cb782905fa7e1d71760f57fbf430ca76"
+        },
+        "animation.mp4": {
+          "bytes": 31261,
+          "sha256": "c840d409e88ccc67d1d227ff9f5d356f1bdcd0d17bbcd124088b7996c630fd03"
+        },
+        "preview.webp": {
+          "bytes": 12886,
+          "sha256": "66851388a497562ffe62000c670869ffdd7de6c8a603804e2ae95a87df9b091e"
+        },
+        "thumbnail.webp": {
+          "bytes": 5334,
+          "sha256": "769f8e55d0bf3ce96d7005fcdc3edf59b02aaafd5ead8b006c583cd128ecdf35"
+        },
+        "captions.vtt": {
+          "bytes": 895,
+          "sha256": "e84742ed9d2b910b48780921663360eb419336653f45ed4e43abc9d85d00b3c5"
+        },
+        "captions.srt": {
+          "bytes": 897,
+          "sha256": "f260bbae97de1d6009f3aa44b2669c9a05a494cbc7a694559c05812dc065c0e9"
+        },
+        "narration.txt": {
+          "bytes": 798,
+          "sha256": "89a7835b0bcf09007bc727c871e9f0a3053a2bdd9aa744ef4b45d3a5bbbbbbcc"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_bac_tham_pvd_don_thuan",
+      "simulation_slug": "ch2-pvd-sand-drainage",
+      "job_id": "573a3d3f-133b-47f5-871f-1daafa567a90",
+      "outputs": {
+        "scene_id": "ch2_bac_tham_pvd_don_thuan",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:07:08+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch2_bac_tham_pvd_don_thuan\\scene.blend",
+        "glb_url": "/storage/models/ch2_bac_tham_pvd_don_thuan/model.glb",
+        "video_url": "/storage/videos/ch2_bac_tham_pvd_don_thuan.mp4",
+        "preview_url": "/storage/models/ch2_bac_tham_pvd_don_thuan/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_bac_tham_pvd_don_thuan/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_bac_tham_pvd_don_thuan.vtt",
+        "captions_srt": "storage\\models\\ch2_bac_tham_pvd_don_thuan\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_bac_tham_pvd_don_thuan\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 3122398,
+          "sha256": "4efc033de973f8aa5bbf050ecbca67bc6ebf710d6c3d2a6adcb9d13b8b4856df"
+        },
+        "model.glb": {
+          "bytes": 275684,
+          "sha256": "5886313edbf5c9d2810740d820c50b7ead8ac8c7fc8d47d4cb885b407f92cac6"
+        },
+        "animation.mp4": {
+          "bytes": 35235,
+          "sha256": "844d559074b3f188a2ba19f8841ede146b94fa26b614541ed7bd696357e0073f"
+        },
+        "preview.webp": {
+          "bytes": 15106,
+          "sha256": "f8b426ae2d8c645d59ea01e7f6d693bae3d9fefd15abbcf1f21cf885678db22d"
+        },
+        "thumbnail.webp": {
+          "bytes": 6862,
+          "sha256": "3003d1baa7e8cb08109ecff406b70025d136dbb4b46c6120fac8e0623c4f865c"
+        },
+        "captions.vtt": {
+          "bytes": 1093,
+          "sha256": "84c77ec8b19a221780864450d4581c1971fcd5186d9490443719f5bd54d45bc6"
+        },
+        "captions.srt": {
+          "bytes": 1098,
+          "sha256": "c5a8bb2183b59c6f82db9f2018b5e9dc2f09169fb0a5d4053fb94874db09b96e"
+        },
+        "narration.txt": {
+          "bytes": 976,
+          "sha256": "424b86495da3ad670da610a190474318eba120b2a32e6b29e0304e725f2148e9"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_bac_tham_gia_tai_dat_dap",
+      "simulation_slug": "ch2-pvd-surcharge-embankment",
+      "job_id": "ee620122-4d0d-4060-88e1-6e2379dbc8e3",
+      "outputs": {
+        "scene_id": "ch2_bac_tham_gia_tai_dat_dap",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:07:15+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch2_bac_tham_gia_tai_dat_dap\\scene.blend",
+        "glb_url": "/storage/models/ch2_bac_tham_gia_tai_dat_dap/model.glb",
+        "video_url": "/storage/videos/ch2_bac_tham_gia_tai_dat_dap.mp4",
+        "preview_url": "/storage/models/ch2_bac_tham_gia_tai_dat_dap/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_bac_tham_gia_tai_dat_dap/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_bac_tham_gia_tai_dat_dap.vtt",
+        "captions_srt": "storage\\models\\ch2_bac_tham_gia_tai_dat_dap\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_bac_tham_gia_tai_dat_dap\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2463654,
+          "sha256": "1ca1e775515df75615f6cfeee9ec7da46e99ef92f8bf7eb18e6d2a6d9f7a4d36"
+        },
+        "model.glb": {
+          "bytes": 150584,
+          "sha256": "cf105931b44c2d43a67e2485cd1750cf7258e2cb1ebe750c3f9a1313573d29ca"
+        },
+        "animation.mp4": {
+          "bytes": 30823,
+          "sha256": "2bd729b6fb4c4b73b4d6a7daa6ceeda98f5ac4ce31f783f416c44dacb731f8df"
+        },
+        "preview.webp": {
+          "bytes": 13074,
+          "sha256": "d3451dda55b3fa0a290987eca98f1e00ffd2d3761f6bbe592cef27777417cdfd"
+        },
+        "thumbnail.webp": {
+          "bytes": 6058,
+          "sha256": "d4ad3224afd77e284c0c16eba9a59cb6608da02202a92dee3ece46b42913782f"
+        },
+        "captions.vtt": {
+          "bytes": 952,
+          "sha256": "77deef3fe015e255fa306f38212f24b3e740f644df13a4057961353627389af9"
+        },
+        "captions.srt": {
+          "bytes": 954,
+          "sha256": "18e2c5828ef2cd68374f095c07c48d80d2fccc616fbdd0466db7dc98279a9812"
+        },
+        "narration.txt": {
+          "bytes": 855,
+          "sha256": "d067cf4c2bf99b0a6c4f700c13782f62b4d81cfbca771c83094493c8acf02375"
+        }
+      }
+    },
+    {
+      "scene_id": "ch2_kiem_tra_coc_xi_mang_dat",
+      "simulation_slug": "ch2-soil-cement-qc",
+      "job_id": "e7891844-bf2a-4a9c-ba7a-9796003ed7dc",
+      "outputs": {
+        "scene_id": "ch2_kiem_tra_coc_xi_mang_dat",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:07:21+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch2_kiem_tra_coc_xi_mang_dat\\scene.blend",
+        "glb_url": "/storage/models/ch2_kiem_tra_coc_xi_mang_dat/model.glb",
+        "video_url": "/storage/videos/ch2_kiem_tra_coc_xi_mang_dat.mp4",
+        "preview_url": "/storage/models/ch2_kiem_tra_coc_xi_mang_dat/preview.webp",
+        "thumbnail_url": "/storage/models/ch2_kiem_tra_coc_xi_mang_dat/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch2_kiem_tra_coc_xi_mang_dat.vtt",
+        "captions_srt": "storage\\models\\ch2_kiem_tra_coc_xi_mang_dat\\captions.srt",
+        "narration_txt": "storage\\models\\ch2_kiem_tra_coc_xi_mang_dat\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 1741643,
+          "sha256": "2623dde9cf23cbe7381f419937bba1faa8bb377e804935684ab292061149581e"
+        },
+        "model.glb": {
+          "bytes": 66756,
+          "sha256": "bae549991b25ce3a869beb5eef7d53440d030d63bf7e839cb635b1c4c8182421"
+        },
+        "animation.mp4": {
+          "bytes": 26117,
+          "sha256": "3db06310fb86fd106dd07213d7f3c476917080e9d16f45f0b7c3d3885f485d73"
+        },
+        "preview.webp": {
+          "bytes": 10254,
+          "sha256": "6958eb0ce00326b0ba21f19a01049a4d83e3421f0349f7e1370596eed3eae9ba"
+        },
+        "thumbnail.webp": {
+          "bytes": 4560,
+          "sha256": "5071d725c88313f2e5145d67f74575b1dd6dae0b861270821fa4d6de8338d634"
+        },
+        "captions.vtt": {
+          "bytes": 752,
+          "sha256": "211d238e2cf5e763f4795c691bc71ca298cdace914febb489daa36c79710522a"
+        },
+        "captions.srt": {
+          "bytes": 751,
+          "sha256": "6ab18a1bf6fce32fe0c3577d0bb99dfde839c13a60e363dc1de1765bda781c0b"
+        },
+        "narration.txt": {
+          "bytes": 676,
+          "sha256": "8b9357baa0933e51c94377351f5b92788fadcbed294618b14f0538428a0614b6"
+        }
+      }
+    },
+    {
+      "scene_id": "ch3_phut_phan_doan_tuan_hoan",
+      "simulation_slug": "ch3-grouting-topdown-circulating",
+      "job_id": "368c4f22-a7a7-44bd-a6a1-d897dd4162c1",
+      "outputs": {
+        "scene_id": "ch3_phut_phan_doan_tuan_hoan",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:07:28+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch3_phut_phan_doan_tuan_hoan\\scene.blend",
+        "glb_url": "/storage/models/ch3_phut_phan_doan_tuan_hoan/model.glb",
+        "video_url": "/storage/videos/ch3_phut_phan_doan_tuan_hoan.mp4",
+        "preview_url": "/storage/models/ch3_phut_phan_doan_tuan_hoan/preview.webp",
+        "thumbnail_url": "/storage/models/ch3_phut_phan_doan_tuan_hoan/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch3_phut_phan_doan_tuan_hoan.vtt",
+        "captions_srt": "storage\\models\\ch3_phut_phan_doan_tuan_hoan\\captions.srt",
+        "narration_txt": "storage\\models\\ch3_phut_phan_doan_tuan_hoan\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2087334,
+          "sha256": "294f4a3346dcb8743cafa7ab1502012e9b3d4f37005e77e38f37773c2cee4b75"
+        },
+        "model.glb": {
+          "bytes": 96300,
+          "sha256": "8951f85fa70242c089a342fd29536d8918461656ce1dc8f0660ac70369c2d37b"
+        },
+        "animation.mp4": {
+          "bytes": 27224,
+          "sha256": "ed4cd317eb4d27c560d642b9f2b0cf8ac7e109de7de1c5a5669abf7ea5e226ab"
+        },
+        "preview.webp": {
+          "bytes": 10962,
+          "sha256": "bf98f7e2bf7e36db3edcf8d6f0f533cc259b38f244e9ad277091c852f6b74619"
+        },
+        "thumbnail.webp": {
+          "bytes": 5044,
+          "sha256": "8677275c1ba3f3150969325a56a7071db42d925ef7104fd8263f011eb47020ce"
+        },
+        "captions.vtt": {
+          "bytes": 723,
+          "sha256": "05821d0b748294c69386b7239b98869e209a3dfb71a5911eb04568d3fd05de70"
+        },
+        "captions.srt": {
+          "bytes": 722,
+          "sha256": "90e92cc2a678bbd4b51a6b79a248a5a5917753d60ddf01df040f6b71d5f766d7"
+        },
+        "narration.txt": {
+          "bytes": 647,
+          "sha256": "d4d90a57a35bdd78be3fd3b039283c79714d5fdf97760e6e84d215c4b7c826e2"
+        }
+      }
+    },
+    {
+      "scene_id": "ch3_su_co_khoan_phut_bang37",
+      "simulation_slug": "ch3-grouting-incidents-table37",
+      "job_id": "7af0ae67-9783-401d-a3e9-253cb3f814ca",
+      "outputs": {
+        "scene_id": "ch3_su_co_khoan_phut_bang37",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:07:35+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch3_su_co_khoan_phut_bang37\\scene.blend",
+        "glb_url": "/storage/models/ch3_su_co_khoan_phut_bang37/model.glb",
+        "video_url": "/storage/videos/ch3_su_co_khoan_phut_bang37.mp4",
+        "preview_url": "/storage/models/ch3_su_co_khoan_phut_bang37/preview.webp",
+        "thumbnail_url": "/storage/models/ch3_su_co_khoan_phut_bang37/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch3_su_co_khoan_phut_bang37.vtt",
+        "captions_srt": "storage\\models\\ch3_su_co_khoan_phut_bang37\\captions.srt",
+        "narration_txt": "storage\\models\\ch3_su_co_khoan_phut_bang37\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2298507,
+          "sha256": "2214b9aebc2a49441bdf8be341f80ffbd261de4d110bb2c35bd518215a95e192"
+        },
+        "model.glb": {
+          "bytes": 160240,
+          "sha256": "b33e63a3beb56198dd43329febcd8c863db224f8bd1f9fc34818b022926f167a"
+        },
+        "animation.mp4": {
+          "bytes": 31402,
+          "sha256": "37ae7ebb5bda9726193ce01e9e8b7ae45f2a5816eef8edb489c2d500a63ceec7"
+        },
+        "preview.webp": {
+          "bytes": 13318,
+          "sha256": "508bfc1232dd67c9ebda54e8f9245bfa4f568b0aa30c38f8135eef9010948314"
+        },
+        "thumbnail.webp": {
+          "bytes": 6206,
+          "sha256": "06de0148c746f37d8415f7efb6f0cea3ef4cd93abdf866eba5b8b80252194630"
+        },
+        "captions.vtt": {
+          "bytes": 686,
+          "sha256": "42bb09091a797f49c4645dc2afa07b3eb81ce98c00b20e0d48d5b4a5f77cfaed"
+        },
+        "captions.srt": {
+          "bytes": 685,
+          "sha256": "c0209caa9ed6e576fb9bed1f650f8f3acaaa717c34074c5ff1beee961d8e9689"
+        },
+        "narration.txt": {
+          "bytes": 610,
+          "sha256": "b96c9865a3453ddd6cd910e1d18e1e4998d2c3c3d26eb5a6b91006769c5abbc2"
+        }
+      }
+    },
+    {
+      "scene_id": "ch4_cau_lap_han_noi_coc",
+      "simulation_slug": "ch4-precast-lifting-splicing",
+      "job_id": "cd839fb3-5e2d-4c81-babf-f975406fdacb",
+      "outputs": {
+        "scene_id": "ch4_cau_lap_han_noi_coc",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:07:45+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch4_cau_lap_han_noi_coc\\scene.blend",
+        "glb_url": "/storage/models/ch4_cau_lap_han_noi_coc/model.glb",
+        "video_url": "/storage/videos/ch4_cau_lap_han_noi_coc.mp4",
+        "preview_url": "/storage/models/ch4_cau_lap_han_noi_coc/preview.webp",
+        "thumbnail_url": "/storage/models/ch4_cau_lap_han_noi_coc/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch4_cau_lap_han_noi_coc.vtt",
+        "captions_srt": "storage\\models\\ch4_cau_lap_han_noi_coc\\captions.srt",
+        "narration_txt": "storage\\models\\ch4_cau_lap_han_noi_coc\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 3587890,
+          "sha256": "156b4efba02abb7b3b199f645b1104d541b5fb38abc121139b9de1f2b0dcec20"
+        },
+        "model.glb": {
+          "bytes": 392316,
+          "sha256": "7a0fc9827a116bedfb339416d1d9da908c18f3ed11e24b61b5db410f10bb47d1"
+        },
+        "animation.mp4": {
+          "bytes": 37520,
+          "sha256": "027e062b134ec5bfb6ac63072ff85d5db1b7888a9617a89710924d8dd708ee16"
+        },
+        "preview.webp": {
+          "bytes": 16152,
+          "sha256": "055e135f4a2604d01eabf2ed45abbdd61a0dde5d025d5fc25433bbd81d00a2cb"
+        },
+        "thumbnail.webp": {
+          "bytes": 7022,
+          "sha256": "fe1753a5ec5b957e613d8f51ea5684b9d3ac938a8cbdf2fe6e10f66c823d6b48"
+        },
+        "captions.vtt": {
+          "bytes": 900,
+          "sha256": "fd4ba27419ceefefab1ffceffcf26ec7359b5bbe62d1e0fde4d4ba0358908ab9"
+        },
+        "captions.srt": {
+          "bytes": 902,
+          "sha256": "34cd09da0b463cdb1d4a5d964b6648ddcc6579f7cbc0c76e3d66386c8874a1ee"
+        },
+        "narration.txt": {
+          "bytes": 803,
+          "sha256": "dc4a42c59c29234dc37c2b2cf21b618e40f3e1a27ba7af5425caabd1d32cce8b"
+        }
+      }
+    },
+    {
+      "scene_id": "ch4_coc_nhoi_phuong_phap_kho",
+      "simulation_slug": "ch4-bored-pile-dry-method",
+      "job_id": "16dd3c66-e425-44b8-a5d9-3851af8cdd7e",
+      "outputs": {
+        "scene_id": "ch4_coc_nhoi_phuong_phap_kho",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:07:55+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch4_coc_nhoi_phuong_phap_kho\\scene.blend",
+        "glb_url": "/storage/models/ch4_coc_nhoi_phuong_phap_kho/model.glb",
+        "video_url": "/storage/videos/ch4_coc_nhoi_phuong_phap_kho.mp4",
+        "preview_url": "/storage/models/ch4_coc_nhoi_phuong_phap_kho/preview.webp",
+        "thumbnail_url": "/storage/models/ch4_coc_nhoi_phuong_phap_kho/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch4_coc_nhoi_phuong_phap_kho.vtt",
+        "captions_srt": "storage\\models\\ch4_coc_nhoi_phuong_phap_kho\\captions.srt",
+        "narration_txt": "storage\\models\\ch4_coc_nhoi_phuong_phap_kho\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 4918615,
+          "sha256": "2b96a2222e7bb4e6182f24b08d2d069467a9d9e20f8b5fd3ee772a3ab96fac23"
+        },
+        "model.glb": {
+          "bytes": 524020,
+          "sha256": "33637fef555e19222eb9ad629ab77607bbfa1a66961f08594b97bf3c165706f6"
+        },
+        "animation.mp4": {
+          "bytes": 30670,
+          "sha256": "3be477595c56e42a7f40922227e83fd625dd5bae2d7152436d7197949d45b807"
+        },
+        "preview.webp": {
+          "bytes": 13246,
+          "sha256": "c35edb0298f31c9f80faf923e51888b4a56460ee73a12e4bce62e7ec3f11dbfa"
+        },
+        "thumbnail.webp": {
+          "bytes": 6296,
+          "sha256": "472f96e87642fda743b3cc68fbf5943eb3fefad4fb9300c419713e92a113aeaa"
+        },
+        "captions.vtt": {
+          "bytes": 881,
+          "sha256": "d0a3ec15b60d4c4a64e75e2c169429e6a404f89e16fbab9de770992137bc5357"
+        },
+        "captions.srt": {
+          "bytes": 883,
+          "sha256": "a3d68edf3df4307187eb57c1297ed8a3caa44e6284714348405f992be5b5a66c"
+        },
+        "narration.txt": {
+          "bytes": 784,
+          "sha256": "2a7fdde27b6c61f77bc373dcf5a6cfdf07856d515f1d65ac6b98d8a1b3ab7ad1"
+        }
+      }
+    },
+    {
+      "scene_id": "ch4_kiem_tra_sieu_am_osterberg",
+      "simulation_slug": "ch4-bored-pile-qc-testing",
+      "job_id": "83b9895a-6631-417f-ae3a-bf66f3f9de5e",
+      "outputs": {
+        "scene_id": "ch4_kiem_tra_sieu_am_osterberg",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:08:02+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch4_kiem_tra_sieu_am_osterberg\\scene.blend",
+        "glb_url": "/storage/models/ch4_kiem_tra_sieu_am_osterberg/model.glb",
+        "video_url": "/storage/videos/ch4_kiem_tra_sieu_am_osterberg.mp4",
+        "preview_url": "/storage/models/ch4_kiem_tra_sieu_am_osterberg/preview.webp",
+        "thumbnail_url": "/storage/models/ch4_kiem_tra_sieu_am_osterberg/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch4_kiem_tra_sieu_am_osterberg.vtt",
+        "captions_srt": "storage\\models\\ch4_kiem_tra_sieu_am_osterberg\\captions.srt",
+        "narration_txt": "storage\\models\\ch4_kiem_tra_sieu_am_osterberg\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 1562158,
+          "sha256": "84458de63a3f62d102965942a6815ae9a9ae0a9fec9217037bfa9d013e30fa32"
+        },
+        "model.glb": {
+          "bytes": 58596,
+          "sha256": "11d7a5a0ce4628aa667695f161223712c3414563633a3cbfbb185f1ac5ee8483"
+        },
+        "animation.mp4": {
+          "bytes": 31224,
+          "sha256": "0a16ce25b3df0306d3e915ac06b515d2dd9d9aba4813d3d27da194496f936f9b"
+        },
+        "preview.webp": {
+          "bytes": 13274,
+          "sha256": "f3f066383c8aeef9c6d01b8e445190d1c64f300dae01fc1c82f692dee9fd0698"
+        },
+        "thumbnail.webp": {
+          "bytes": 5802,
+          "sha256": "0f38e8d0c296f29d57e03edf7890bbb70ebb379108aba7b8b54b44b7026fcbc4"
+        },
+        "captions.vtt": {
+          "bytes": 691,
+          "sha256": "5a3201aa246186d39f12053f5694ffea64240985860ca7ee6a07ca21ee6f9fc2"
+        },
+        "captions.srt": {
+          "bytes": 690,
+          "sha256": "38274d875c48f0af5d0963f8b46503eee64d86a6f9e62eea5ab9c5a076d63dcc"
+        },
+        "narration.txt": {
+          "bytes": 615,
+          "sha256": "24ff3a9141361fb8887e0513d218741630e56bed94fddcc89dce462f9db3bc30"
+        }
+      }
+    },
+    {
+      "scene_id": "ch5_dao_mai_doc_thoat_nuoc",
+      "simulation_slug": "ch5-open-cut-slope-dewatering",
+      "job_id": "f72ab6e5-4ff4-4cef-9e21-b2803b55edca",
+      "outputs": {
+        "scene_id": "ch5_dao_mai_doc_thoat_nuoc",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:08:09+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch5_dao_mai_doc_thoat_nuoc\\scene.blend",
+        "glb_url": "/storage/models/ch5_dao_mai_doc_thoat_nuoc/model.glb",
+        "video_url": "/storage/videos/ch5_dao_mai_doc_thoat_nuoc.mp4",
+        "preview_url": "/storage/models/ch5_dao_mai_doc_thoat_nuoc/preview.webp",
+        "thumbnail_url": "/storage/models/ch5_dao_mai_doc_thoat_nuoc/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch5_dao_mai_doc_thoat_nuoc.vtt",
+        "captions_srt": "storage\\models\\ch5_dao_mai_doc_thoat_nuoc\\captions.srt",
+        "narration_txt": "storage\\models\\ch5_dao_mai_doc_thoat_nuoc\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2059469,
+          "sha256": "2aad356d2bcc1935892f23b4029c3a90de7c095f6d2141d96b49ce5c83e8e311"
+        },
+        "model.glb": {
+          "bytes": 98516,
+          "sha256": "608a7c9c4df9a3f61a02c69c2990ee2792d12e9ccc909afb0e7a69f99aa336ad"
+        },
+        "animation.mp4": {
+          "bytes": 31770,
+          "sha256": "0d90a8e9e98d6ed951e52979e6921a877da9033f72a7b47ce7925ce70db7e847"
+        },
+        "preview.webp": {
+          "bytes": 12970,
+          "sha256": "df5d8b2a7bd5bbc78aceb6e673dbbd056edcacfdb41e4b11dc6d0f866bd2d845"
+        },
+        "thumbnail.webp": {
+          "bytes": 5576,
+          "sha256": "69cceaf8be645d17cc8eb69485f06e6e27d2d807fefcb430b06df21248271cde"
+        },
+        "captions.vtt": {
+          "bytes": 709,
+          "sha256": "4cba9a79eead1dcac07ab0e04ed22be867153b0650a764f2bf8f193e99b648ff"
+        },
+        "captions.srt": {
+          "bytes": 708,
+          "sha256": "2c866cb749020f347f450c168acbf36229fa19947472e079eca1bea8f8a2f30b"
+        },
+        "narration.txt": {
+          "bytes": 633,
+          "sha256": "346abf2aaf1a3cbd256ebbaa9eef5b7d98a156229b6da7eb945e370e54cd032f"
+        }
+      }
+    },
+    {
+      "scene_id": "ch5_top_down_va_su_co_ho_mong",
+      "simulation_slug": "ch5-excavation-topdown-hazards",
+      "job_id": "36d9d288-549d-4e87-b89a-2a49bf534d98",
+      "outputs": {
+        "scene_id": "ch5_top_down_va_su_co_ho_mong",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:08:16+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch5_top_down_va_su_co_ho_mong\\scene.blend",
+        "glb_url": "/storage/models/ch5_top_down_va_su_co_ho_mong/model.glb",
+        "video_url": "/storage/videos/ch5_top_down_va_su_co_ho_mong.mp4",
+        "preview_url": "/storage/models/ch5_top_down_va_su_co_ho_mong/preview.webp",
+        "thumbnail_url": "/storage/models/ch5_top_down_va_su_co_ho_mong/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch5_top_down_va_su_co_ho_mong.vtt",
+        "captions_srt": "storage\\models\\ch5_top_down_va_su_co_ho_mong\\captions.srt",
+        "narration_txt": "storage\\models\\ch5_top_down_va_su_co_ho_mong\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2453459,
+          "sha256": "c07b05481ed8fa5fa8473614fb8e39be2f6697ea8c5b0a71f1125c2b673a2071"
+        },
+        "model.glb": {
+          "bytes": 215860,
+          "sha256": "6e5489d747f67d9666103f08226a8dfa2514538a9e8ed4596b4cddb6ec1e064c"
+        },
+        "animation.mp4": {
+          "bytes": 30722,
+          "sha256": "5012a6781ded7e0324dd12e05fd359e1b293c26b025db5f0e875127e8445ec2f"
+        },
+        "preview.webp": {
+          "bytes": 12688,
+          "sha256": "e1310fb9a6c7372459243e15b6e1464e15f2b8d7bd54a6e62d45f2cc5db7edeb"
+        },
+        "thumbnail.webp": {
+          "bytes": 6162,
+          "sha256": "8aceb186e96ec5c873a1f0a147369fc0d3c068ff8971f33e258cae10ca0aaf82"
+        },
+        "captions.vtt": {
+          "bytes": 775,
+          "sha256": "08fac4622077d667eab622850d125a78ecfff2123038f6fd81c21f6a4485f172"
+        },
+        "captions.srt": {
+          "bytes": 774,
+          "sha256": "5e9176a11dc7898c9dbc28f8e523c5eaa9b56a36e2a79f38695b5983b8452208"
+        },
+        "narration.txt": {
+          "bytes": 699,
+          "sha256": "71e7fa35914d12be720647b649c1488bc04e4ab443a54a3beb2e2db4a2664eaf"
+        }
+      }
+    },
+    {
+      "scene_id": "ch6_giam_sat_iot_dms_gis",
+      "simulation_slug": "ch6-iot-dms-gis-monitoring",
+      "job_id": "32bc71ed-c7e5-422d-8e29-f22f7c882d35",
+      "outputs": {
+        "scene_id": "ch6_giam_sat_iot_dms_gis",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:08:26+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch6_giam_sat_iot_dms_gis\\scene.blend",
+        "glb_url": "/storage/models/ch6_giam_sat_iot_dms_gis/model.glb",
+        "video_url": "/storage/videos/ch6_giam_sat_iot_dms_gis.mp4",
+        "preview_url": "/storage/models/ch6_giam_sat_iot_dms_gis/preview.webp",
+        "thumbnail_url": "/storage/models/ch6_giam_sat_iot_dms_gis/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch6_giam_sat_iot_dms_gis.vtt",
+        "captions_srt": "storage\\models\\ch6_giam_sat_iot_dms_gis\\captions.srt",
+        "narration_txt": "storage\\models\\ch6_giam_sat_iot_dms_gis\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 4072999,
+          "sha256": "675accb83bec351aab8de177626ab45be94ae7a452a51aa22bca02ff74aef9b3"
+        },
+        "model.glb": {
+          "bytes": 464128,
+          "sha256": "8edff2ca0271f3d7f43853b6ae654746bbf3cc40d9062baa3d91ef53dc221f3e"
+        },
+        "animation.mp4": {
+          "bytes": 36386,
+          "sha256": "c2ba688c289cbf935952c2c644f13785dc3b382650c79cdbbe01582112f6f277"
+        },
+        "preview.webp": {
+          "bytes": 15842,
+          "sha256": "31dc42f5ef46275bbf73e16ceca0c84f207cdfaca926e836990bb1d85d6a965c"
+        },
+        "thumbnail.webp": {
+          "bytes": 7586,
+          "sha256": "90a01d86167e995f04d3bb9d315a93cfd21ed838e415bf672fcf5a5c6815fac3"
+        },
+        "captions.vtt": {
+          "bytes": 750,
+          "sha256": "edbf2cdeb56aaf7dc9d99f5b3781e0afa06a9f1cd030bde8c79b854b8ac002f7"
+        },
+        "captions.srt": {
+          "bytes": 749,
+          "sha256": "1fc0bd397bb9785fae0a8dabef43a0cbdfb0d5e8b47beb94f59d1ac9dc4bc761"
+        },
+        "narration.txt": {
+          "bytes": 674,
+          "sha256": "e913b5d14d76eb2c245a06b8e6b0a5e08206ae97478cc63b285274caec9e85a9"
+        }
+      }
+    },
+    {
+      "scene_id": "ch4_su_co_khuyet_tat_coc_nhoi",
+      "simulation_slug": "ch4-bored-pile-defects",
+      "job_id": "5a8604c1-1261-42dc-86f2-a0443aea94cc",
+      "outputs": {
+        "scene_id": "ch4_su_co_khuyet_tat_coc_nhoi",
+        "profile": "draft",
+        "rendered_at": "2026-12-10T22:09:13+0700",
+        "frame_count": 12,
+        "blend_path": "storage\\models\\ch4_su_co_khuyet_tat_coc_nhoi\\scene.blend",
+        "glb_url": "/storage/models/ch4_su_co_khuyet_tat_coc_nhoi/model.glb",
+        "video_url": "/storage/videos/ch4_su_co_khuyet_tat_coc_nhoi.mp4",
+        "preview_url": "/storage/models/ch4_su_co_khuyet_tat_coc_nhoi/preview.webp",
+        "thumbnail_url": "/storage/models/ch4_su_co_khuyet_tat_coc_nhoi/thumbnail.webp",
+        "captions_vtt_url": "/storage/videos/ch4_su_co_khuyet_tat_coc_nhoi.vtt",
+        "captions_srt": "storage\\models\\ch4_su_co_khuyet_tat_coc_nhoi\\captions.srt",
+        "narration_txt": "storage\\models\\ch4_su_co_khuyet_tat_coc_nhoi\\narration.txt"
+      },
+      "files": {
+        "scene.blend": {
+          "bytes": 2297513,
+          "sha256": "434bf6dd6b4213575fb88b32a82f95b68da321a14f31200d331a1611b588635b"
+        },
+        "model.glb": {
+          "bytes": 180092,
+          "sha256": "431673674cc696289abaca021c4ad7d87b89508321848bfbde345595bbb4deb9"
+        },
+        "animation.mp4": {
+          "bytes": 31790,
+          "sha256": "eda7f49a9533a5bf01baba1e72b143a0f9749ebd468d87f3b1b35e56ad4205a0"
+        },
+        "preview.webp": {
+          "bytes": 13092,
+          "sha256": "29cdc9946c0794eded56fc5976c0111b677aea420f14855d55cc140296289779"
+        },
+        "thumbnail.webp": {
+          "bytes": 5758,
+          "sha256": "b0a20683a2411abedb65cd41d87f8644f5cba2af87a2b23188b3dacc86b07e6b"
+        },
+        "captions.vtt": {
+          "bytes": 736,
+          "sha256": "9271d06188d82b6827be8a7a249b3e6529e7d1896ed21301b2733137dcb89229"
+        },
+        "captions.srt": {
+          "bytes": 735,
+          "sha256": "92a902bd401cc39487fc77d26cb6e00a7b5c0b87e686a74247070cd831d10d46"
+        },
+        "narration.txt": {
+          "bytes": 660,
+          "sha256": "1123f3162d9bb687b664233619e48ddfdbe573f83fba06cafb8d16b75525591e"
+        }
+      }
+    }
+  ]
+}

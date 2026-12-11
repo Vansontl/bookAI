@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch2_dam_nen_be_mat",
+  "simulation_level": 2,
+  "simplification_note": "Biểu diễn định tính sự giảm khe rỗng lớp đất đắp theo số lượt đầm; đường cong đầm chặt Proctor xem tại công cụ tính Cấp 2.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 2, Mục 2.1.1 – 2.1.4.1 (PDF tr. 26–33, 37)"
+  },
+  "review_status": "pending_review"
+}

@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch6_plaxis_staged_analysis",
+  "simulation_level": 1,
+  "simplification_note": "GIỚI HẠN MÔ PHỎNG: Lưới biến dạng và biên độ chuyển vị chỉ mang tính minh họa sư phạm cho quy trình thiết lập Staged Construction Mục 6.3, KHÔNG phải lời giải số FEM từ phần mềm PLAXIS thật.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 6, Mục 6.3 (PDF tr. 279–283)"
+  },
+  "review_status": "pending_review"
+}

@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "ch4_cau_lap_han_noi_coc",
+  "name": "Chương 4 (4.1.2): Chế tạo, Vận chuyển, Cẩu lắp 2 điểm (0,21L) & Hàn nối bản mã Cọc BTCT",
+  "description": "Mô phỏng quy trình chế tạo tại xưởng, đặt 2 con kê đúng điểm cẩu 0,21L (giảm mô-men uốn cân bằng âm/dương khi nâng hạ), cẩu dựng cọc vào giá búa và kiểm tra 2 máy kinh vĩ vuông góc trước khi hàn nối bản mã thân cọc.",
+  "book_id": "660861c1-dde5-4f00-8756-19fb118c7a57",
+  "chapter_ref": "Chương 4",
+  "section_ref": "Mục 4.1.2 — Chế tạo, Cẩu 2 điểm 0,21L & Hàn nối bản mã cọc",
+  "learning_objectives": [
+    "Đảm bảo kích thước hình học, bê tông mác thiết kế và độ thẳng trục cọc"
+  ],
+  "units": "meters",
+  "coordinate_system": {
+    "up_axis": "Z",
+    "right_axis": "X"
+  },
+  "dimensions": {
+    "width_m": 17.0,
+    "depth_m": 14.0,
+    "height_m": 14.0
+  },
+  "objects": [
+    {
+      "id": "ch4_cau_lap_han_noi_coc",
+      "name": "Chương 4 (4.1.2): Chế tạo, Vận chuyển, Cẩu lắp 2 điểm (0,21L) & Hàn nối bản mã Cọc BTCT",
+      "category": "structure",
+      "generator": "ch4_cau_lap_han_noi_coc",
+      "visible_from_stage": 1
+    }
+  ],
+  "materials": [
+    {
+      "id": "Mat_Default",
+      "name": "Vật liệu địa kỹ thuật",
+      "base_color": [
+        0.42,
+        0.44,
+        0.46,
+        1.0
+      ],
+      "roughness": 0.72
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Khuôn thép định hình, đầm dùi (không chạm cốt thép)"
+    }
+  ],
+  "geology_layers": [
+    {
+      "id": "layer_1",
+      "name": "Lớp 1: Đất đắp / Sét dẻo mềm",
+      "top_z": 0.0,
+      "bottom_z": -2.4,
+      "soil_type": "clay_soft",
+      "color": [
+        0.58,
+        0.44,
+        0.3,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_2",
+      "name": "Lớp 2: Bùn sét hữu cơ yếu",
+      "top_z": -2.4,
+      "bottom_z": -6.8,
+      "soil_type": "mud_soft",
+      "color": [
+        0.38,
+        0.34,
+        0.29,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_3",
+      "name": "Lớp 3: Cát hạt trung bão hòa",
+      "top_z": -6.8,
+      "bottom_z": -9.8,
+      "soil_type": "sand",
+      "color": [
+        0.76,
+        0.65,
+        0.42,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_4",
+      "name": "Lớp 4: Sét cứng / Đá chịu lực",
+      "top_z": -9.8,
+      "bottom_z": -13.2,
+      "soil_type": "bearing_rock",
+      "color": [
+        0.36,
+        0.39,
+        0.44,
+        1.0
+      ]
+    }
+  ],
+  "structural_elements": [
+    {
+      "name": "Chương 4 (4.1.2): Chế tạo, Vận chuyển, Cẩu lắp 2 điểm (0,21L) & Hàn nối bản mã Cọc BTCT"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_main",
+      "name": "Góc nhìn kỹ thuật chính",
+      "location": [
+        9.5,
+        -24.5,
+        5.2
+      ],
+      "target": [
+        0.0,
+        0.6,
+        -0.2
+      ],
+      "lens_mm": 19
+    }
+  ],
+  "lighting": {
+    "preset": "studio_daylight",
+    "sun_energy": 3.5,
+    "ambient_strength": 0.9
+  },
+  "stages": [
+    {
+      "step_index": 1,
+      "title": "Đúc chế tạo cọc trên sân bãi phẳng & bảo dưỡng đạt cường độ",
+      "purpose": "Đảm bảo kích thước hình học, bê tông mác thiết kế và độ thẳng trục cọc",
+      "tasks": [
+        "Lắp cốt thép chủ, đai xoắn, mũi cọc vát nhọn và bản mã thép đầu nối",
+        "Đổ bê tông rung đầm đều, chỉ tháo cốp pha khi đạt ≥ 25% R28 và chỉ cẩu khi ≥ 70–100% R28"
+      ],
+      "equipment_used": [
+        "Khuôn thép định hình, đầm dùi (không chạm cốt thép)"
+      ],
+      "qc_checks": [
+        "Độ cong dọc thân cọc ≤ L/1000",
+        "Chiều dày lớp bảo vệ ≥ 3 cm"
+      ],
+      "technical_notes": "Kiểm tra kích thước bản mã đầu/đuôi cọc vuông góc với trục cọc.",
+      "source_ref": "Mục 4.1.2.1",
+      "frame_start": 1,
+      "frame_end": 6
+    },
+    {
+      "step_index": 2,
+      "title": "Xếp kho, Vận chuyển trên rơ-moóc kê đúng 2 điểm (0,21L)",
+      "purpose": "Triệt tiêu mô-men uốn vượt khả năng kháng nứt của cọc đúc sẵn",
+      "tasks": [
+        "Đặt con kê gỗ phẳng dưới cọc tại hai vị trí cách hai đầu 0,207L (xếp ≤ 3–4 lớp chồng thẳng hàng gối kê)"
+      ],
+      "equipment_used": [
+        "Xe rơ-moóc dài, thanh gỗ kê chữ nhật"
+      ],
+      "qc_checks": [
+        "Hai gối kê cùng thẳng hàng giữa các tầng cọc chồng"
+      ],
+      "technical_notes": "Cẩu sai điểm giữa cọc hay 1 đầu dễ làm gãy đôi cọc khi nhấc khỏi xe.",
+      "source_ref": "Mục 4.1.2.2",
+      "frame_start": 7,
+      "frame_end": 12
+    },
+    {
+      "step_index": 3,
+      "title": "Cẩu dựng 2 móc (0,21L) vào giá & Căn 2 máy kinh vĩ vuông góc",
+      "purpose": "Đưa cọc vào tim hố thẳng đứng chuẩn ±0,5–1% trước khi hạ đoạn C1",
+      "tasks": [
+        "Buộc cáp qua 2 tai cẩu 0,21L để cân bằng nâng ngang rồi rút thẳng dựng đứng",
+        "Đặt 2 máy kinh vĩ theo 2 phương X–Y vuông góc ngắm mép cọc"
+      ],
+      "equipment_used": [
+        "Cần trục, đòn gánh cẩu 2 điểm, 2 máy kinh vĩ"
+      ],
+      "qc_checks": [
+        "Kiểm tra vết nứt bề mặt trước khi dựng"
+      ],
+      "technical_notes": "Thợ không đứng phía dưới đường quét ngang của đoạn cọc đang treo.",
+      "source_ref": "Mục 4.1.2.2",
+      "frame_start": 13,
+      "frame_end": 18
+    },
+    {
+      "step_index": 4,
+      "title": "Hàn nối bản mã cách mặt đất ~50 cm & Kiểm tra đường hàn",
+      "purpose": "Truyền trọn lực dọc & mô-men giữa đoạn cọc dưới (C1) và đoạn trên (C2)",
+      "tasks": [
+        "Vệ sinh bản mã 4 mặt sạch gỉ, căn đồng trục bằng thước/kinh vĩ",
+        "Hàn đối xứng 4 mặt tránh cong vênh cọc do co ngót nhiệt, gõ xỉ kiểm tra khuyết tật rồi sơn chống gỉ"
+      ],
+      "equipment_used": [
+        "2 máy hàn đối xứng, búa gõ xỉ, thước kiểm tra mối hàn"
+      ],
+      "qc_checks": [
+        "Bề mặt đường hàn liên tục đúng chiều cao thiết kế, không rỗ xỉ",
+        "Chỉ đóng/ép tiếp sau khi mối hàn nguội tự nhiên"
+      ],
+      "technical_notes": "Làm nguội mối hàn bằng nước lạnh sẽ gây giòn nứt thép nối!",
+      "source_ref": "Mục 4.1.3.4",
+      "frame_start": 19,
+      "frame_end": 24
+    }
+  ],
+  "animations": [
+    {
+      "target": "ch4_cau_lap_han_noi_coc",
+      "type": "staged_construction"
+    }
+  ],
+  "labels": [
+    {
+      "id": "lbl_main",
+      "text": "Chương 4 (4.1.2): Chế tạo, Vận chuyển, Cẩu lắp 2 điểm (0,21L) & Hàn nối bản mã Cọc BTCT",
+      "anchor_position": [
+        0.0,
+        0.0,
+        1.2
+      ]
+    }
+  ],
+  "annotations": [],
+  "principle_description": "Mô phỏng quy trình chế tạo tại xưởng, đặt 2 con kê đúng điểm cẩu 0,21L (giảm mô-men uốn cân bằng âm/dương khi nâng hạ), cẩu dựng cọc vào giá búa và kiểm tra 2 máy kinh vĩ vuông góc trước khi hàn nối bản mã thân cọc.",
+  "input_parameters": {
+    "lift_angle": 45
+  },
+  "simulation_level": 2,
+  "simplification_note": "Hiển thị vị trí móc cẩu chuẩn 0,207L ≈ 0,21L (cọc dài) hoặc 0,29L ≈ 0,3L (cọc ngắn) và con kê vận chuyển tránh nứt gãy cọc.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 4, Mục 4.1.2 (PDF tr. 153–155)"
+  },
+  "review_status": "pending_review",
+  "output_formats": [
+    "blend",
+    "glb",
+    "png_frames",
+    "mp4",
+    "webp_preview",
+    "webp_thumb"
+  ]
+}

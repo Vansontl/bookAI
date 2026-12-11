@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch5_cu_bt_du_ung_luc",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T21:40:02+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch5_cu_bt_du_ung_luc\\scene.blend",
+  "glb_url": "/storage/models/ch5_cu_bt_du_ung_luc/model.glb",
+  "video_url": "/storage/videos/ch5_cu_bt_du_ung_luc.mp4",
+  "preview_url": "/storage/models/ch5_cu_bt_du_ung_luc/preview.webp",
+  "thumbnail_url": "/storage/models/ch5_cu_bt_du_ung_luc/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch5_cu_bt_du_ung_luc.vtt",
+  "captions_srt": "storage\\models\\ch5_cu_bt_du_ung_luc\\captions.srt",
+  "narration_txt": "storage\\models\\ch5_cu_bt_du_ung_luc\\narration.txt"
+}

@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch2_kiem_tra_coc_xi_mang_dat",
+  "simulation_level": 1,
+  "simplification_note": "Minh họa vị trí hố khoan lấy mẫu lõi xiên/dọc thân cọc, mẫu thí nghiệm nén nở hông tự do (UCS) và giàn chất tải nén tĩnh kiểm tra lún.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 2, Mục 2.6.4 (PDF tr. 97–99)"
+  },
+  "review_status": "pending_review"
+}

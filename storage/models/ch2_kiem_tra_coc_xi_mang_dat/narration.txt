@@ -1,0 +1,3 @@
+[0.0s - 2.5s] Giai đoạn 1: Kiểm tra nhật ký tự động & mẫu vữa xi măng trong khi thi công. Khống chế tỷ lệ Nước/Xi măng, lưu lượng bơm và tốc độ kéo cần đúng thiết kế
+[2.5s - 5.0s] Giai đoạn 2: Khoan lấy lõi liên tục dọc suốt chiều dài cọc sau ≥ 28 ngày. Đánh giá tỷ lệ thu hồi lõi (RQD ≥ 80–90%), độ đồng đều trộn vữa & lấy mẫu nén qu
+[5.0s - 7.5s] Giai đoạn 3: Thử xuyên SPT/CPT hoặc Thí nghiệm nén tĩnh cọc xi măng đất đơn/nhóm. Xác định trực tiếp đường cong tải trọng – độ lún và sức chịu tải thực tế của cọc

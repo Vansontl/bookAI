@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch3_tuong_hao_bentonite",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T21:39:17+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch3_tuong_hao_bentonite\\scene.blend",
+  "glb_url": "/storage/models/ch3_tuong_hao_bentonite/model.glb",
+  "video_url": "/storage/videos/ch3_tuong_hao_bentonite.mp4",
+  "preview_url": "/storage/models/ch3_tuong_hao_bentonite/preview.webp",
+  "thumbnail_url": "/storage/models/ch3_tuong_hao_bentonite/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch3_tuong_hao_bentonite.vtt",
+  "captions_srt": "storage\\models\\ch3_tuong_hao_bentonite\\captions.srt",
+  "narration_txt": "storage\\models\\ch3_tuong_hao_bentonite\\narration.txt"
+}

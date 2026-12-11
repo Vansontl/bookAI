@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch2_bac_tham_gia_tai",
+  "simulation_level": 1,
+  "simplification_note": "Cấp 1 — Mô phỏng trực quan trình tự bố trí lưới bấc và khối gia tải.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 2"
+  },
+  "review_status": "pending_review"
+}

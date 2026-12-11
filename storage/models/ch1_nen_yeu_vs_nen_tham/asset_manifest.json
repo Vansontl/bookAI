@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch1_nen_yeu_vs_nen_tham",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T22:07:00+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch1_nen_yeu_vs_nen_tham\\scene.blend",
+  "glb_url": "/storage/models/ch1_nen_yeu_vs_nen_tham/model.glb",
+  "video_url": "/storage/videos/ch1_nen_yeu_vs_nen_tham.mp4",
+  "preview_url": "/storage/models/ch1_nen_yeu_vs_nen_tham/preview.webp",
+  "thumbnail_url": "/storage/models/ch1_nen_yeu_vs_nen_tham/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch1_nen_yeu_vs_nen_tham.vtt",
+  "captions_srt": "storage\\models\\ch1_nen_yeu_vs_nen_tham\\captions.srt",
+  "narration_txt": "storage\\models\\ch1_nen_yeu_vs_nen_tham\\narration.txt"
+}

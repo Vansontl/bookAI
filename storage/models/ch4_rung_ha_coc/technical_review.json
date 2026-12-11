@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch4_rung_ha_coc",
+  "simulation_level": 1,
+  "simplification_note": "Biểu diễn trực quan rung động vi biên theo phương đứng quanh mũi & thân cọc trong tầng cát rời bão hòa.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 4, Mục 4.1.5 (PDF tr. 182 & 211–215)"
+  },
+  "review_status": "pending_review"
+}

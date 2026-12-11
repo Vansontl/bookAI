@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch2_dam_nen_be_mat",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T21:38:07+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch2_dam_nen_be_mat\\scene.blend",
+  "glb_url": "/storage/models/ch2_dam_nen_be_mat/model.glb",
+  "video_url": "/storage/videos/ch2_dam_nen_be_mat.mp4",
+  "preview_url": "/storage/models/ch2_dam_nen_be_mat/preview.webp",
+  "thumbnail_url": "/storage/models/ch2_dam_nen_be_mat/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch2_dam_nen_be_mat.vtt",
+  "captions_srt": "storage\\models\\ch2_dam_nen_be_mat\\captions.srt",
+  "narration_txt": "storage\\models\\ch2_dam_nen_be_mat\\narration.txt"
+}

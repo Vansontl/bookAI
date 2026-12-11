@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch5_be_tong_bit_day",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T21:40:24+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch5_be_tong_bit_day\\scene.blend",
+  "glb_url": "/storage/models/ch5_be_tong_bit_day/model.glb",
+  "video_url": "/storage/videos/ch5_be_tong_bit_day.mp4",
+  "preview_url": "/storage/models/ch5_be_tong_bit_day/preview.webp",
+  "thumbnail_url": "/storage/models/ch5_be_tong_bit_day/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch5_be_tong_bit_day.vtt",
+  "captions_srt": "storage\\models\\ch5_be_tong_bit_day\\captions.srt",
+  "narration_txt": "storage\\models\\ch5_be_tong_bit_day\\narration.txt"
+}

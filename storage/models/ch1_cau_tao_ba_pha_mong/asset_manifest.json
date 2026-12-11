@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch1_cau_tao_ba_pha_mong",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T21:09:22+0700",
+  "frame_count": 18,
+  "blend_path": "storage\\models\\ch1_cau_tao_ba_pha_mong\\scene.blend",
+  "glb_url": "/storage/models/ch1_cau_tao_ba_pha_mong/model.glb",
+  "video_url": "/storage/videos/ch1_cau_tao_ba_pha_mong.mp4",
+  "preview_url": "/storage/models/ch1_cau_tao_ba_pha_mong/preview.webp",
+  "thumbnail_url": "/storage/models/ch1_cau_tao_ba_pha_mong/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch1_cau_tao_ba_pha_mong.vtt",
+  "captions_srt": "storage\\models\\ch1_cau_tao_ba_pha_mong\\captions.srt",
+  "narration_txt": "storage\\models\\ch1_cau_tao_ba_pha_mong\\narration.txt"
+}

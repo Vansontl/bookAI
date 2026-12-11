@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "storyboard_id": "sb_ch4_coc_khoan_nhoi",
+  "scene_id": "ch4_coc_khoan_nhoi",
+  "title": "Quy trình 5 bước thi công Cọc khoan nhồi trên nền đất yếu ngập nước",
+  "video_type": "sequence",
+  "learning_objectives": [
+    "Nắm vững công nghệ giữ thành hố khoan và nguyên tắc rút ống Tremie không gây đứt gãy thân cọc."
+  ],
+  "source_references": [
+    "Chương 4 — Giáo trình Công nghệ xử lý nền móng (TLU)"
+  ],
+  "target_audience": "Sinh viên ngành Kỹ thuật Xây dựng & Công trình Thủy",
+  "estimated_duration_sec": 7.5,
+  "fps": 12,
+  "scenes": [
+    {
+      "order": 1,
+      "stage_index": 1,
+      "title": "Hạ ống vách",
+      "start_sec": 0.0,
+      "end_sec": 1.5,
+      "camera_id": "cam_main",
+      "visible_objects": [
+        "rig_rotary",
+        "casing_1"
+      ],
+      "motion_description": "Hạ ống vách thép giữ ổn định lớp đất mặt",
+      "narration_vi": "Giai đoạn 1: Định vị tim cọc và hạ ống vách thép bảo vệ miệng hố khoan.",
+      "subtitle_vi": "Giai đoạn 1: Hạ ống vách thép bảo vệ miệng hố khoan."
+    },
+    {
+      "order": 2,
+      "stage_index": 2,
+      "title": "Khoan tạo lỗ",
+      "start_sec": 1.5,
+      "end_sec": 3.0,
+      "camera_id": "cam_main",
+      "visible_objects": [
+        "rig_rotary"
+      ],
+      "motion_description": "Cần Kelly hạ gầu xoắn khoan qua lớp bùn yếu tới tầng chịu lực",
+      "narration_vi": "Giai đoạn 2: Khoan tạo lỗ bằng gầu xoay đồng thời bơm dung dịch giữ thành hố khoan.",
+      "subtitle_vi": "Giai đoạn 2: Khoan tạo lỗ tới tầng chịu lực & giữ thành bằng dung dịch."
+    },
+    {
+      "order": 3,
+      "stage_index": 3,
+      "title": "Hạ lồng thép",
+      "start_sec": 3.0,
+      "end_sec": 4.5,
+      "camera_id": "cam_main",
+      "visible_objects": [
+        "rebar_cage"
+      ],
+      "motion_description": "Thổi rửa đáy hố khoan và hạ lồng cốt thép",
+      "narration_vi": "Giai đoạn 3: Thổi rửa cặn lắng đáy hố và hạ lồng cốt thép đúng cao trình thiết kế.",
+      "subtitle_vi": "Giai đoạn 3: Thổi rửa đáy hố khoan và hạ lồng cốt thép."
+    },
+    {
+      "order": 4,
+      "stage_index": 4,
+      "title": "Lắp ống Tremie",
+      "start_sec": 4.5,
+      "end_sec": 5.5,
+      "camera_id": "cam_main",
+      "visible_objects": [
+        "tremie_1"
+      ],
+      "motion_description": "Đưa ống Tremie kín nước chạm cách đáy hố 20-30cm",
+      "narration_vi": "Giai đoạn 4: Lắp dựng ống đổ bê tông Tremie có phễu chứa bên trên.",
+      "subtitle_vi": "Giai đoạn 4: Lắp ống Tremie kín nước cách đáy 20–30 cm."
+    },
+    {
+      "order": 5,
+      "stage_index": 5,
+      "title": "Đổ bê tông",
+      "start_sec": 5.5,
+      "end_sec": 7.5,
+      "camera_id": "cam_main",
+      "visible_objects": [
+        "tremie_1",
+        "concrete"
+      ],
+      "motion_description": "Bê tông dâng từ dưới lên đẩy dung dịch khoan trào ra ngoài",
+      "narration_vi": "Giai đoạn 5: Đổ bê tông liên tục từ đáy lên, luôn giữ chân ống ngập sâu tối thiểu 2 mét trong bê tông.",
+      "subtitle_vi": "Giai đoạn 5: Đổ bê tông liên tục, luôn giữ đầu ống Tremie ngập trong bê tông."
+    }
+  ]
+}

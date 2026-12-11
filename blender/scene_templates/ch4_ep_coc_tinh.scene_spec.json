@@ -1,0 +1,251 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "ch4_ep_coc_tinh",
+  "name": "Chương 4 (4.1.4): Hạ cọc BTCT / PHC bằng Máy ép cọc tĩnh đối trọng",
+  "description": "Mô phỏng robot/giàn máy ép cọc tĩnh chất khối đối trọng (80–300 tấn) thi công ngay cạnh công trình xây chen: sử dụng cặp kích thủy lực ôm chặt hông hoặc đè đỉnh ép êm đoạn cọc vuông BTCT / cọc tròn dự ứng lực PHC vào nền đất yếu theo đồng hồ áp lực dầu quy đổi lực ép P_ép min – P_ép max.",
+  "book_id": "660861c1-dde5-4f00-8756-19fb118c7a57",
+  "chapter_ref": "Chương 4",
+  "section_ref": "Mục 4.1.4 — Hạ cọc BTCT / PHC bằng Máy ép cọc tĩnh",
+  "learning_objectives": [
+    "Tạo khối phản lực ổn định chống lật máy khi lực kích ép tăng tối đa"
+  ],
+  "units": "meters",
+  "coordinate_system": {
+    "up_axis": "Z",
+    "right_axis": "X"
+  },
+  "dimensions": {
+    "width_m": 17.0,
+    "depth_m": 14.0,
+    "height_m": 13.0
+  },
+  "objects": [
+    {
+      "id": "ch4_ep_coc_tinh",
+      "name": "Chương 4 (4.1.4): Hạ cọc BTCT / PHC bằng Máy ép cọc tĩnh đối trọng",
+      "category": "structure",
+      "generator": "ch4_ep_coc_tinh",
+      "visible_from_stage": 1
+    }
+  ],
+  "materials": [
+    {
+      "id": "Mat_Default",
+      "name": "Vật liệu địa kỹ thuật",
+      "base_color": [
+        0.42,
+        0.44,
+        0.46,
+        1.0
+      ],
+      "roughness": 0.72
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Dàn máy ép thủy lực (đỉnh hoặc ôm hông), cần trục xếp tải đối trọng"
+    }
+  ],
+  "geology_layers": [
+    {
+      "id": "layer_1",
+      "name": "Lớp 1: Đất đắp / Sét dẻo mềm",
+      "top_z": 0.0,
+      "bottom_z": -2.4,
+      "soil_type": "clay_soft",
+      "color": [
+        0.58,
+        0.44,
+        0.3,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_2",
+      "name": "Lớp 2: Bùn sét hữu cơ yếu",
+      "top_z": -2.4,
+      "bottom_z": -6.8,
+      "soil_type": "mud_soft",
+      "color": [
+        0.38,
+        0.34,
+        0.29,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_3",
+      "name": "Lớp 3: Cát hạt trung bão hòa",
+      "top_z": -6.8,
+      "bottom_z": -9.8,
+      "soil_type": "sand",
+      "color": [
+        0.76,
+        0.65,
+        0.42,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_4",
+      "name": "Lớp 4: Sét cứng / Đá chịu lực",
+      "top_z": -9.8,
+      "bottom_z": -13.2,
+      "soil_type": "bearing_rock",
+      "color": [
+        0.36,
+        0.39,
+        0.44,
+        1.0
+      ]
+    }
+  ],
+  "structural_elements": [
+    {
+      "name": "Chương 4 (4.1.4): Hạ cọc BTCT / PHC bằng Máy ép cọc tĩnh đối trọng"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_main",
+      "name": "Góc nhìn kỹ thuật chính",
+      "location": [
+        10.2,
+        -26.0,
+        5.8
+      ],
+      "target": [
+        0.0,
+        0.6,
+        0.0
+      ],
+      "lens_mm": 18
+    }
+  ],
+  "lighting": {
+    "preset": "studio_daylight",
+    "sun_energy": 3.5,
+    "ambient_strength": 0.9
+  },
+  "stages": [
+    {
+      "step_index": 1,
+      "title": "Đặt dầm sàn dàn ép & xếp đối trọng P_đt ≥ 1,2 × P_ep max",
+      "purpose": "Tạo khối phản lực ổn định chống lật máy khi lực kích ép tăng tối đa",
+      "tasks": [
+        "Cân chỉnh cân bằng thăng bằng thủy của dàn ép bằng kích nâng chân",
+        "Xếp đối xứng các khối đối trọng bê tông/gang lên dầm phụ hai bên"
+      ],
+      "equipment_used": [
+        "Dàn máy ép thủy lực (đỉnh hoặc ôm hông), cần trục xếp tải đối trọng"
+      ],
+      "qc_checks": [
+        "Độ thăng bằng bệ ép ≤ 0,5%",
+        "Tổng khối lượng đối trọng đủ ≥ 1,2–1,5× lực ép Max"
+      ],
+      "technical_notes": "Nếu nền mặt mềm phải lót tôn dày 10–15 mm phân áp lực dưới dầm ép.",
+      "source_ref": "Mục 4.1.4.6–4.1.4.7",
+      "frame_start": 1,
+      "frame_end": 6
+    },
+    {
+      "step_index": 2,
+      "title": "Định vị đoạn cọc mũi C1 & tăng áp lực kích nhẹ giai đoạn dẫn hướng",
+      "purpose": "Đảm bảo cọc không bị trượt lệch tim trong những mét ép đầu tiên",
+      "tasks": [
+        "Đưa cọc C1 vào lồng kẹp / mũi định vị tim móng",
+        "Kiểm tra đứng thẳng theo 2 phương bằng quả dọi / máy kinh vĩ",
+        "Ép chậm đoạn 1 m đầu với tốc độ ≤ 1 cm/s"
+      ],
+      "equipment_used": [
+        "Cặp kích thủy lực hành trình 1,5–2 m, bảng đồng hồ đo áp lực dầu"
+      ],
+      "qc_checks": [
+        "Độ lệch tim ≤ 1–2 cm",
+        "Độ nghiêng ≤ 0,5–1%"
+      ],
+      "technical_notes": "Ép tĩnh hoàn toàn không gây tiếng ồn hay chấn động vỡ nhà hàng xóm.",
+      "source_ref": "Mục 4.1.4.8",
+      "frame_start": 7,
+      "frame_end": 12
+    },
+    {
+      "step_index": 3,
+      "title": "Ép tuần tự từng hành trình, ghi áp lực mỗi mét & hàn nối đốt cọc C2",
+      "purpose": "Kiểm soát diễn biến sức cản mũi/ma sát thành dọc chiều sâu cọc",
+      "tasks": [
+        "Ghi số đọc đồng hồ áp suất (MPa/kg/cm²) tại mỗi mét chiều sâu ép",
+        "Nâng ngàm kẹp lắp đốt cọc C2 trùng trục C1, hàn nối liên tục 4 mặt bản mã/mặt bích cọc PHC"
+      ],
+      "equipment_used": [
+        "Cẩu phục vụ nạp cọc, máy hàn 3 pha, nhật ký ghi P_ep"
+      ],
+      "qc_checks": [
+        "Tải ép không vượt sức bền vật liệu thân cọc [P_vl]",
+        "Độ đồng trục đốt nối ≤ 1 mm/m"
+      ],
+      "technical_notes": "Trong khu đô thị ép dày cọc gây ép trồi đất nên phải ép các điểm khó trước và quan trắc lún nghiêng nhà kế cận.",
+      "source_ref": "Mục 4.1.4.8–4.1.4.9",
+      "frame_start": 13,
+      "frame_end": 18
+    },
+    {
+      "step_index": 4,
+      "title": "Đạt lực ép thiết kế (P_ep min ≤ P_ep ≤ P_ep max) & giữ áp 5 giây nghiệm thu",
+      "purpose": "Xác nhận cọc đạt sức chịu tải và độ lún ổn định dưới tải tĩnh trực tiếp",
+      "tasks": [
+        "Khi tới chiều sâu thiết kế và lực ép đạt P_ep max (thường ≥ 2× P_tk): giữ áp lực 5–10 giây kiểm tra không tụt áp",
+        "Dùng cọc phụ ép âm xuống cốt đầu đài nếu cốt đất tự nhiên cao hơn đáy đài"
+      ],
+      "equipment_used": [
+        "Cọc phụ thép ép âm, máy toàn đạc đo cao độ đỉnh cọc"
+      ],
+      "qc_checks": [
+        "Biểu đồ quan hệ Lực ép – Chiều sâu toàn cọc",
+        "Thí nghiệm nén tĩnh đối chứng 1–2% số cọc"
+      ],
+      "technical_notes": "Cọc ngàm nông đột ngột tăng P_ep max ở tầng cát kẹp cần khoan dẫn nếu chưa đủ chiều sâu.",
+      "source_ref": "Mục 4.1.4.10",
+      "frame_start": 19,
+      "frame_end": 24
+    }
+  ],
+  "animations": [
+    {
+      "target": "ch4_ep_coc_tinh",
+      "type": "staged_construction"
+    }
+  ],
+  "labels": [
+    {
+      "id": "lbl_main",
+      "text": "Chương 4 (4.1.4): Hạ cọc BTCT / PHC bằng Máy ép cọc tĩnh đối trọng",
+      "anchor_position": [
+        0.0,
+        0.0,
+        1.2
+      ]
+    }
+  ],
+  "annotations": [],
+  "principle_description": "Mô phỏng robot/giàn máy ép cọc tĩnh chất khối đối trọng (80–300 tấn) thi công ngay cạnh công trình xây chen: sử dụng cặp kích thủy lực ôm chặt hông hoặc đè đỉnh ép êm đoạn cọc vuông BTCT / cọc tròn dự ứng lực PHC vào nền đất yếu theo đồng hồ áp lực dầu quy đổi lực ép P_ép min – P_ép max.",
+  "input_parameters": {
+    "press_force_t": 180,
+    "pile_shape": 2
+  },
+  "simulation_level": 2,
+  "simplification_note": "Hiển thị rõ phân bố tải trọng phản lực khối đối trọng bê tông/gang qua dầm phụ–dầm chính truyền sang 2 xy-lanh ép cọc.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 4, Mục 4.1.4 (PDF tr. 168–182)"
+  },
+  "review_status": "pending_review",
+  "output_formats": [
+    "blend",
+    "glb",
+    "png_frames",
+    "mp4",
+    "webp_preview",
+    "webp_thumb"
+  ]
+}

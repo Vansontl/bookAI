@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch5_top_down_va_su_co_ho_mong",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T22:08:16+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch5_top_down_va_su_co_ho_mong\\scene.blend",
+  "glb_url": "/storage/models/ch5_top_down_va_su_co_ho_mong/model.glb",
+  "video_url": "/storage/videos/ch5_top_down_va_su_co_ho_mong.mp4",
+  "preview_url": "/storage/models/ch5_top_down_va_su_co_ho_mong/preview.webp",
+  "thumbnail_url": "/storage/models/ch5_top_down_va_su_co_ho_mong/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch5_top_down_va_su_co_ho_mong.vtt",
+  "captions_srt": "storage\\models\\ch5_top_down_va_su_co_ho_mong\\captions.srt",
+  "narration_txt": "storage\\models\\ch5_top_down_va_su_co_ho_mong\\narration.txt"
+}

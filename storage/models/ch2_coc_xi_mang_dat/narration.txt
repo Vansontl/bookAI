@@ -1,0 +1,2 @@
+[0.0s - 2.5s] Giai đoạn 1: Khoan hạ cần trộn / Cần phụt & Bơm vữa từ trạm trộn. Đưa cánh trộn hoặc vòi phụt tới đáy tầng đất cần gia cố.
+[2.5s - 5.0s] Giai đoạn 2: Xoay trộn tạo hàng cọc liên tục & Phụt tia cao áp. Hình thành tường cọc xi măng đất hoặc khối gia cố đồng nhất.

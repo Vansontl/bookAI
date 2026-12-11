@@ -1,0 +1,245 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "ch1_mong_nong_ung_suat",
+  "name": "Chương 1 (1.3.2–1.3.3): Các loại Móng nông (Đơn, Băng, Bè, Bè có sườn) & Phân bố Ứng suất",
+  "description": "So sánh cấu tạo hình học và cơ chế truyền tải trọng công trình xuống nền đất của Móng đơn dưới cột, Móng băng giao thoa, Móng bè bản phẳng và Móng bè có gân/sườn chịu tải lớn.",
+  "book_id": "660861c1-dde5-4f00-8756-19fb118c7a57",
+  "chapter_ref": "Chương 1",
+  "section_ref": "Mục 1.3.2 – 1.3.3 — Các loại Móng nông & Bầu ứng suất dưới đáy móng",
+  "learning_objectives": [
+    "Tạo mặt phẳng sạch, giữ không mất nước xi măng khi đổ bê tông móng"
+  ],
+  "units": "meters",
+  "coordinate_system": {
+    "up_axis": "Z",
+    "right_axis": "X"
+  },
+  "dimensions": {
+    "width_m": 16.0,
+    "depth_m": 14.0,
+    "height_m": 13.0
+  },
+  "objects": [
+    {
+      "id": "ch1_mong_nong_ung_suat",
+      "name": "Chương 1 (1.3.2–1.3.3): Các loại Móng nông (Đơn, Băng, Bè, Bè có sườn) & Phân bố Ứng suất",
+      "category": "structure",
+      "generator": "ch1_mong_nong_ung_suat",
+      "visible_from_stage": 1
+    }
+  ],
+  "materials": [
+    {
+      "id": "Mat_Default",
+      "name": "Vật liệu địa kỹ thuật",
+      "base_color": [
+        0.42,
+        0.44,
+        0.46,
+        1.0
+      ],
+      "roughness": 0.72
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Máy đào, đầm cóc, máy thủy bình"
+    }
+  ],
+  "geology_layers": [
+    {
+      "id": "layer_1",
+      "name": "Lớp 1: Đất đắp / Sét dẻo mềm",
+      "top_z": 0.0,
+      "bottom_z": -2.4,
+      "soil_type": "clay_soft",
+      "color": [
+        0.58,
+        0.44,
+        0.3,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_2",
+      "name": "Lớp 2: Bùn sét hữu cơ yếu",
+      "top_z": -2.4,
+      "bottom_z": -6.8,
+      "soil_type": "mud_soft",
+      "color": [
+        0.38,
+        0.34,
+        0.29,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_3",
+      "name": "Lớp 3: Cát hạt trung bão hòa",
+      "top_z": -6.8,
+      "bottom_z": -9.8,
+      "soil_type": "sand",
+      "color": [
+        0.76,
+        0.65,
+        0.42,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_4",
+      "name": "Lớp 4: Sét cứng / Đá chịu lực",
+      "top_z": -9.8,
+      "bottom_z": -13.2,
+      "soil_type": "bearing_rock",
+      "color": [
+        0.36,
+        0.39,
+        0.44,
+        1.0
+      ]
+    }
+  ],
+  "structural_elements": [
+    {
+      "name": "Chương 1 (1.3.2–1.3.3): Các loại Móng nông (Đơn, Băng, Bè, Bè có sườn) & Phân bố Ứng suất"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_main",
+      "name": "Góc nhìn kỹ thuật chính",
+      "location": [
+        9.5,
+        -21.5,
+        4.8
+      ],
+      "target": [
+        0.0,
+        0.8,
+        -1.6
+      ],
+      "lens_mm": 21
+    }
+  ],
+  "lighting": {
+    "preset": "studio_daylight",
+    "sun_energy": 3.5,
+    "ambient_strength": 0.9
+  },
+  "stages": [
+    {
+      "step_index": 1,
+      "title": "Bước 1: Chuẩn bị hố đào nông & lớp bê tông lót đáy",
+      "purpose": "Tạo mặt phẳng sạch, giữ không mất nước xi măng khi đổ bê tông móng",
+      "tasks": [
+        "Đào đất tới cao trình đáy móng Hm",
+        "Đổ lớp bê tông lót M100 dày 100 mm"
+      ],
+      "equipment_used": [
+        "Máy đào, đầm cóc, máy thủy bình"
+      ],
+      "qc_checks": [
+        "Cao độ đáy hố đào ±20 mm",
+        "Đất đáy nguyên thổ không xáo động"
+      ],
+      "technical_notes": "Chiều sâu chôn móng tối thiểu phụ thuộc điều kiện xói lở và ổn định.",
+      "source_ref": "Mục 1.3.2.1",
+      "frame_start": 1,
+      "frame_end": 6
+    },
+    {
+      "step_index": 2,
+      "title": "Bước 2: So sánh Móng đơn & Móng băng dưới tường / hàng cột",
+      "purpose": "Hiểu phạm vi dùng khi diện tích đáy móng riêng lẻ < 50% diện tích nhà",
+      "tasks": [
+        "Bố trí móng đơn giật cấp tại chân cột tải nhỏ/nền tốt",
+        "Liên kết dầm móng băng khi tải tăng hoặc nền không đồng đều"
+      ],
+      "equipment_used": [
+        "Cốt thép dầm/bản móng, cốp pha"
+      ],
+      "qc_checks": [
+        "Lớp bê tông bảo vệ cốt thép đáy móng ≥ 50–70 mm"
+      ],
+      "technical_notes": "Móng băng giao thoa giúp giảm độ lún lệch giữa các trục cột.",
+      "source_ref": "Mục 1.3.3.1",
+      "frame_start": 7,
+      "frame_end": 12
+    },
+    {
+      "step_index": 3,
+      "title": "Bước 3: Móng bè bản phẳng & Móng bè có sườn tăng cứng",
+      "purpose": "Phân bố tải trọng trên toàn diện tích đáy công trình giảm áp lực p xuống nền yếu",
+      "tasks": [
+        "Đổ bản móng bè dày toàn khối",
+        "Bố trí sườn/dầm tăng cứng dưới các hàng cột chịu lực lớn"
+      ],
+      "equipment_used": [
+        "Xe bơm bê tông, đầm dùi"
+      ],
+      "qc_checks": [
+        "Kiểm tra chọc thủng cột & độ cứng bản bè"
+      ],
+      "technical_notes": "Hình 1.7: Sườn giúp tăng mạnh độ cứng chống lún lệch cho nhà nhiều tầng.",
+      "source_ref": "Mục 1.3.3.2",
+      "frame_start": 13,
+      "frame_end": 18
+    },
+    {
+      "step_index": 4,
+      "title": "Bước 4: Quan sát vùng ảnh hưởng ứng suất truyền sâu xuống nền",
+      "purpose": "Hiểu nguyên tắc bề rộng móng B lớn làm bầu ứng suất ăn sâu vào tầng đất yếu dưới sâu",
+      "tasks": [
+        "So sánh chiều sâu truyền ứng suất 1,5B–2B giữa móng đơn và móng bè rộng"
+      ],
+      "equipment_used": [
+        "Mô hình đối chiếu ứng suất"
+      ],
+      "qc_checks": [
+        "Đảm bảo p_tb ≤ R (cường độ tính toán của nền đất)"
+      ],
+      "technical_notes": "Nếu tầng đất yếu nằm nông dưới bản bè vẫn vượt quá p cho phép phải chuyển sang xử lý nền hoặc móng sâu.",
+      "source_ref": "Mục 1.3.4",
+      "frame_start": 19,
+      "frame_end": 24
+    }
+  ],
+  "animations": [
+    {
+      "target": "ch1_mong_nong_ung_suat",
+      "type": "staged_construction"
+    }
+  ],
+  "labels": [
+    {
+      "id": "lbl_main",
+      "text": "Chương 1 (1.3.2–1.3.3): Các loại Móng nông (Đơn, Băng, Bè, Bè có sườn) & Phân bố Ứng suất",
+      "anchor_position": [
+        0.0,
+        0.0,
+        1.2
+      ]
+    }
+  ],
+  "annotations": [],
+  "principle_description": "So sánh cấu tạo hình học và cơ chế truyền tải trọng công trình xuống nền đất của Móng đơn dưới cột, Móng băng giao thoa, Móng bè bản phẳng và Móng bè có gân/sườn chịu tải lớn.",
+  "input_parameters": {
+    "foundation_focus": 4
+  },
+  "simulation_level": 1,
+  "simplification_note": "Các bóng đẳng ứng suất (Boussinesq) là minh họa định tính phạm vi chiều sâu chịu ảnh hưởng z ≈ (1,5–2)B theo bề rộng móng B.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 1, Mục 1.3.2 – 1.3.3 (PDF tr. 25–30)"
+  },
+  "review_status": "pending_review",
+  "output_formats": [
+    "blend",
+    "glb",
+    "png_frames",
+    "mp4",
+    "webp_preview",
+    "webp_thumb"
+  ]
+}

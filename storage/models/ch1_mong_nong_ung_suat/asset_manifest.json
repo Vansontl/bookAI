@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch1_mong_nong_ung_suat",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T22:06:53+0700",
+  "frame_count": 12,
+  "blend_path": "storage\\models\\ch1_mong_nong_ung_suat\\scene.blend",
+  "glb_url": "/storage/models/ch1_mong_nong_ung_suat/model.glb",
+  "video_url": "/storage/videos/ch1_mong_nong_ung_suat.mp4",
+  "preview_url": "/storage/models/ch1_mong_nong_ung_suat/preview.webp",
+  "thumbnail_url": "/storage/models/ch1_mong_nong_ung_suat/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch1_mong_nong_ung_suat.vtt",
+  "captions_srt": "storage\\models\\ch1_mong_nong_ung_suat\\captions.srt",
+  "narration_txt": "storage\\models\\ch1_mong_nong_ung_suat\\narration.txt"
+}

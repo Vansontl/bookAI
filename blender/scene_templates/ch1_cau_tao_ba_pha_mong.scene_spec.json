@@ -1,0 +1,219 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "ch1_cau_tao_ba_pha_mong",
+  "name": "Chương 1: Cấu tạo ba pha của đất & Truyền tải trọng các loại móng",
+  "description": "Minh họa mẫu đất 3 pha (hạt khoáng rắn - nước lỗ rỗng - khí) cùng 4 loại móng điển hình: móng đơn, móng băng, móng bè BTCT và móng cọc ngàm tầng chịu lực.",
+  "book_id": "660861c1-dde5-4f00-8756-19fb118c7a57",
+  "chapter_ref": "Chương 1",
+  "section_ref": "Mục 1.1 – 1.3 — Đất nền & Các loại móng",
+  "learning_objectives": [
+    "Phân biệt 3 pha cấu tạo của đất nền: pha rắn, pha lỏng và pha khí.",
+    "So sánh cơ chế truyền tải trọng của móng nông (đơn, băng, bè) và móng sâu (móng cọc)."
+  ],
+  "units": "meters",
+  "coordinate_system": {
+    "up_axis": "Z",
+    "right_axis": "X",
+    "origin_note": "Z=0 là cao trình mặt đất tự nhiên."
+  },
+  "dimensions": {
+    "width_m": 18.0,
+    "depth_m": 14.0,
+    "height_m": 14.0
+  },
+  "objects": [
+    {
+      "id": "three_phase_col",
+      "name": "Cột thí nghiệm đất 3 pha",
+      "category": "structure",
+      "generator": "build_three_phase_column",
+      "visible_from_stage": 1
+    },
+    {
+      "id": "foundation_compare",
+      "name": "Tổ hợp 4 loại móng so sánh",
+      "category": "structure",
+      "generator": "generate_foundation",
+      "visible_from_stage": 1
+    }
+  ],
+  "materials": [
+    {
+      "id": "Mat_FootingConcrete",
+      "name": "Bê tông cốt thép móng",
+      "base_color": [
+        0.3,
+        0.32,
+        0.34,
+        1.0
+      ],
+      "roughness": 0.76,
+      "metallic": 0.02
+    }
+  ],
+  "equipment": [
+    {
+      "name": "Mô hình đối chứng địa kỹ thuật"
+    }
+  ],
+  "geology_layers": [
+    {
+      "id": "layer_1",
+      "name": "Lớp 1: Đất đắp / Sét dẻo mềm",
+      "top_z": 0.0,
+      "bottom_z": -2.4,
+      "soil_type": "clay_soft",
+      "color": [
+        0.58,
+        0.44,
+        0.3,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_2",
+      "name": "Lớp 2: Bùn sét hữu cơ yếu",
+      "top_z": -2.4,
+      "bottom_z": -6.8,
+      "soil_type": "mud_soft",
+      "color": [
+        0.38,
+        0.34,
+        0.29,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_3",
+      "name": "Lớp 3: Cát hạt trung bão hòa",
+      "top_z": -6.8,
+      "bottom_z": -9.8,
+      "soil_type": "sand",
+      "color": [
+        0.76,
+        0.65,
+        0.42,
+        1.0
+      ]
+    },
+    {
+      "id": "layer_4",
+      "name": "Lớp 4: Sét cứng / Đá chịu lực",
+      "top_z": -9.8,
+      "bottom_z": -13.2,
+      "soil_type": "bearing_rock",
+      "color": [
+        0.36,
+        0.39,
+        0.44,
+        1.0
+      ]
+    }
+  ],
+  "structural_elements": [
+    {
+      "name": "Móng đơn + Móng băng + Móng bè lộ thép + Móng cọc ngàm đá"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "cam_main",
+      "name": "Toàn cảnh 3 pha & 4 loại móng",
+      "location": [
+        1.5,
+        -22.5,
+        4.2
+      ],
+      "target": [
+        -0.4,
+        1.0,
+        -3.2
+      ],
+      "lens_mm": 22
+    }
+  ],
+  "lighting": {
+    "preset": "studio_daylight",
+    "sun_energy": 3.6,
+    "ambient_strength": 0.9
+  },
+  "stages": [
+    {
+      "step_index": 1,
+      "title": "Nhận diện đất 3 pha & Móng nông",
+      "purpose": "Quan sát 3 pha hạt rắn - nước - khí và vùng truyền ứng suất dưới móng đơn, băng, bè.",
+      "tasks": [
+        "Kiểm tra tỷ phần 3 pha đất",
+        "Quan sát ứng suất tiếp xúc dưới đáy móng nông"
+      ],
+      "equipment_used": [
+        "Trụ đất 3 pha"
+      ],
+      "qc_checks": [
+        "Độ rỗng e",
+        "Độ bão hòa Sr"
+      ],
+      "technical_notes": "Móng nông đặt trong tầng đất tốt phía trên.",
+      "source_ref": "Chương 1",
+      "frame_start": 1,
+      "frame_end": 18
+    },
+    {
+      "step_index": 2,
+      "title": "Truyền tải trọng sâu qua Đài cọc ngàm tầng chịu lực",
+      "purpose": "Hiểu ma sát thành và sức kháng mũi cọc xuyên qua bùn sét yếu xuống lớp cát/đá chịu lực.",
+      "tasks": [
+        "Theo dõi mũi tên truyền lực dọc thân cọc",
+        "Đánh giá sức kháng mũi ở tầng sâu"
+      ],
+      "equipment_used": [
+        "Đài cọc 4 cọc"
+      ],
+      "qc_checks": [
+        "Độ sâu ngàm tầng chịu lực"
+      ],
+      "technical_notes": "Tải trọng lớn hoặc nền đất mặt quá yếu phải chuyển sang móng sâu.",
+      "source_ref": "Chương 1",
+      "frame_start": 19,
+      "frame_end": 36
+    }
+  ],
+  "animations": [
+    {
+      "target": "three_phase_col",
+      "type": "turntable"
+    }
+  ],
+  "labels": [
+    {
+      "id": "lbl_3p",
+      "text": "Mẫu đất 3 pha (Rắn - Nước - Khí)",
+      "anchor_position": [
+        -7.0,
+        1.0,
+        2.5
+      ]
+    }
+  ],
+  "annotations": [],
+  "principle_description": "Mô phỏng cấu trúc 3 pha đất nền và cơ chế phân bố tải trọng công trình xuống nền tự nhiên qua móng nông và móng cọc.",
+  "input_parameters": {
+    "void_ratio": 0.85,
+    "pile_length_m": 9.4
+  },
+  "simulation_level": 1,
+  "simplification_note": "Cấp 1 — Mô hình trực quan sư phạm Chương 1, phục vụ giảng dạy nguyên lý truyền tải trọng.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 1"
+  },
+  "review_status": "approved",
+  "output_formats": [
+    "blend",
+    "glb",
+    "png_frames",
+    "mp4",
+    "webp_preview",
+    "webp_thumb"
+  ]
+}

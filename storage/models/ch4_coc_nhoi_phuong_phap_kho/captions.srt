@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,500
+Giai đoạn 1: Hình 4.19a: Khoan tạo lỗ khô hoặc Hạ ống vách suốt chiều sâu (Full Casing) — Giữ thành lỗ bằng tự ổn định đất dính hoặc vách thép kín ngăn nước hoàn toàn
+
+2
+00:00:02,500 --> 00:00:05,000
+Giai đoạn 2: Hình 4.19b: Hạ lồng cốt thép vào hố khoan sạch — Đặt lồng thép đạt đúng tâm và cao độ không chạm vách đất hay bị kẹt bùn
+
+3
+00:00:05,000 --> 00:00:07,500
+Giai đoạn 3: Hình 4.19c: Đổ bê tông cọc qua ống dẫn hướng đáy & Rút dần ống vách — Đảm bảo bê tông đặc chắc không phân tầng khi rơi
+
+4
+00:00:07,500 --> 00:00:10,000
+Giai đoạn 4: Hình 4.19d: Hoàn thiện đầu cọc sau khi rút hết ống vách — Cọc BTCT đặc chắc ngàm vững vào tầng đất chịu lực

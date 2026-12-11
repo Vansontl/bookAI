@@ -1,0 +1,16 @@
+{
+  "name": "TLU SmartBook Studio",
+  "short_name": "SmartBook 3D",
+  "description": "Nền tảng Giáo trình Số Tương tác, Mô phỏng 3D và Trí tuệ Nhân tạo – Trường Đại học Thủy lợi",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0B4F8A",
+  "icons": [
+    {
+      "src": "/tlu_logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

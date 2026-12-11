@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,500
+Giai đoạn 1: Trải đệm cát, cắm bấc thấm PVD & đặt ống thu ngang đục lỗ — Tạo mạng đường dẫn thu nước liên thông giữa bấc đứng và các tuyến ống lọc nằm ngang
+
+2
+00:00:02,500 --> 00:00:05,000
+Giai đoạn 2: Đào rãnh khóa biên ngập bùn & phủ vải địa đệm + màng kín khí HDPE/PVC — Cách ly hoàn toàn bãi xử lý với áp suất khí quyển và rò rỉ nước ngầm ngang
+
+3
+00:00:05,000 --> 00:00:07,500
+Giai đoạn 3: Khởi động trạm bơm chân không tạo áp suất âm 70–85 kPa — Giảm áp lực nước lỗ rỗng âm nhanh chóng làm tăng ứng suất hiệu quả đẳng hướng
+
+4
+00:00:07,500 --> 00:00:10,000
+Giai đoạn 4: Quan trắc độ cố kết & kết hợp đắp thêm đất nhẹ nếu cần — Đạt độ lún cố kết mục tiêu U ≥ 85–90% trước khi cắt bơm

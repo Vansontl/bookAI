@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,500
+Giai đoạn 1: Chuẩn bị mặt bằng & kiểm tra độ ẩm đất (Wopt) — Loại bỏ hữu cơ, bùn nhão và điều chỉnh độ ẩm đất đạt lân cận Wopt
+
+2
+00:00:02,500 --> 00:00:05,000
+Giai đoạn 2: Rải đất thành lớp mỏng 20–30 cm & đầm sơ bộ — Đảm bảo chiều sâu tác dụng của lu truyền xuống hết chiều dày lớp đất
+
+3
+00:00:05,000 --> 00:00:07,500
+Giai đoạn 3: Đầm rung chính thức theo dải chồng mép — Sắp xếp chặt hạt đất đẩy bớt khí rỗng tăng dung trọng khô γd
+
+4
+00:00:07,500 --> 00:00:10,000
+Giai đoạn 4: Nghiệm thu độ chặt hiện trường K = γd / γdmax — Xác nhận tầng đất đạt độ chặt K thiết kế trước khi rải lớp tiếp theo

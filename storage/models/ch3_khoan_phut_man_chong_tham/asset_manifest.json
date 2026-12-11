@@ -1,0 +1,14 @@
+{
+  "scene_id": "ch3_khoan_phut_man_chong_tham",
+  "profile": "draft",
+  "rendered_at": "2026-12-10T21:09:59+0700",
+  "frame_count": 18,
+  "blend_path": "storage\\models\\ch3_khoan_phut_man_chong_tham\\scene.blend",
+  "glb_url": "/storage/models/ch3_khoan_phut_man_chong_tham/model.glb",
+  "video_url": "/storage/videos/ch3_khoan_phut_man_chong_tham.mp4",
+  "preview_url": "/storage/models/ch3_khoan_phut_man_chong_tham/preview.webp",
+  "thumbnail_url": "/storage/models/ch3_khoan_phut_man_chong_tham/thumbnail.webp",
+  "captions_vtt_url": "/storage/videos/ch3_khoan_phut_man_chong_tham.vtt",
+  "captions_srt": "storage\\models\\ch3_khoan_phut_man_chong_tham\\captions.srt",
+  "narration_txt": "storage\\models\\ch3_khoan_phut_man_chong_tham\\narration.txt"
+}

@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch4_ep_coc_tinh",
+  "simulation_level": 2,
+  "simplification_note": "Hiển thị rõ phân bố tải trọng phản lực khối đối trọng bê tông/gang qua dầm phụ–dầm chính truyền sang 2 xy-lanh ép cọc.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 4, Mục 4.1.4 (PDF tr. 168–182)"
+  },
+  "review_status": "pending_review"
+}

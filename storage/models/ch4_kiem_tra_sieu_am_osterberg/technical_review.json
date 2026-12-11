@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch4_kiem_tra_sieu_am_osterberg",
+  "simulation_level": 1,
+  "simplification_note": "Sơ đồ thiết bị và đường truyền sóng/tải mang tính trực quan nguyên lý để phân biệt thí nghiệm toàn vẹn thân cọc (PIT, Siêu âm) với thí nghiệm sức chịu tải (Nén tĩnh, PDA, O-cell).",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 4, Mục 4.2.7.3 (PDF tr. 202–207)"
+  },
+  "review_status": "pending_review"
+}

@@ -1,0 +1,10 @@
+{
+  "scene_id": "ch5_cu_larsen_giang_chong",
+  "simulation_level": 1,
+  "simplification_note": "Minh họa trực quan từng bước đào đất đi kèm lắp đặt giằng chống theo quy tắc: không bao giờ đào vượt quá cao độ chống trước khi lắp xong hệ chống tầng trên.",
+  "source_info": {
+    "textbook": "Giáo trình Công nghệ xử lý nền móng (TLU)",
+    "pages_or_sections": "Chương 5, Mục 5.2.2, 5.2.3.1 & 5.3 (PDF tr. 220–245)"
+  },
+  "review_status": "pending_review"
+}
