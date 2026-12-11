@@ -42,10 +42,10 @@ def get_stream_session(session_id: str) -> StreamSession | None:
         return _SESSIONS.get(session_id)
 
 
-def cancel_stream_session(session_id: str, reason: str = "interrupted_by_user") -> bool:
+def cancel_stream_session(session_id: str, reason: str = "interrupted_by_user", *, owner_user_id: str | None = None) -> bool:
     with _LOCK:
         sess = _SESSIONS.get(session_id)
-        if sess:
+        if sess and (owner_user_id is None or sess.user_id == owner_user_id):
             sess.cancel(reason)
             return True
         return False

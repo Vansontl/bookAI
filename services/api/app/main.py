@@ -32,7 +32,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title="TLU SmartBook Studio API",
     description="Intelligent Interactive Textbook and Virtual Learning Platform API",
-    version="2.0.0",
+    version="3.2.0",
     lifespan=lifespan,
 )
 
@@ -55,7 +55,11 @@ async def storage_access_guard_middleware(request: Request, call_next):
             return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
         finally:
             db.close()
-    return await call_next(request)
+    response = await call_next(request)
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    if request.url.path.startswith("/storage/") or request.url.path.startswith("/api/v1/"):
+        response.headers["Cache-Control"] = "private, no-store"
+    return response
 
 
 for guarded_sub in ["models", "videos", "assets", "figure_models", "avatars", "avatar_cache", "previews"]:
@@ -109,7 +113,7 @@ init_db()
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "service": "TLU SmartBook Studio API", "version": "2.0.0"}
+    return {"status": "ok", "service": "TLU SmartBook Studio API", "version": "3.2.0"}
 
 
 # Optional production Single Page App serving when `apps/web/dist` is built

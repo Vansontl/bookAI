@@ -8,6 +8,8 @@ import json
 import os
 import re
 import threading
+import shutil
+import tempfile
 import time
 import wave
 from pathlib import Path
@@ -381,7 +383,16 @@ def synthesize_avatar_speech(
         out_mp3, mp3_meta = loop.run_until_complete(synthesize_cached_audio(spoken_text, "female", mp3_path, mp3_meta_path))
     finally:
         loop.close()
-    rel = out_mp3.relative_to(settings.storage_path).as_posix()
+    # Serve fallback audio through the same file-scoped ticket route, not forbidden /storage/audio.
+    edge_path = cache_dir / f"{key}-edge.mp3"
+    if not edge_path.is_file():
+        with tempfile.NamedTemporaryFile(dir=cache_dir, suffix=".tmp", delete=False) as temp:
+            temp_path = Path(temp.name)
+        try:
+            shutil.copyfile(out_mp3, temp_path)
+            os.replace(temp_path, edge_path)
+        finally:
+            temp_path.unlink(missing_ok=True)
     return {
         "backend": "edge_tts",
         "voice_id": VOICE_PROFILES["female"]["id"],
@@ -394,8 +405,8 @@ def synthesize_avatar_speech(
         "rms_envelope": [],
         "chunks": mp3_meta.get("chunks") or [],
         "sync": "audio_energy",
-        "wav_path": str(out_mp3),
-        "audio_url": f"/storage/{rel}",
+        "wav_path": str(edge_path),
+        "audio_url": f"/api/v1/avatar/tts/{edge_path.name}",
         "synth_ms": round((time.perf_counter() - t0) * 1000, 1),
         "cached": False,
     }

@@ -74,7 +74,7 @@ const STATE_TO_VIDEO: Record<AvatarStateName, string> = {
 
 function withToken(url?: string | null, token?: string | null): string | null {
   if (!url) return null;
-  if (!token || url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:") || url.startsWith("blob:") || url.includes("access_token=")) {
+  if (!token || url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:") || url.startsWith("blob:") || url.includes("access_token=") || url.includes("ticket=")) {
     return url;
   }
   if (!url.startsWith("/storage/") && !url.startsWith("/api/v1/")) return url;

@@ -207,8 +207,10 @@ def authorize_storage_request(request: Request, db: Session) -> None:
         if row.book_id:
             bk = db.query(Book).filter((Book.id == row.book_id) | (Book.slug == row.book_id)).first()
             if bk:
-                ensure_book_access(row.access_scope or bk.access_scope, ctx, db=db, book_obj=bk)
+                ensure_book_access(bk.access_scope, ctx, db=db, book_obj=bk)
+                ensure_book_access(row.access_scope or "authenticated", ctx, db=db, book_obj=bk)
                 return
+            raise HTTPException(status_code=403, detail="Giáo trình của video không còn tồn tại.")
         if (row.access_scope or "authenticated") != "public" and not user:
             raise HTTPException(status_code=401, detail="Yêu cầu đăng nhập.")
         return

@@ -12,7 +12,7 @@ export function setAuthToken(token: string | null): void {
 export function withMediaToken(url?: string | null): string {
   if (!url) return "";
   const tok = getAuthToken();
-  if (!tok || url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:") || url.startsWith("blob:") || url.includes("access_token=")) {
+  if (!tok || url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:") || url.startsWith("blob:") || url.includes("access_token=") || url.includes("ticket=")) {
     return url;
   }
   if (!url.startsWith("/storage/") && !url.startsWith("/api/v1/")) {

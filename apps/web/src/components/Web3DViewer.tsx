@@ -1,7 +1,7 @@
 import React, { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, useGLTF } from "@react-three/drei";
+import { Html, OrbitControls, useGLTF } from "@react-three/drei";
 import {
   Camera,
   Eye,
@@ -212,7 +212,7 @@ const GLBModelNode: React.FC<GLBModelProps> = ({
 
 const GeotechSceneRouter: React.FC<GeotechSceneProps> = (props) => {
   const SceneComp = resolveSimulationSceneComponent(props.slug);
-  return <SceneComp {...props} />;
+  return SceneComp ? <SceneComp {...props} /> : <Html center><div className="w-64 rounded-lg bg-white p-3 text-center text-sm text-slate-800 shadow">Chưa có mô hình tương tác cho học liệu này. Vui lòng chọn video hoặc mô hình Blender nếu có.</div></Html>;
 };
 
 const Engineering2DCrossSection: React.FC<{ simulation: SimulationItem; stageIdx: number; beforeMode: boolean }> = ({
@@ -376,7 +376,7 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
   const [webglOk] = useState(() => hasWebGLSupport());
   const [mode2D, setMode2D] = useState(!webglOk);
   const [highQuality, setHighQuality] = useState(true);
-  const [useGlbMode, setUseGlbMode] = useState(false);
+  const [useGlbMode, setUseGlbMode] = useState(() => !resolveSimulationSceneComponent(simulation.slug) && Boolean(simulation.glb_url));
   const [glbClips, setGlbClips] = useState<string[]>([]);
   const [activeClipName, setActiveClipName] = useState("");
 
@@ -413,7 +413,9 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
     setStageIdx(1);
     setIsPlaying(true);
     setBeforeMode(false);
-    setUseGlbMode(false);
+    setUseGlbMode(!resolveSimulationSceneComponent(simulation.slug) && Boolean(simulation.glb_url));
+    setGlbClips([]);
+    setActiveClipName("");
     setSelectedPart(null);
     setPreset("overview");
     setClipX(8);
@@ -558,7 +560,7 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
             <CameraRig preset={preset} slug={simulation.slug} controlsRef={controlsRef} />
 
             {useGlbMode && simulation.glb_url ? (
-              <GlbErrorBoundary
+              <GlbErrorBoundary key={simulation.slug + ":" + simulation.glb_url}
                 fallback={
                   <GeotechSceneRouter
                     slug={simulation.slug}

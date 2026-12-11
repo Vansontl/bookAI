@@ -9,7 +9,7 @@ from typing import Any
 import jwt
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from ..auth import (
@@ -17,8 +17,11 @@ from ..auth import (
     ensure_book_access,
     get_current_user_required,
     get_user_roles,
+    has_system_admin_scope,
+    has_scoped_book_role,
     require_roles,
 )
+from ..audio_tickets import verify_audio_ticket, valid_audio_filename
 from ..config import settings
 from ..database import get_db
 from ..models import Avatar, AvatarMediaCache, AvatarStateAsset, AvatarVersion, Book, User
@@ -52,7 +55,7 @@ def _resolve_user_for_media(access_token: str | None, user: User | None, db: Ses
         try:
             payload = jwt.decode(access_token, settings.jwt_secret_key, algorithms=[settings.jwt_algorithm])
             if payload and payload.get("sub"):
-                return db.query(User).filter(User.id == str(payload["sub"])).first()
+                return db.query(User).filter(User.id == str(payload["sub"]), User.is_active.is_(True)).first()
         except jwt.PyJWTError:
             return None
     return None
@@ -120,13 +123,13 @@ def get_pronunciation_dictionary():
 
 
 class AvatarSpeakRequest(BaseModel):
-    text: str
+    text: str = Field(min_length=1, max_length=12000)
     mode: str = "viseme"
     avatar_id: str = DEFAULT_AVATAR_CODE
     book_id: str | None = None
     book_version_id: str | None = None
     content_id: str | None = None
-    rate: float = 1.0
+    rate: float = Field(default=1.0, ge=0.70, le=1.30)
     printed_page: int | None = None
     prefer_edge: bool = False
     is_shared: bool = False
@@ -142,6 +145,7 @@ def speak_with_avatar(
     if not body.text.strip():
         raise HTTPException(status_code=400, detail="Nội dung văn bản cần đọc không được để trống.")
     access_scope = "authenticated"
+    book = None
     if body.book_id:
         book = db.query(Book).filter((Book.id == body.book_id) | (Book.slug == body.book_id)).first()
         if not book:
@@ -149,14 +153,14 @@ def speak_with_avatar(
         ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
         access_scope = book.access_scope or "authenticated"
 
-    allow_shared = body.is_shared and any(r in ("system_admin", *EDITOR_ROLES) for r in roles)
+    allow_shared = body.is_shared and (has_system_admin_scope(db, user, book) or (book is not None and has_scoped_book_role(db, user, roles, book)))
     ensure_default_avatar_seeded(db)
     res = generate_avatar_speech_response(
         db,
         original_text=body.text,
         mode=body.mode,
         avatar_id=body.avatar_id,
-        book_id=body.book_id,
+        book_id=book.id if book is not None else None,
         book_version_id=body.book_version_id,
         content_id=body.content_id,
         access_scope=access_scope,
@@ -170,11 +174,11 @@ def speak_with_avatar(
 
 
 class AvatarStreamRequest(BaseModel):
-    text: str
+    text: str = Field(min_length=1, max_length=12000)
     avatar_id: str = DEFAULT_AVATAR_CODE
     book_id: str | None = None
     use_musetalk_chunks: bool = True
-    rate: float = 1.0
+    rate: float = Field(default=1.0, ge=0.70, le=1.30)
 
 
 @router.post("/stream")
@@ -184,6 +188,7 @@ def stream_avatar_qa(
     db: Session = Depends(get_db),
 ):
     user, _ = ctx
+    book = None
     if body.book_id:
         book = db.query(Book).filter((Book.id == body.book_id) | (Book.slug == body.book_id)).first()
         if not book:
@@ -195,6 +200,8 @@ def stream_avatar_qa(
     segments = generate_streaming_segments(
         db,
         session=sess,
+        book_id=book.id if book is not None else None,
+        access_scope=book.access_scope if book is not None else "authenticated",
         original_text=body.text,
         avatar_id=body.avatar_id,
         use_musetalk_chunks=body.use_musetalk_chunks,
@@ -210,28 +217,37 @@ def stream_avatar_qa(
 @router.post("/stream/{session_id}/cancel")
 def cancel_avatar_stream(
     session_id: str,
-    _ctx: tuple[User, list[str]] = Depends(get_current_user_required),
+    ctx: tuple[User, list[str]] = Depends(get_current_user_required),
 ):
-    cancelled = cancel_stream_session(session_id)
+    cancelled = cancel_stream_session(session_id, owner_user_id=ctx[0].id)
     return {"session_id": session_id, "cancelled": cancelled}
 
 
 @router.get("/tts/{filename}")
 def serve_tts_audio(
     filename: str,
-    access_token: str | None = Query(default=None),
+    ticket: str = Query(default=""),
     db: Session = Depends(get_db),
 ):
-    # Strictly lock filename inside _avatar_tts to prevent path traversal
-    safe_name = Path(filename).name
-    if safe_name != filename or not (safe_name.endswith(".wav") or safe_name.endswith(".mp3")):
+    if not valid_audio_filename(filename):
         raise HTTPException(status_code=400, detail="Tên tệp âm thanh không hợp lệ.")
-    target = settings.storage_path / "audio" / "_avatar_tts" / safe_name
-    if not target.is_file():
+    grant = verify_audio_ticket(settings.jwt_secret_key, filename, ticket)
+    if not grant:
+        raise HTTPException(status_code=401, detail="Liên kết âm thanh hết hạn hoặc không hợp lệ. Vui lòng phát lại.")
+    user = db.query(User).filter(User.id == grant["u"], User.is_active.is_(True)).first()
+    if not user:
+        raise HTTPException(status_code=401, detail="Tài khoản không hợp lệ.")
+    if grant.get("b"):
+        book = db.query(Book).filter(Book.id == grant["b"]).first()
+        if not book:
+            raise HTTPException(status_code=403, detail="Không còn quyền truy cập giáo trình.")
+        ensure_book_access(book.access_scope, (user, get_user_roles(db, user.id)), db=db, book_obj=book)
+    root = (settings.storage_path / "audio" / "_avatar_tts").resolve()
+    target = (root / filename).resolve()
+    if not target.is_relative_to(root) or not target.is_file():
         raise HTTPException(status_code=404, detail="Không tìm thấy tệp âm thanh.")
-    _ = access_token
-    media_type = "audio/wav" if safe_name.endswith(".wav") else "audio/mpeg"
-    return FileResponse(str(target), media_type=media_type)
+    media_type = "audio/wav" if filename.endswith(".wav") else "audio/mpeg"
+    return FileResponse(str(target), media_type=media_type, headers={"Cache-Control": "private, no-store", "Referrer-Policy": "no-referrer"})
 
 
 @router.get("/cache/summary")
@@ -252,7 +268,7 @@ def remove_avatar_cache_entry(
     row = db.query(AvatarMediaCache).filter(AvatarMediaCache.id == entry_id).first()
     if not row:
         raise HTTPException(status_code=404, detail="Không tìm thấy mục cache.")
-    is_admin = "system_admin" in roles or any(r in EDITOR_ROLES for r in roles)
+    is_admin = has_system_admin_scope(db, user)
     if not is_admin and row.owner_user_id != user.id:
         raise HTTPException(status_code=403, detail="Không có quyền xóa cache của người dùng khác.")
     delete_cache_entry(db, entry_id)
@@ -269,15 +285,17 @@ def _authorized_cache_row(entry_id: str, access_token: str | None, db: Session) 
             raise HTTPException(status_code=401, detail="Cần đăng nhập để mở nội dung hỏi đáp cá nhân.")
         if req_user.id != row.owner_user_id:
             role_names = get_user_roles(db, req_user.id)
-            if "system_admin" not in role_names:
+            if not has_system_admin_scope(db, req_user):
                 raise HTTPException(status_code=403, detail="Nội dung cache thuộc phiên hỏi đáp riêng tư khác.")
-    elif row.book_id and row.access_scope != "public":
-        if not req_user:
-            raise HTTPException(status_code=401, detail="Cần đăng nhập để phát video bài giảng.")
-        role_names = get_user_roles(db, req_user.id)
+    if row.book_id:
         bk = db.query(Book).filter((Book.id == row.book_id) | (Book.slug == row.book_id)).first()
-        if bk:
-            ensure_book_access(bk.access_scope, (req_user, role_names), db=db, book_obj=bk)
+        if not bk:
+            raise HTTPException(status_code=403, detail="Giáo trình của video không còn tồn tại.")
+        actor = (req_user, get_user_roles(db, req_user.id) if req_user else [])
+        ensure_book_access(bk.access_scope, actor, db=db, book_obj=bk)
+        ensure_book_access(row.access_scope or "authenticated", actor, db=db, book_obj=bk)
+    elif (row.access_scope or "authenticated") != "public" and not req_user:
+        raise HTTPException(status_code=401, detail="Cần đăng nhập để phát video bài giảng.")
     return row
 
 

@@ -94,6 +94,8 @@ def test_avatar_viseme_speak_stream_cancel_and_rbac():
     assert len(payload["viseme_timeline"]) > 5
     assert payload["audio_url"].startswith("/api/v1/avatar/tts/")
 
+    assert "ticket=" in payload["audio_url"]
+    assert client.get(payload["audio_url"].split("?")[0]).status_code == 401
     r_wav = client.get(payload["audio_url"])
     assert r_wav.status_code == 200
     assert r_wav.headers["content-type"].startswith("audio/wav")
