@@ -14,6 +14,8 @@ export function useAvatarTutor(initialPlacement: AvatarPlacement = "sidebar") {
 
   const [state, setState] = useState<AvatarStateName>("idle");
   const [placement, setPlacement] = useState<AvatarPlacement>(initialPlacement);
+  const placementRef = useRef(placement);
+  placementRef.current = placement;
   const [subtitle, setSubtitle] = useState<string>("");
   const [prerenderedUrl, setPrerenderedUrl] = useState<string | null>(null);
   const activeStreamIdRef = useRef<string | null>(null);
@@ -82,7 +84,7 @@ export function useAvatarTutor(initialPlacement: AvatarPlacement = "sidebar") {
           signal: request.signal,
           body: JSON.stringify({
             text,
-            mode: opts?.mode || "viseme",
+            mode: ["audio_only", "hidden", "collapsed"].includes(placementRef.current) ? "viseme" : (opts?.mode || "viseme"),
             book_id: opts?.bookId,
             rate: opts?.rate || 1.0,
           }),
@@ -90,7 +92,8 @@ export function useAvatarTutor(initialPlacement: AvatarPlacement = "sidebar") {
         if (request.signal.aborted || generation !== generationRef.current) return null;
         opts?.onReady?.(res);
         setSubtitle(res.spoken_text);
-        const completed = await ctrl.playPayload(res, getAuthToken(), opts?.speakingState || "speaking");
+        const playable = ["audio_only", "hidden", "collapsed"].includes(placementRef.current) && res.mode === "prerender" ? { ...res, mode: "viseme_bank" as const, video_url: null } : res;
+        const completed = await ctrl.playPayload(playable, getAuthToken(), opts?.speakingState || "speaking");
         return completed && generation === generationRef.current ? res : null;
       } catch (err) {
         if (request.signal.aborted || generation !== generationRef.current) return null;
@@ -130,9 +133,15 @@ export function useAvatarTutor(initialPlacement: AvatarPlacement = "sidebar") {
     [reattach]
   );
 
-  const handlePrerenderEnded = useCallback(() => {
-    controllerRef.current?.completePrerender();
+  const handlePrerenderEnded = useCallback((ok = true) => {
+    controllerRef.current?.completePrerender(ok);
   }, []);
+
+  useEffect(() => {
+    if (prerenderedUrl && ["audio_only", "hidden", "collapsed"].includes(placement)) {
+      controllerRef.current?.completePrerender(false);
+    }
+  }, [placement, prerenderedUrl]);
 
   return {
     controller: controllerRef.current!,

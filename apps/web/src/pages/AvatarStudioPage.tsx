@@ -53,6 +53,7 @@ export const AvatarStudioPage: React.FC = () => {
     setTesting(true);
     try {
       const res = await tutor.speakText(testText, { mode: testMode, speakingState: "explaining" });
+      if (!res) return;
       setLastResult(res);
       await loadAll();
       showToast(`Đã tạo thử nghiệm (${res.mode}) thành công!`);

@@ -120,6 +120,11 @@ export const SmartClassroomPlayer: React.FC<SmartClassroomPlayerProps> = ({
       return;
     }
 
+    if (user && idx === segments.length - 1) {
+      apiFetch(`/classroom/sessions/${activeLesson.id}/progress`, {
+        method: "POST", body: JSON.stringify({ current_segment_index: idx, current_time_sec: seg.end_sec || seg.start_sec || 0, status: "completed" }),
+      }).catch(() => undefined);
+    }
     setIsPlayingLesson(false);
   };
 

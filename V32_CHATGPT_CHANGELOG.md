@@ -14,3 +14,6 @@ Source review and patch-anchor validation only at this commit. Full Python/Node/
 
 ## Playback reliability follow-up
 Abort stale frontend requests, resolve stopped playback promises, await prerender completion, initialize reading cues before playback, prevent auto-turn after interruption and avoid unrelated simulation selection in Smart Classroom. Unknown 2D diagrams show an explicit unavailable state. Correct README setup commands. Full browser verification remains pending.
+
+## Isolated test evidence
+ChatGPT executed two Python regression tests against copied source of `audio_tickets.py` and the session create/cancel functions from `streaming_manager.py`: **2 passed in 0.06 s**. This does not validate integrated API or browser behavior. Added guard for cancelled Avatar Studio requests, media error completion and hidden avatar fallback; completion progress is written after successful narration, not before it.
