@@ -126,7 +126,10 @@ class Book(Base):
     learning_objectives_json: Mapped[list[str]] = mapped_column(JSON, default=list)
     cover_image_url: Mapped[str | None] = mapped_column(String(512))
     cover_is_official: Mapped[bool] = mapped_column(Boolean, default=False)
-    access_scope: Mapped[str] = mapped_column(String(32), default="public")  # public | authenticated | course
+    access_scope: Mapped[str] = mapped_column(String(32), default="public")  # public | authenticated | course | restricted
+    organization_id: Mapped[str | None] = mapped_column(ForeignKey("organizations.id", ondelete="SET NULL"))
+    academic_unit_id: Mapped[str | None] = mapped_column(ForeignKey("academic_units.id", ondelete="SET NULL"))
+    department_id: Mapped[str | None] = mapped_column(ForeignKey("departments.id", ondelete="SET NULL"))
     license_type: Mapped[str] = mapped_column(String(64), default="institutional_education")
     status: Mapped[str] = mapped_column(String(32), default="draft")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
@@ -296,6 +299,7 @@ class Resource(Base):
     ai_label: Mapped[str | None] = mapped_column(String(128))
     license_info: Mapped[str] = mapped_column(String(255), default="Trường Đại học Thủy lợi - Học liệu nội bộ")
     status: Mapped[str] = mapped_column(String(32), default="pending_review")
+    expert_verified: Mapped[bool] = mapped_column(Boolean, default=False)
     created_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     reviewed_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
@@ -331,6 +335,7 @@ class Hotspot(Base):
     explanation: Mapped[str | None] = mapped_column(Text)
     source_ref: Mapped[str | None] = mapped_column(String(255))
     status: Mapped[str] = mapped_column(String(32), default="pending_review")
+    expert_verified: Mapped[bool] = mapped_column(Boolean, default=False)
     created_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     reviewed_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
@@ -432,6 +437,7 @@ class Simulation(Base):
     simplification_note: Mapped[str | None] = mapped_column(Text)
     source_ref: Mapped[str | None] = mapped_column(String(255))
     status: Mapped[str] = mapped_column(String(32), default="pending_review")
+    expert_verified: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
 # --- 5. Review Questions, Case Studies, Practice & Personal Learning ---
@@ -647,3 +653,329 @@ class SystemSetting(Base):
     value_json: Mapped[Any] = mapped_column(JSON, nullable=False)
     updated_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+# --- 7. V3.0 AI Avatar, TTS, Lipsync Cache, Smart Classroom & GPU Scheduler ---
+
+class Avatar(Base):
+    __tablename__ = "avatars"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    slug: Mapped[str] = mapped_column(String(128), unique=True, nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(255), nullable=False)
+    role_title: Mapped[str] = mapped_column(String(255), default="Trợ giảng AI Sinh viên TLU")
+    origin_type: Mapped[str] = mapped_column(String(64), default="google_flow_reused")
+    source_project: Mapped[str | None] = mapped_column(String(255))
+    identity_hash: Mapped[str | None] = mapped_column(String(128))
+    preview_image_url: Mapped[str | None] = mapped_column(String(512))
+    default_voice_id: Mapped[str | None] = mapped_column(String(64))
+    is_default: Mapped[bool] = mapped_column(Boolean, default=False)
+    status: Mapped[str] = mapped_column(String(32), default="active")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class AvatarVersion(Base):
+    __tablename__ = "avatar_versions"
+    __table_args__ = (UniqueConstraint("avatar_id", "version_tag"),)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    avatar_id: Mapped[str] = mapped_column(ForeignKey("avatars.id", ondelete="CASCADE"), index=True)
+    version_tag: Mapped[str] = mapped_column(String(64), nullable=False)
+    musetalk_avatar_id: Mapped[str | None] = mapped_column(String(128))
+    resolution: Mapped[str] = mapped_column(String(32), default="1280x720")
+    fps: Mapped[int] = mapped_column(Integer, default=25)
+    notes: Mapped[str | None] = mapped_column(Text)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class AvatarStateAsset(Base):
+    __tablename__ = "avatar_state_assets"
+    __table_args__ = (UniqueConstraint("avatar_version_id", "state_name"),)
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    avatar_version_id: Mapped[str] = mapped_column(ForeignKey("avatar_versions.id", ondelete="CASCADE"), index=True)
+    state_name: Mapped[str] = mapped_column(String(64), nullable=False)
+    video_url: Mapped[str] = mapped_column(String(512), nullable=False)
+    loop: Mapped[bool] = mapped_column(Boolean, default=True)
+    has_original_audio: Mapped[bool] = mapped_column(Boolean, default=False)
+    mute_original_audio: Mapped[bool] = mapped_column(Boolean, default=True)
+    duration_sec: Mapped[float] = mapped_column(Float, default=8.0)
+    sha256: Mapped[str | None] = mapped_column(String(128))
+    metadata_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+
+
+class AvatarProfile(Base):
+    __tablename__ = "avatar_profiles"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    avatar_version_id: Mapped[str] = mapped_column(ForeignKey("avatar_versions.id", ondelete="CASCADE"))
+    name: Mapped[str] = mapped_column(String(128), nullable=False)
+    placement: Mapped[str] = mapped_column(String(32), default="sidebar")  # sidebar | floating_pip | collapsed | fullscreen | audio_only | hidden
+    width_px: Mapped[int] = mapped_column(Integer, default=300)
+    height_px: Mapped[int] = mapped_column(Integer, default=240)
+    config_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+
+
+class AvatarPreparationCache(Base):
+    __tablename__ = "avatar_preparation_cache"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    avatar_version_id: Mapped[str] = mapped_column(ForeignKey("avatar_versions.id", ondelete="CASCADE"), unique=True)
+    runtime_avatar_id: Mapped[str] = mapped_column(String(128), nullable=False)
+    prepared: Mapped[bool] = mapped_column(Boolean, default=False)
+    cache_dir: Mapped[str | None] = mapped_column(String(512))
+    landmarks_count: Mapped[int] = mapped_column(Integer, default=0)
+    viseme_bank_ready: Mapped[bool] = mapped_column(Boolean, default=False)
+    metadata_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class VoiceProfile(Base):
+    __tablename__ = "voice_profiles"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    code: Mapped[str] = mapped_column(String(64), unique=True, nullable=False)
+    provider: Mapped[str] = mapped_column(String(64), nullable=False)  # edge_tts | piper | browser_fallback
+    language: Mapped[str] = mapped_column(String(16), default="vi-VN")
+    gender: Mapped[str] = mapped_column(String(16), default="female")
+    display_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    model_path: Mapped[str | None] = mapped_column(String(512))
+    sample_rate: Mapped[int] = mapped_column(Integer, default=24000)
+    is_default: Mapped[bool] = mapped_column(Boolean, default=False)
+    is_offline_capable: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+class NarrationScript(Base):
+    __tablename__ = "narration_scripts"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    book_id: Mapped[str] = mapped_column(ForeignKey("books.id", ondelete="CASCADE"), index=True)
+    book_version_id: Mapped[str] = mapped_column(ForeignKey("book_versions.id", ondelete="CASCADE"), index=True)
+    chapter_id: Mapped[str | None] = mapped_column(ForeignKey("chapters.id", ondelete="SET NULL"))
+    page_number: Mapped[int | None] = mapped_column(Integer)
+    script_type: Mapped[str] = mapped_column(String(32), default="verbatim")  # verbatim | explained | lesson
+    source_hash: Mapped[str | None] = mapped_column(String(128))
+    review_status: Mapped[str] = mapped_column(String(32), default="pending_review")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class NarrationSegment(Base):
+    __tablename__ = "narration_segments"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    script_id: Mapped[str] = mapped_column(ForeignKey("narration_scripts.id", ondelete="CASCADE"), index=True)
+    segment_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    original_text: Mapped[str] = mapped_column(Text, nullable=False)
+    spoken_text: Mapped[str] = mapped_column(Text, nullable=False)
+    start_sec: Mapped[float] = mapped_column(Float, default=0.0)
+    end_sec: Mapped[float] = mapped_column(Float, default=0.0)
+    page_anchor: Mapped[str | None] = mapped_column(String(128))
+    target_action_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+
+
+class AvatarRenderJob(Base):
+    __tablename__ = "avatar_render_jobs"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    avatar_version_id: Mapped[str | None] = mapped_column(ForeignKey("avatar_versions.id", ondelete="SET NULL"))
+    voice_profile_id: Mapped[str | None] = mapped_column(ForeignKey("voice_profiles.id", ondelete="SET NULL"))
+    mode: Mapped[str] = mapped_column(String(32), default="ondemand")  # prerender | ondemand | stream | composited
+    status: Mapped[str] = mapped_column(String(32), default="queued", index=True)
+    text_hash: Mapped[str | None] = mapped_column(String(128), index=True)
+    input_text: Mapped[str] = mapped_column(Text, nullable=False)
+    priority: Mapped[int] = mapped_column(Integer, default=2)
+    gpu_used: Mapped[bool] = mapped_column(Boolean, default=False)
+    progress_pct: Mapped[int] = mapped_column(Integer, default=0)
+    output_url: Mapped[str | None] = mapped_column(String(512))
+    error_message: Mapped[str | None] = mapped_column(Text)
+    requested_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class AvatarRenderOutput(Base):
+    __tablename__ = "avatar_render_outputs"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    job_id: Mapped[str] = mapped_column(ForeignKey("avatar_render_jobs.id", ondelete="CASCADE"), index=True)
+    media_type: Mapped[str] = mapped_column(String(32), default="mp4_h264_aac")
+    file_url: Mapped[str] = mapped_column(String(512), nullable=False)
+    duration_sec: Mapped[float] = mapped_column(Float, default=0.0)
+    fps: Mapped[float] = mapped_column(Float, default=25.0)
+    av_offset_ms: Mapped[float | None] = mapped_column(Float)
+    subtitle_vtt_url: Mapped[str | None] = mapped_column(String(512))
+    file_size_bytes: Mapped[int] = mapped_column(Integer, default=0)
+
+
+class AvatarMediaCache(Base):
+    __tablename__ = "avatar_media_cache"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    cache_key: Mapped[str] = mapped_column(String(128), unique=True, nullable=False, index=True)
+    book_id: Mapped[str | None] = mapped_column(String(64), index=True)
+    book_version_id: Mapped[str | None] = mapped_column(String(64))
+    content_id: Mapped[str | None] = mapped_column(String(128))
+    content_hash: Mapped[str] = mapped_column(String(128), nullable=False)
+    avatar_version_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    voice_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    speech_rate: Mapped[float] = mapped_column(Float, default=1.0)
+    lipsync_engine: Mapped[str] = mapped_column(String(64), default="viseme_bank")
+    render_profile: Mapped[str] = mapped_column(String(32), default="standard")
+    language: Mapped[str] = mapped_column(String(16), default="vi")
+    access_scope: Mapped[str] = mapped_column(String(32), default="authenticated")
+    is_personal: Mapped[bool] = mapped_column(Boolean, default=False)
+    owner_user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    video_url: Mapped[str | None] = mapped_column(String(512))
+    audio_url: Mapped[str | None] = mapped_column(String(512))
+    subtitle_vtt_url: Mapped[str | None] = mapped_column(String(512))
+    alignment_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    duration_sec: Mapped[float] = mapped_column(Float, default=0.0)
+    size_bytes: Mapped[int] = mapped_column(Integer, default=0)
+    last_accessed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class SmartLesson(Base):
+    __tablename__ = "smart_lessons"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    book_id: Mapped[str] = mapped_column(ForeignKey("books.id", ondelete="CASCADE"), index=True)
+    book_version_id: Mapped[str | None] = mapped_column(ForeignKey("book_versions.id", ondelete="SET NULL"))
+    chapter_id: Mapped[str | None] = mapped_column(ForeignKey("chapters.id", ondelete="SET NULL"))
+    section_id: Mapped[str | None] = mapped_column(ForeignKey("sections.id", ondelete="SET NULL"))
+    slug: Mapped[str] = mapped_column(String(128), unique=True, nullable=False)
+    title: Mapped[str] = mapped_column(String(512), nullable=False)
+    lesson_mode: Mapped[str] = mapped_column(String(32), default="standard_10_20m")  # quick_3_5m | standard_10_20m | deep_dive
+    learning_objectives_json: Mapped[list[str]] = mapped_column(JSON, default=list)
+    estimated_duration_sec: Mapped[int] = mapped_column(Integer, default=300)
+    review_status: Mapped[str] = mapped_column(String(32), default="published")
+    expert_verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    approved_by: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class LessonVersion(Base):
+    __tablename__ = "lesson_versions"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    lesson_id: Mapped[str] = mapped_column(ForeignKey("smart_lessons.id", ondelete="CASCADE"), index=True)
+    version_number: Mapped[int] = mapped_column(Integer, default=1)
+    changelog: Mapped[str | None] = mapped_column(Text)
+    is_published: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class LessonSegment(Base):
+    __tablename__ = "lesson_segments"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    lesson_version_id: Mapped[str] = mapped_column(ForeignKey("lesson_versions.id", ondelete="CASCADE"), index=True)
+    segment_index: Mapped[int] = mapped_column(Integer, nullable=False)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    start_sec: Mapped[float] = mapped_column(Float, default=0.0)
+    end_sec: Mapped[float] = mapped_column(Float, default=30.0)
+    narration_text: Mapped[str] = mapped_column(Text, nullable=False)
+    page_number: Mapped[int | None] = mapped_column(Integer)
+    highlight_target_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    image_ref: Mapped[str | None] = mapped_column(String(512))
+    video_ref: Mapped[str | None] = mapped_column(String(512))
+    simulation_slug: Mapped[str | None] = mapped_column(String(128))
+    simulation_stage: Mapped[int | None] = mapped_column(Integer)
+    camera_preset: Mapped[str | None] = mapped_column(String(64))
+    avatar_state: Mapped[str] = mapped_column(String(32), default="explaining")
+    avatar_video_url: Mapped[str | None] = mapped_column(String(512))
+    question_prompt: Mapped[str | None] = mapped_column(Text)
+    pause_for_question: Mapped[bool] = mapped_column(Boolean, default=False)
+    source_ref: Mapped[str | None] = mapped_column(String(255))
+
+
+class LessonTimelineEvent(Base):
+    __tablename__ = "lesson_timeline_events"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    lesson_version_id: Mapped[str] = mapped_column(ForeignKey("lesson_versions.id", ondelete="CASCADE"), index=True)
+    segment_id: Mapped[str | None] = mapped_column(ForeignKey("lesson_segments.id", ondelete="CASCADE"))
+    timestamp_sec: Mapped[float] = mapped_column(Float, nullable=False)
+    event_type: Mapped[str] = mapped_column(String(64), nullable=False)  # OPEN_BOOK_PAGE | HIGHLIGHT_TEXT | ...
+    payload_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+
+
+class LectureSession(Base):
+    __tablename__ = "lecture_sessions"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    lesson_id: Mapped[str] = mapped_column(ForeignKey("smart_lessons.id", ondelete="CASCADE"), index=True)
+    current_segment_index: Mapped[int] = mapped_column(Integer, default=0)
+    current_time_sec: Mapped[float] = mapped_column(Float, default=0.0)
+    status: Mapped[str] = mapped_column(String(32), default="in_progress")
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class DialogueSession(Base):
+    __tablename__ = "dialogue_sessions"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    book_id: Mapped[str | None] = mapped_column(ForeignKey("books.id", ondelete="SET NULL"))
+    avatar_version_id: Mapped[str | None] = mapped_column(ForeignKey("avatar_versions.id", ondelete="SET NULL"))
+    context_page: Mapped[int | None] = mapped_column(Integer)
+    context_section: Mapped[str | None] = mapped_column(String(128))
+    status: Mapped[str] = mapped_column(String(32), default="active")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class DialogueMessage(Base):
+    __tablename__ = "dialogue_messages"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    session_id: Mapped[str] = mapped_column(ForeignKey("dialogue_sessions.id", ondelete="CASCADE"), index=True)
+    role: Mapped[str] = mapped_column(String(16), nullable=False)  # user | assistant
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    sources_json: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    avatar_state: Mapped[str] = mapped_column(String(32), default="speaking")
+    media_cache_id: Mapped[str | None] = mapped_column(String(64))
+    audio_url: Mapped[str | None] = mapped_column(String(512))
+    latency_ms: Mapped[float | None] = mapped_column(Float)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class MediaSyncManifest(Base):
+    __tablename__ = "media_sync_manifests"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    target_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    target_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    audio_clock_ms: Mapped[float] = mapped_column(Float, default=0.0)
+    video_fps: Mapped[float] = mapped_column(Float, default=25.0)
+    measured_av_offset_ms: Mapped[float | None] = mapped_column(Float)
+    manifest_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class SimulationManifest(Base):
+    __tablename__ = "simulation_manifests"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    simulation_id: Mapped[str] = mapped_column(ForeignKey("simulations.id", ondelete="CASCADE"), unique=True)
+    model_url: Mapped[str | None] = mapped_column(String(512))
+    blender_blend_url: Mapped[str | None] = mapped_column(String(512))
+    video_url: Mapped[str | None] = mapped_column(String(512))
+    subtitle_vtt_url: Mapped[str | None] = mapped_column(String(512))
+    quality_tier: Mapped[str] = mapped_column(String(32), default="preview")  # preview | learning_standard | high_quality
+    camera_presets_json: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    section_planes_json: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    labels_json: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    timeline_json: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
+    review_status: Mapped[str] = mapped_column(String(32), default="pending_review")
+    audit_notes: Mapped[str | None] = mapped_column(Text)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
+
+
+class AnimationClip(Base):
+    __tablename__ = "animation_clips"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    simulation_manifest_id: Mapped[str] = mapped_column(ForeignKey("simulation_manifests.id", ondelete="CASCADE"), index=True)
+    clip_name: Mapped[str] = mapped_column(String(128), nullable=False)
+    stage_index: Mapped[int] = mapped_column(Integer, default=1)
+    start_sec: Mapped[float] = mapped_column(Float, default=0.0)
+    end_sec: Mapped[float] = mapped_column(Float, default=1.0)
+    camera_preset: Mapped[str | None] = mapped_column(String(64))
+    target_objects_json: Mapped[list[str]] = mapped_column(JSON, default=list)
+    description: Mapped[str | None] = mapped_column(Text)
+
+
+class GpuJobQueue(Base):
+    __tablename__ = "gpu_job_queue"
+    id: Mapped[str] = mapped_column(String(64), primary_key=True, default=new_id)
+    job_type: Mapped[str] = mapped_column(String(32), nullable=False)  # avatar_live | avatar_short | blender_preview | blender_hq
+    priority: Mapped[int] = mapped_column(Integer, default=3)  # 1=highest (live Q&A), 4=lowest (Blender HQ)
+    status: Mapped[str] = mapped_column(String(32), default="queued", index=True)
+    payload_ref: Mapped[str | None] = mapped_column(String(255))
+    estimated_vram_mb: Mapped[int] = mapped_column(Integer, default=1800)
+    worker_pid: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

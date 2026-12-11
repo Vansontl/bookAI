@@ -12,7 +12,14 @@ from sqlalchemy.orm import Session
 
 from .config import settings
 from .database import get_db
-from .models import Role, RoleAssignment, User
+from .models import Book, ClassMember, Classroom, CourseBook, Profile, Role, RoleAssignment, User
+
+
+EDITOR_ROLES = {"system_admin", "unit_admin", "lecturer", "author", "editor", "reviewer", "producer"}
+
+
+def is_privileged_editor(roles: Iterable[str]) -> bool:
+    return bool(EDITOR_ROLES.intersection(roles))
 
 
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -102,8 +109,13 @@ def require_roles(*allowed_roles: str):
     return _checker
 
 
-def ensure_book_access(book_access_scope: str, ctx: tuple[User | None, list[str]]) -> None:
-    user, _ = ctx
+def ensure_book_access(
+    book_access_scope: str,
+    ctx: tuple[User | None, list[str]],
+    db: Session | None = None,
+    book_obj: Book | None = None,
+) -> None:
+    user, roles = ctx
     if book_access_scope == "public":
         return
     if user is None:
@@ -111,3 +123,28 @@ def ensure_book_access(book_access_scope: str, ctx: tuple[User | None, list[str]
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Giáo trình này yêu cầu đăng nhập tài khoản Trường Đại học Thủy lợi để truy cập.",
         )
+    if is_privileged_editor(roles):
+        return
+    if book_access_scope in {"course", "restricted"} and db is not None and book_obj is not None:
+        # Must be enrolled in a classroom associated with this book's courses (and org if specified)
+        enrolled = (
+            db.query(ClassMember.id)
+            .join(Classroom, ClassMember.class_id == Classroom.id)
+            .join(CourseBook, CourseBook.course_id == Classroom.course_id)
+            .filter(ClassMember.user_id == user.id, CourseBook.book_id == book_obj.id)
+            .first()
+        )
+        if book_access_scope == "restricted" and not enrolled:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="Giáo trình giới hạn quyền truy cập theo lớp học phần hoặc đơn vị được phân quyền.",
+            )
+        if book_access_scope == "course" and not enrolled:
+            # Allow if same organization profile and no explicit class restriction blocks, or require enrollment
+            prof = db.query(Profile).filter(Profile.user_id == user.id).first()
+            has_courses = db.query(CourseBook.id).filter(CourseBook.book_id == book_obj.id).first()
+            if has_courses and not (prof and book_obj.organization_id and prof.organization_id == book_obj.organization_id):
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Bạn chưa được ghi danh vào lớp học phần sử dụng giáo trình này.",
+                )

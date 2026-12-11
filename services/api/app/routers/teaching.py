@@ -46,7 +46,10 @@ def get_qr_code(url: str = Query(..., min_length=1)):
 
 
 @router.get("/lessons")
-def list_lessons(db: Session = Depends(get_db)):
+def list_lessons(
+    _ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin", "unit_admin", "reviewer")),
+    db: Session = Depends(get_db),
+):
     rows = db.query(LessonPlan).order_by(LessonPlan.created_at.desc()).all()
     return {
         "items": [
@@ -86,6 +89,7 @@ def create_lesson(
 def export_lesson(
     lesson_id: str,
     format: str = Query("pptx", pattern="^(pptx|docx|pdf)$"),
+    _ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin", "unit_admin", "reviewer")),
     db: Session = Depends(get_db),
 ):
     lp = db.query(LessonPlan).filter(LessonPlan.id == lesson_id).first()

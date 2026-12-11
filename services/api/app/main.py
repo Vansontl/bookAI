@@ -16,13 +16,13 @@ from fastapi.staticfiles import StaticFiles
 
 from .config import ROOT_DIR, settings
 from .database import init_db
-from .routers import admin, auth, books, factory, hotspots, lab, learning, studio, system, teaching
+from .routers import admin, auth, avatar, books, classroom, factory, hotspots, lab, learning, studio, system, teaching
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     settings.storage_path.mkdir(parents=True, exist_ok=True)
-    for sub in ["originals", "pdf", "images", "models", "videos", "previews", "assets", "figure_models", "audio", "packages", "exports"]:
+    for sub in ["originals", "pdf", "images", "models", "videos", "previews", "assets", "figure_models", "audio", "avatars", "voices", "packages", "exports"]:
         (settings.storage_path / sub).mkdir(parents=True, exist_ok=True)
     init_db()
     yield
@@ -45,7 +45,7 @@ app.add_middleware(
 
 # Public media assets (GLB models, MP4 videos, VTT subtitles, previews). These are platform-generated learning media.
 # Textbook page images and protected PDFs are NOT mounted statically: they require authentication (see below).
-for public_sub in ["models", "videos", "previews", "assets", "figure_models"]:
+for public_sub in ["models", "videos", "assets", "figure_models", "avatars"]:
     sub_dir = settings.storage_path / public_sub
     sub_dir.mkdir(parents=True, exist_ok=True)
     app.mount(f"/storage/{public_sub}", StaticFiles(directory=str(sub_dir)), name=f"storage_{public_sub}")
@@ -87,7 +87,12 @@ app.include_router(learning.router, prefix="/api/v1")
 app.include_router(lab.router, prefix="/api/v1")
 app.include_router(factory.router, prefix="/api/v1")
 app.include_router(teaching.router, prefix="/api/v1")
+app.include_router(classroom.router, prefix="/api/v1")
+app.include_router(avatar.router, prefix="/api/v1")
 app.include_router(admin.router, prefix="/api/v1")
+
+# Ensure new V3 tables & safe column migrations exist even when TestClient skips lifespan
+init_db()
 
 
 @app.get("/api/health")

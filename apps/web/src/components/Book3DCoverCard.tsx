@@ -8,7 +8,8 @@ export const Book3DCoverCard: React.FC<{ book: BookSummary; viewMode?: "shelf" |
   book,
   viewMode = "shelf",
 }) => {
-  const { user, openAuthModal } = useApp();
+  const { user, openAuthModal, workspaceMode } = useApp();
+  const showTechStats = workspaceMode !== "student";
   const navigate = useNavigate();
 
   const pages = book.current_version?.total_pdf_pages || 0;
@@ -70,9 +71,13 @@ export const Book3DCoverCard: React.FC<{ book: BookSummary; viewMode?: "shelf" |
           <p className="mt-1 text-xs text-slate-600 line-clamp-2">{book.description}</p>
           <div className="mt-2 flex flex-wrap gap-3 text-xs text-slate-500">
             <span>{chapters} chương</span>
-            <span>{pages} trang PDF</span>
-            <span>{book.stats.hotspots} hotspot</span>
-            <span>{book.stats.simulations} mô phỏng 3D</span>
+            <span>{pages} trang</span>
+            {showTechStats && (
+              <>
+                <span>{book.stats.hotspots} hotspot</span>
+                <span>{book.stats.simulations} mô phỏng 3D</span>
+              </>
+            )}
           </div>
         </div>
         <div className="flex sm:flex-col justify-end gap-2 shrink-0">
@@ -151,19 +156,21 @@ export const Book3DCoverCard: React.FC<{ book: BookSummary; viewMode?: "shelf" |
         </button>
         <div className="mt-1 text-xs text-slate-500">{book.authors.join(", ")}</div>
 
-        <div className="mt-3 grid grid-cols-3 gap-1.5 rounded-lg bg-slate-50 p-2 text-center text-[11px] text-slate-600">
+        <div className={`mt-3 grid ${showTechStats ? "grid-cols-3" : "grid-cols-2"} gap-1.5 rounded-lg bg-[var(--tlu-surface-muted)] p-2 text-center text-[11px] text-[var(--tlu-text-muted)]`}>
           <div>
-            <div className="font-bold text-slate-900">{chapters}</div>
+            <div className="font-bold text-[var(--tlu-text)]">{chapters}</div>
             <div>Chương</div>
           </div>
           <div>
-            <div className="font-bold text-slate-900">{pages}</div>
+            <div className="font-bold text-[var(--tlu-text)]">{pages}</div>
             <div>Trang</div>
           </div>
-          <div>
-            <div className="font-bold text-sky-800">{book.stats.hotspots + book.stats.simulations}</div>
-            <div>Học liệu</div>
-          </div>
+          {showTechStats && (
+            <div>
+              <div className="font-bold text-[var(--tlu-primary)]">{book.stats.hotspots + book.stats.simulations}</div>
+              <div>Học liệu</div>
+            </div>
+          )}
         </div>
 
         {user && pct > 0 && (

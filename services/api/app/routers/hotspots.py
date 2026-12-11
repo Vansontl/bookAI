@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from ..auth import ensure_book_access, get_current_user_optional, require_roles
+from ..auth import ensure_book_access, get_current_user_optional, is_privileged_editor, require_roles
 from ..database import get_db
 from ..models import AuditLog, Book, BookVersion, Hotspot, Page, Resource, ResourceLink, User
 
@@ -36,6 +36,7 @@ class HotspotUpdate(BaseModel):
     y: float | None = Field(default=None, ge=0.0, le=1.0)
     w: float | None = Field(default=None, gt=0.0, le=1.0)
     h: float | None = Field(default=None, gt=0.0, le=1.0)
+    polygon: list[list[float]] | None = None
     anchor_text: str | None = None
     hotspot_type: str | None = None
     resource_ids: list[str] | None = None
@@ -48,6 +49,7 @@ class HotspotUpdate(BaseModel):
 def list_hotspots(
     book_version_id: str,
     pdf_page_index: int | None = None,
+    include_drafts: bool = False,
     ctx: tuple[User | None, list[str]] = Depends(get_current_user_optional),
     db: Session = Depends(get_db),
 ):
@@ -55,8 +57,12 @@ def list_hotspots(
     if ver:
         bk = db.query(Book).filter(Book.id == ver.book_id).first()
         if bk:
-            ensure_book_access(bk.access_scope, ctx)
+            ensure_book_access(bk.access_scope, ctx, db=db, book_obj=bk)
+    _, roles = ctx
+    editor = is_privileged_editor(roles)
     q = db.query(Hotspot).filter(Hotspot.book_version_id == book_version_id)
+    if not (include_drafts and editor):
+        q = q.filter(Hotspot.status.in_(["approved", "published"]))
     if pdf_page_index is not None:
         q = q.filter(Hotspot.pdf_page_index == pdf_page_index)
     rows = q.order_by(Hotspot.pdf_page_index).all()
@@ -156,6 +162,8 @@ def update_hotspot(
     data = body.model_dump(exclude_none=True)
     if "resource_ids" in data:
         hs.resource_ids_json = data.pop("resource_ids")
+    if "polygon" in data:
+        hs.polygon_json = data.pop("polygon")
     for k, v in data.items():
         setattr(hs, k, v)
     db.add(AuditLog(actor_user_id=user.id, action="update_hotspot", entity_type="hotspot", entity_id=hs.id))
@@ -199,9 +207,15 @@ def list_resources(
     domain: str | None = None,
     resource_type: str | None = None,
     q: str | None = None,
+    include_unpublished: bool = False,
+    ctx: tuple[User | None, list[str]] = Depends(get_current_user_optional),
     db: Session = Depends(get_db),
 ):
+    _, roles = ctx
+    editor = is_privileged_editor(roles)
     rq = db.query(Resource)
+    if not (include_unpublished and editor):
+        rq = rq.filter(Resource.status.in_(["approved", "published"]))
     if category:
         rq = rq.filter(Resource.category == category)
     if domain:

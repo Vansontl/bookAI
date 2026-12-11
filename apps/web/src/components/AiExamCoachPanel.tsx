@@ -13,10 +13,13 @@ import {
   Send,
   ShieldAlert,
   Sparkles,
+  Volume2,
   XCircle,
 } from "lucide-react";
 import { apiFetch } from "../lib/api";
 import { useApp } from "../context/AppContext";
+import { AvatarPanel } from "./ui";
+import { useAvatarTutor } from "../hooks/useAvatarTutor";
 
 interface AiExamCoachPanelProps {
   bookId: string;
@@ -63,6 +66,7 @@ const CHAPTER_EXAM_PROMPTS: Record<number, string[]> = {
 
 export const AiExamCoachPanel: React.FC<AiExamCoachPanelProps> = ({ bookId, initialChapter }) => {
   const { branding, showToast } = useApp();
+  const tutor = useAvatarTutor("sidebar");
   const [subMode, setSubMode] = useState<"qa" | "oral" | "mock">("qa");
 
   // 1. Q&A Tutor State
@@ -138,6 +142,9 @@ export const AiExamCoachPanel: React.FC<AiExamCoachPanelProps> = ({ bookId, init
         body: JSON.stringify({ chapter_number: oralChapter > 0 ? oralChapter : null }),
       });
       setOralPrompt(res);
+      if (res?.oral_question) {
+        tutor.speakText(String(res.oral_question), { mode: "viseme", bookId, speakingState: "questioning" }).catch(() => undefined);
+      }
     } catch (err: any) {
       showToast(err.message);
     } finally {
@@ -163,6 +170,12 @@ export const AiExamCoachPanel: React.FC<AiExamCoachPanelProps> = ({ bookId, init
         }),
       });
       setOralEval(res);
+      if (res?.verdict_label) {
+        const spokenSummary = `Kết quả luyện vấn đáp đạt ${res.score_10} trên 10 điểm. ${res.verdict_label}. ${
+          res.missing_dimensions?.length ? "Bạn cần bổ sung thêm: " + res.missing_dimensions.slice(0, 2).join(", ") : "Bạn đã bao quát tốt các luận điểm chính."
+        }`;
+        tutor.speakText(spokenSummary, { mode: "viseme", bookId, speakingState: "explaining" }).catch(() => undefined);
+      }
     } catch (err: any) {
       showToast(err.message);
     } finally {
@@ -442,44 +455,78 @@ export const AiExamCoachPanel: React.FC<AiExamCoachPanelProps> = ({ bookId, init
 
           {oralPrompt && (
             <div className="space-y-4">
-              <div className="rounded-xl bg-sky-50 border border-sky-200 p-4 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-[#0B4F8A] px-2.5 py-0.5 text-[10px] font-bold text-white">
-                    Chủ đề: {oralPrompt.topic_title}
-                  </span>
-                  <Link
-                    to={`/books/${bookId}/read?page=${oralPrompt.source_page}`}
-                    className="font-bold text-sky-800 hover:underline flex items-center gap-1"
-                  >
-                    <BookOpen className="h-3.5 w-3.5" /> Tài liệu trang {oralPrompt.source_page}
-                  </Link>
+              <div className="grid gap-4 lg:grid-cols-12 items-start">
+                <div className="lg:col-span-5">
+                  <AvatarPanel
+                    avatarName="Minh Anh"
+                    state={tutor.state}
+                    placement={tutor.placement}
+                    onChangePlacement={tutor.setPlacement}
+                    subtitle={tutor.subtitle}
+                    onInterrupt={tutor.interrupt}
+                    videoARef={tutor.videoARef}
+                    videoBRef={tutor.videoBRef}
+                    canvasRef={tutor.canvasRef}
+                    prerenderedVideoUrl={tutor.prerenderedUrl}
+                    onPrerenderEnded={tutor.handlePrerenderEnded}
+                  />
                 </div>
-                <p className="text-sm font-bold text-slate-900 leading-relaxed">{oralPrompt.oral_question}</p>
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {(oralPrompt.expected_dimensions || []).map((d: string, i: number) => (
-                    <span key={i} className="rounded-md bg-white border border-sky-200 px-2 py-0.5 text-[11px] text-slate-700">
-                      ✓ {d}
-                    </span>
-                  ))}
+                <div className="lg:col-span-7 space-y-3">
+                  <div className="rounded-xl bg-sky-50 border border-sky-200 p-4 space-y-2">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full bg-[#0B4F8A] px-2.5 py-0.5 text-[10px] font-bold text-white">
+                        Chủ đề: {oralPrompt.topic_title}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            tutor.speakText(String(oralPrompt.oral_question || ""), {
+                              mode: "viseme",
+                              bookId,
+                              speakingState: "questioning",
+                            })
+                          }
+                          className="inline-flex items-center gap-1 rounded-lg border border-sky-300 bg-white px-2 py-0.5 font-bold text-sky-900 hover:bg-sky-100"
+                        >
+                          <Volume2 className="h-3 w-3" /> Nghe hỏi lại
+                        </button>
+                        <Link
+                          to={`/books/${bookId}/read?page=${oralPrompt.source_page}`}
+                          className="font-bold text-sky-800 hover:underline flex items-center gap-1"
+                        >
+                          <BookOpen className="h-3.5 w-3.5" /> Tài liệu trang {oralPrompt.source_page}
+                        </Link>
+                      </div>
+                    </div>
+                    <p className="text-sm font-bold text-slate-900 leading-relaxed">{oralPrompt.oral_question}</p>
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {(oralPrompt.expected_dimensions || []).map((d: string, i: number) => (
+                        <span key={i} className="rounded-md bg-white border border-sky-200 px-2 py-0.5 text-[11px] text-slate-700">
+                          ✓ {d}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <textarea
+                    rows={5}
+                    value={oralAnswer}
+                    onChange={(e) => setOralAnswer(e.target.value)}
+                    placeholder="Trình bày câu trả lời vấn đáp bằng lời hiểu của bạn (nêu nguyên lý, phạm vi địa chất áp dụng, quy trình/thiết bị và chỉ tiêu nghiệm thu)..."
+                    className="w-full rounded-xl border border-slate-300 p-3 text-xs sm:text-sm focus:border-sky-600 focus:outline-none"
+                  />
+
+                  <button
+                    type="button"
+                    disabled={oralLoading}
+                    onClick={submitOralAnswer}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 font-bold text-white shadow hover:bg-emerald-700 disabled:opacity-50"
+                  >
+                    <Award className="h-4 w-4" /> Chấm & Nhận Phản biện Vấn đáp
+                  </button>
                 </div>
               </div>
-
-              <textarea
-                rows={5}
-                value={oralAnswer}
-                onChange={(e) => setOralAnswer(e.target.value)}
-                placeholder="Trình bày câu trả lời vấn đáp bằng lời hiểu của bạn (nêu nguyên lý, phạm vi địa chất áp dụng, quy trình/thiết bị và chỉ tiêu nghiệm thu)..."
-                className="w-full rounded-xl border border-slate-300 p-3 text-xs sm:text-sm focus:border-sky-600 focus:outline-none"
-              />
-
-              <button
-                type="button"
-                disabled={oralLoading}
-                onClick={submitOralAnswer}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 font-bold text-white shadow hover:bg-emerald-700 disabled:opacity-50"
-              >
-                <Award className="h-4 w-4" /> Chấm & Nhận Phản biện Vấn đáp
-              </button>
 
               {oralEval && (
                 <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-3">

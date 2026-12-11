@@ -34,6 +34,9 @@ class Settings(BaseSettings):
     blender_executable: str = ""
     ffmpeg_executable: str = "ffmpeg"
     render_max_concurrent_jobs: int = 1
+    musetalk_python: str = ""
+    musetalk_root: str = ""
+    musetalk_avatar_id: str = "tlu_avatar_v94_stream"
 
     ai_mode: str = "offline_curated"
     ai_base_url: str = ""

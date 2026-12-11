@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { apiFetch, getAuthToken, setAuthToken } from "../lib/api";
-import type { SystemBrandingConfig, UserInfo } from "../types";
+import type { SystemBrandingConfig, UserInfo, WorkspaceMode } from "../types";
 
 const DEFAULT_BRANDING: SystemBrandingConfig = {
   platform_name: "TLU SMARTBOOK STUDIO",
@@ -31,6 +31,12 @@ interface AppContextValue {
   clearAuthRedirect: () => void;
   reduceMotion: boolean;
   setReduceMotion: (v: boolean) => void;
+  theme: "light" | "dark";
+  setTheme: (v: "light" | "dark") => void;
+  workspaceMode: WorkspaceMode;
+  setWorkspaceMode: (m: WorkspaceMode) => void;
+  tutorEnabled: boolean;
+  setTutorEnabled: (v: boolean) => void;
   toast: string | null;
   showToast: (msg: string) => void;
 }
@@ -44,6 +50,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [authModalOpen, setAuthModalOpen] = useState<boolean>(false);
   const [authRedirectPath, setAuthRedirectPath] = useState<string | null>(null);
   const [reduceMotion, setReduceMotion] = useState<boolean>(() => localStorage.getItem("tlu_reduce_motion") === "1");
+  const [theme, setTheme] = useState<"light" | "dark">(() =>
+    localStorage.getItem("tlu_theme") === "dark" ? "dark" : "light"
+  );
+  const [workspaceMode, setWorkspaceMode] = useState<WorkspaceMode>(() => {
+    const saved = localStorage.getItem("tlu_workspace");
+    return saved === "lecturer" || saved === "admin" ? saved : "student";
+  });
+  const [tutorEnabled, setTutorEnabled] = useState<boolean>(() => localStorage.getItem("tlu_tutor_enabled") !== "0");
   const [toast, setToast] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -102,6 +116,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     document.body.classList.toggle("reduce-motion", reduceMotion);
   }, [reduceMotion]);
 
+  useEffect(() => {
+    localStorage.setItem("tlu_theme", theme);
+    document.documentElement.setAttribute("data-theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
+    localStorage.setItem("tlu_workspace", workspaceMode);
+  }, [workspaceMode]);
+
+  useEffect(() => {
+    localStorage.setItem("tlu_tutor_enabled", tutorEnabled ? "1" : "0");
+  }, [tutorEnabled]);
+
+  useEffect(() => {
+    if (!user) {
+      setWorkspaceMode("student");
+      return;
+    }
+    const roles = user.roles || [];
+    const canAdmin = roles.includes("system_admin") || roles.includes("unit_admin");
+    const canLecturer = canAdmin || roles.some((r) => ["lecturer", "author", "editor", "reviewer", "producer"].includes(r));
+    if (workspaceMode === "admin" && !canAdmin) setWorkspaceMode("student");
+    else if (workspaceMode === "lecturer" && !canLecturer) setWorkspaceMode("student");
+  }, [user, workspaceMode]);
+
   const login = async (email: string, password: string) => {
     const res = await apiFetch<{ access_token: string; user: UserInfo }>("/auth/login", {
       method: "POST",
@@ -147,6 +186,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         clearAuthRedirect,
         reduceMotion,
         setReduceMotion,
+        theme,
+        setTheme,
+        workspaceMode,
+        setWorkspaceMode,
+        tutorEnabled,
+        setTutorEnabled,
         toast,
         showToast,
       }}

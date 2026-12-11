@@ -1,0 +1,2770 @@
+{
+  "total_simulations": 45,
+  "manifests": [
+    {
+      "simulation_id": "74ff7a11-3143-42a5-9ad6-84564ea0b438",
+      "slug": "ch1-shallow-foundations-stress",
+      "title": "Chương 1 (1.3.2–1.3.3): Các loại Móng nông (Đơn, Băng, Bè, Bè có sườn) & Phân bố Ứng suất",
+      "chapter_number": 1,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch1_mong_nong_ung_suat/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch1_mong_nong_ung_suat.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch1_mong_nong_ung_suat.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Bước 1: Chuẩn bị hố đào nông & lớp bê tông lót đáy",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Bước 2: So sánh Móng đơn & Móng băng dưới tường / hàng cột",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Bước 3: Móng bè bản phẳng & Móng bè có sườn tăng cứng",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Bước 4: Quan sát vùng ảnh hưởng ứng suất truyền sâu xuống nền",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "811ee4ab-783b-4173-9406-30bf8fde9f30",
+      "slug": "ch1-three-phase-soil-foundations",
+      "title": "Chương 1: Cấu tạo ba pha của đất & Truyền tải trọng các loại móng",
+      "chapter_number": 1,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch1_cau_tao_ba_pha_mong/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch1_cau_tao_ba_pha_mong.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch1_cau_tao_ba_pha_mong.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 3,
+      "animation_clips": [
+        {
+          "clip_name": "Cấu tạo 3 pha của đất tự nhiên",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Phân loại nền yếu & nền thấm",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Truyền tải trọng móng nông vs móng sâu",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "5ed6fcb2-8aee-4523-8184-41e52414e286",
+      "slug": "ch1-weak-vs-permeable-soil",
+      "title": "Chương 1 (1.2.2): Phân biệt Nền đất yếu (Lún/Trượt) và Nền thấm (Xói ngầm/Đẩy ngược)",
+      "chapter_number": 1,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch1_nen_yeu_vs_nen_tham/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch1_nen_yeu_vs_nen_tham.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch1_nen_yeu_vs_nen_tham.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Nhận diện Nền đất yếu (Mục 1.2.2.1)",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Hiện tượng lún lớn & trượt trồi ở Nền đất yếu khi chất tải",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Nhận diện Nền thấm & dòng chảy dưới công trình thủy lợi (Mục 1.2.2.2)",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Nguy cơ Xói ngầm (Piping) & Đẩy ngược (Uplift) cần chống thấm",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "7c482e8c-ef7e-4ded-ad15-3ff364fb1fee",
+      "slug": "ch2-bamboo-melaleuca-piles",
+      "title": "Chương 2 (2.5): Thi công xử lý nền bằng Cọc tre, Cọc gỗ & Cọc tràm",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_coc_tre_tram/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_coc_tre_tram.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_coc_tre_tram.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Đào hố móng xuống thấp hơn mực nước ngầm (MNN) & chọn vật liệu",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đóng lưới cọc mật độ 16–40 cọc/m² theo thứ tự từ ngoài vào trong",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Cắt bằng đầu cọc & rải lớp đệm cát/đá dăm 20–50 cm",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đổ bê tông lót & xây dựng kết cấu móng nông phía trên",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "336db617-33ad-4373-a042-527f07747c32",
+      "slug": "ch2-dsm-deep-soil-mixing",
+      "title": "Chương 2 (2.6.2): Cọc xi măng đất bằng Khoan trộn sâu (CDM / DSM)",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_khoan_tron_sau_cdm/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_khoan_tron_sau_cdm.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_khoan_tron_sau_cdm.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Cân định lượng trạm trộn xi măng & định vị máy khoan trục đôi",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Khoan hạ cần phá tơi cấu trúc đất kết hợp bơm mồi vữa",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Vừa xoay đảo chiều vừa rút nâng cần bơm phun trộn kỹ",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Dưỡng hộ 28 ngày, khoan lấy lõi & thử xuyên cường độ thân cọc",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "d55add51-28c6-465b-b435-9a470baadc90",
+      "slug": "ch2-dynamic-compaction",
+      "title": "Chương 2 (2.1.4.2): Đầm nện sâu (Heavy Dynamic Compaction)",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_dam_nen_sau/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_dam_nen_sau.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_dam_nen_sau.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Rải lớp đệm cát sỏi làm việc & định vị lưới điểm đợt 1",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Nâng quả tạ thép nặng 10–40 tấn & thả rơi tự do đợt 1",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "San lấp hố đầm, nghỉ chờ tiêu tán áp lực & nện đợt xen kẽ",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đầm là bề mặt năng lượng thấp & kiểm tra SPT/CPT sau xử lý",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "25678151-70eb-4f17-b295-00c86b5571fc",
+      "slug": "ch2-jet-grouting",
+      "title": "Chương 2 (2.6.3): Cọc xi măng đất bằng Phụt vữa áp lực cao (Jet Grouting S / D / T)",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_jet_grouting/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_jet_grouting.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_jet_grouting.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Lắp đặt trạm bơm siêu cao áp (200–400 atm) & đào hố thu bùn trào",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Khoan dẫn lỗ đường kính nhỏ tới đáy cọc thiết kế",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Phụt tia siêu cao áp cắt xói xoay nâng dần từ dưới lên (S / D / T)",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Hoàn thiện cọc & khoan kiểm tra lõi / cắt mẫu đáy",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "71e67c62-e63f-4044-a58c-f9ce01eb8c95",
+      "slug": "ch2-other-soft-ground-methods",
+      "title": "Chương 2: Tổng hợp Đầm nén (Mặt/Nện/Chấn động), Thế nền & Cọc Cát/Tre/Tràm",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_dam_nen_coc_cat_tre/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_dam_nen_coc_cat_tre.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_dam_nen_coc_cat_tre.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 1,
+      "animation_clips": [
+        {
+          "clip_name": "Chọn công nghệ theo loại đất & chiều dày yếu",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "b6a70d53-5aac-4a0b-9f96-59ee3b6889f8",
+      "slug": "ch2-pvd-preloading-vacuum",
+      "title": "Chương 2: Bấc thấm kết hợp gia tải trước & Cố kết chân không",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_bac_tham_gia_tai/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_bac_tham_gia_tai.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_bac_tham_gia_tai.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 5,
+      "animation_clips": [
+        {
+          "clip_name": "Chuẩn bị mặt bằng & trải vải địa kỹ thuật",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đắp tầng đệm cát thoát nước ngang",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Định vị lưới & cắm bấc thấm đứng",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Lắp ống lọc ngang, màng kín khí & gia tải / hút chân không",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Đạt độ cố kết & dỡ tải",
+          "stage_index": 5,
+          "start_sec": 6.0,
+          "end_sec": 7.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "30f4e351-1a12-4e8b-a9a9-e1931f7d6f77",
+      "slug": "ch2-pvd-sand-drainage",
+      "title": "Chương 2 (2.3.1): Thi công Bấc thấm đơn thuần (PVD) & Đệm cát thoát nước ngang",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_bac_tham_pvd_don_thuan/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_bac_tham_pvd_don_thuan.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_bac_tham_pvd_don_thuan.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 5,
+      "animation_clips": [
+        {
+          "clip_name": "B1: Dọn mặt bằng, đắp lớp đệm cát thoát nước dưới (0,5 m)",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "B2: Định vị lưới cọc mốc (Ô vuông / Tam giác) & Lắp cuộn bấc thấm",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "B3: Ép trục tâm xuống hết chiều sâu thiết kế (kiểm tra quả dọi & vạch cm)",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "B4: Rút trục cắm lên & cắt đầu bấc nhô cao ≥ 20 cm",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "B5: Rải bổ sung cát đệm bảo vệ đầu bấc & nghiệm thu",
+          "stage_index": 5,
+          "start_sec": 6.0,
+          "end_sec": 7.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "a4af5935-e462-408d-9b47-5f86c70ce381",
+      "slug": "ch2-pvd-surcharge-embankment",
+      "title": "Chương 2 (2.3.2): Bấc thấm kết hợp Gia tải trước bằng Đất đắp từng đợt & Quan trắc cố kết",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_bac_tham_gia_tai_dat_dap/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_bac_tham_gia_tai_dat_dap.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_bac_tham_gia_tai_dat_dap.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Lắp đặt thiết bị quan trắc cố kết tại mặt bằng đã cắm PVD",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đắp gia tải Đợt 1 (bằng đất đắp, tốc độ ≤ 10–15 cm/ngày)",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Đắp gia tải Đợt 2 & Chờ cố kết dưới tải trọng thiết kế + bù",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Dỡ bỏ phần đất gia tải phụ & Bàn giao nền sau cố kết",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "5e6ecd59-3c8c-41c4-a0f2-59ac166cf983",
+      "slug": "ch2-sand-piles",
+      "title": "Chương 2 (2.4): Thi công xử lý nền bằng Cọc cát đầm chặt (Sand Piles)",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_coc_cat/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_coc_cat.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_coc_cat.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Định vị lưới cọc & kiểm tra vật liệu cát hạt trung–thô",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Hạ ống vách thép đường kính 30–80 cm tới đáy tầng yếu",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Nhồi từng mẻ cát bão hòa & đầm rung vừa rút dần ống vách",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Rải lớp đệm cát mặt & nghiệm thu SPT / Thử tải cọc cát",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "3ff381fe-bca4-4b65-a9fd-6d7bcd18a78c",
+      "slug": "ch2-soil-cement-dsm-vs-jet",
+      "title": "Chương 2: Cọc xi măng đất (Khoan trộn sâu CDM vs Phụt vữa áp lực cao Jet Grouting)",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_coc_xi_mang_dat/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_coc_xi_mang_dat.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_coc_xi_mang_dat.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Định vị tim cọc & lắp trạm vữa",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Khoan xuống cắt tơi đất tại chỗ",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Phụt vữa & rút cần tạo thân cọc",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Hình thành cọc & kiểm tra cường độ",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "276f0824-510b-4394-8487-33b2e3a158e2",
+      "slug": "ch2-soil-cement-qc",
+      "title": "Chương 2 (2.6.4): Kiểm tra Chất lượng Cọc xi măng đất (Khoan lấy lõi, SPT/CPT & Nén tĩnh)",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_kiem_tra_coc_xi_mang_dat/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_kiem_tra_coc_xi_mang_dat.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_kiem_tra_coc_xi_mang_dat.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 3,
+      "animation_clips": [
+        {
+          "clip_name": "Kiểm tra nhật ký tự động & mẫu vữa xi măng trong khi thi công",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Khoan lấy lõi liên tục dọc suốt chiều dài cọc sau ≥ 28 ngày",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Thử xuyên SPT/CPT hoặc Thí nghiệm nén tĩnh cọc xi măng đất đơn/nhóm",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "7e4be4ce-de3c-41db-bbe2-9552b6934edd",
+      "slug": "ch2-soil-replacement-cushion",
+      "title": "Chương 2 (2.2): Thay thế nền bằng Lớp đệm Cát/Đá dăm & Vải địa kỹ thuật",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_the_nen_lop_dem/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_the_nen_lop_dem.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_the_nen_lop_dem.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Đào bóc tầng đất yếu tới cao trình đáy đệm",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Trải vải địa kỹ thuật phân cách & neo mép",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Đắp và đầm chặt từng lớp đệm cát / cấp phối đá dăm (25–30 cm)",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Nghiệm thu lớp đệm & thi công bê tông lót móng",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "515f1c04-3fa9-492a-8c31-ea3b4b17d2f9",
+      "slug": "ch2-surface-compaction",
+      "title": "Chương 2 (2.1.4.1): Đầm nén bề mặt (Lu tĩnh, Lu rung, Lu chân cừu)",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_dam_nen_be_mat/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_dam_nen_be_mat.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_dam_nen_be_mat.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Chuẩn bị mặt bằng & kiểm tra độ ẩm đất (Wopt)",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Rải đất thành lớp mỏng 20–30 cm & đầm sơ bộ",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Đầm rung chính thức theo dải chồng mép",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Nghiệm thu độ chặt hiện trường K = γd / γdmax",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "86097642-b6db-438f-ac33-c0ab3b0eee71",
+      "slug": "ch2-vacuum-consolidation",
+      "title": "Chương 2 (2.3.2): Cố kết Chân không (Vacuum Consolidation + Màng kín khí)",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_co_ket_chan_khong/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_co_ket_chan_khong.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_co_ket_chan_khong.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Trải đệm cát, cắm bấc thấm PVD & đặt ống thu ngang đục lỗ",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đào rãnh khóa biên ngập bùn & phủ vải địa đệm + màng kín khí HDPE/PVC",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Khởi động trạm bơm chân không tạo áp suất âm 70–85 kPa",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Quan trắc độ cố kết & kết hợp đắp thêm đất nhẹ nếu cần",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "58475ce3-7709-466c-8b07-2305e0b00549",
+      "slug": "ch2-vibro-compaction",
+      "title": "Chương 2 (2.1.4.3): Đầm chấn động sâu (Vibro-Compaction / Vibroflotation)",
+      "chapter_number": 2,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch2_dam_chan_dong_sau/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch2_dam_chan_dong_sau.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch2_dam_chan_dong_sau.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Định vị & hạ đầu rung Vibroflot kết hợp tia nước mũi",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Giữ rung tại đáy & chuyển sang tia nước biên (hoặc khí nén)",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Lèn bù cát/sỏi & kéo rút đầu rung từng phân đoạn 0,5 m",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Lu là lớp mặt 1,0 m & thí nghiệm CPT/SPT nghiệm thu",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "aba5d312-1bac-4c81-bdcf-b0abc0b14586",
+      "slug": "ch3-bentonite-slurry-trench",
+      "title": "Chương 3 (3.4): Chống thấm bằng Tường hào Bentonite (Slurry Trench)",
+      "chapter_number": 3,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch3_tuong_hao_bentonite/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch3_tuong_hao_bentonite.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch3_tuong_hao_bentonite.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Đắp tường dẫn hướng miệng hào & vận hành trạm trộn Bentonite",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đào hào liên tục tới tầng không thấm kết hợp bơm bù Bentonite",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Vệ sinh làm sạch đáy hào bằng thổi rửa khí nén (Airlift)",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Trộn vật liệu đất–bentonite / xi măng–bentonite & lấp hào từ một đầu",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "fcf0359c-e670-4a74-b682-f6886f3f6596",
+      "slug": "ch3-grout-curtain-sleeve-pipe",
+      "title": "Chương 3: Màn chống thấm đập thủy lợi, Ống măng séc & Tường hào Bentonite",
+      "chapter_number": 3,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch3_khoan_phut_man_chong_tham/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch3_khoan_phut_man_chong_tham.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch3_khoan_phut_man_chong_tham.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Hiện trạng thấm trước xử lý",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Khoan tạo lỗ & tạo tầng phản áp / vữa áo",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Phụt vữa từng đợt (Phụt 1 chiều / Tuần hoàn / Tampon kép)",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Hình thành màn chống thấm & kiểm tra sau 28 ngày",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "5347ef13-a27a-4a16-adf1-adfb9e357092",
+      "slug": "ch3-grouting-incidents-table37",
+      "title": "Chương 3 (3.3.9 & Bảng 3.7): Sự cố Khoan phụt vữa (Trào vữa, Mất áp, Liên thông) & Xử lý",
+      "chapter_number": 3,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch3_su_co_khoan_phut_bang37/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch3_su_co_khoan_phut_bang37.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch3_su_co_khoan_phut_bang37.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 3,
+      "animation_clips": [
+        {
+          "clip_name": "Sự cố 1: Trào vữa ngoài ống măng séc theo khe vữa áo",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Sự cố 2: Trào vữa lên mặt đất / mái dốc khe nứt",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Sự cố 3 & 4: Liên thông giữa các lỗ khoan & Tắc nghẽn dây dẫn",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "e912d01a-e375-460d-9281-3a647751e960",
+      "slug": "ch3-grouting-topdown-circulating",
+      "title": "Chương 3 (3.2.3 & 3.2.6): Khoan phụt phân đoạn Từ trên xuống vs Từ dưới lên & Phụt Tuần hoàn",
+      "chapter_number": 3,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch3_phut_phan_doan_tuan_hoan/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch3_phut_phan_doan_tuan_hoan.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch3_phut_phan_doan_tuan_hoan.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 3,
+      "animation_clips": [
+        {
+          "clip_name": "Phân biệt Phụt 1 chiều vs Phụt Tuần hoàn (Mục 3.2.3.1 – 3.2.3.2)",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Quy trình Phụt Từ trên xuống (Top-Down) cho đá nứt nẻ mạnh sập thành",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Quy trình Phụt Từ dưới lên (Bottom-Up) cho đá bền thành hố",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "c643673a-be96-4ab7-9f80-ad1bc3fa3469",
+      "slug": "ch3-rock-grouting-curtain",
+      "title": "Chương 3 (3.2): Khoan phụt vữa màn chống thấm trong Nền đá nứt nẻ",
+      "chapter_number": 3,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch3_khoan_phut_nen_da/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch3_khoan_phut_nen_da.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch3_khoan_phut_nen_da.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Đổ tầng phản áp bê tông (≥ 0,6 m) & định vị mạng lưới lỗ hoa mai",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Khoan tạo lỗ xuyên tầng phản áp xuống phân đoạn đá nứt nẻ",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Rửa khe nứt & Thí nghiệm ép nước Lugeon (Lu)",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Phụt vữa từng phân đoạn (Một chiều / Tuần hoàn, Trên xuống / Dưới lên)",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "868c463c-5239-4a88-a286-a8eefd9458b6",
+      "slug": "ch3-sleeve-pipe-sand-gravel",
+      "title": "Chương 3 (3.3): Khoan phụt Nền cát sỏi bằng Ống măng séc & Tampon kép",
+      "chapter_number": 3,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch3_ong_mang_sec_cat_soi/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch3_ong_mang_sec_cat_soi.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch3_ong_mang_sec_cat_soi.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Khoan tạo lỗ xuyên tầng cát sỏi bằng vữa khoan / ống vách",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Hạ ống măng séc Ø60–70 mm có van cao su 1 chiều mỗi 33–50 cm",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Bơm đẩy vữa áo giòn lấp kín khoảng hở vành ngoài ống măng séc",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Hạ bộ Tampon kép phụt từng đốt từ dưới lên & phụt lặp lại khi cần",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "28ce6d7b-28a7-4668-adc8-0a0a6bb3f3a0",
+      "slug": "ch4-bored-pile-construction",
+      "title": "Chương 4 (Trọng điểm): Thi công Cọc khoan nhồi & Kiểm tra chất lượng",
+      "chapter_number": 4,
+      "quality_tier": "high_quality",
+      "review_status": "published",
+      "model_url": "/storage/models/ch4_coc_khoan_nhoi/model.glb",
+      "blender_blend_url": "/storage/models/ch4_coc_khoan_nhoi/scene.blend",
+      "video_url": "/storage/videos/ch4_coc_khoan_nhoi.mp4",
+      "lecture_video_url": "/storage/videos/ch4_coc_khoan_nhoi_lecture.mp4",
+      "subtitle_vtt_url": "/storage/videos/ch4_coc_khoan_nhoi.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 8,
+      "animation_clips": [
+        {
+          "clip_name": "Chuẩn bị mặt bằng & định vị tim cọc",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Khoan mồi & hạ ống vách (Casing) + ống bao",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Khoan tạo lỗ & cấp dung dịch giữ thành Bentonite",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Kiểm tra kích thước & thổi rửa làm sạch hố khoan",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Hạ lồng cốt thép & ống kiểm tra siêu âm",
+          "stage_index": 5,
+          "start_sec": 6.0,
+          "end_sec": 7.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Tổ hợp ống đổ bê tông (Tremie)",
+          "stage_index": 6,
+          "start_sec": 7.5,
+          "end_sec": 9.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Đổ bê tông liên tục & rút ống vách",
+          "stage_index": 7,
+          "start_sec": 9.0,
+          "end_sec": 10.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Kiểm tra chất lượng sau thi công (Siêu âm / PIT / PDA / Osterberg)",
+          "stage_index": 8,
+          "start_sec": 10.5,
+          "end_sec": 12.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Full HD 1920x1080 @ 24fps PBR + Piper vi_VN narration + .vtt/.srt + MuseTalk TLU Tutor PiP composite (/storage/videos/ch4_coc_khoan_nhoi_lecture.mp4)."
+    },
+    {
+      "simulation_id": "cae2eb67-6b0c-48a9-9725-548ea676ed57",
+      "slug": "ch4-bored-pile-defects",
+      "title": "Chương 4 (4.2.8): Sự cố & Khuyết tật Cọc khoan nhồi (Sập vách, Kẹt lồng, Tắc Tremie, Thắt eo/Bùn đáy)",
+      "chapter_number": 4,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch4_su_co_khuyet_tat_coc_nhoi/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch4_su_co_khuyet_tat_coc_nhoi.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch4_su_co_khuyet_tat_coc_nhoi.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 3,
+      "animation_clips": [
+        {
+          "clip_name": "Nhóm 1 (Mục 4.2.8.1): Sập lở vách hố khoan khi khoan",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Nhóm 2 (Mục 4.2.8.2): Kẹt lồng thép, Đẩy trồi lồng thép khi đổ bê tông",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Nhóm 3 & 4 (Mục 4.2.8.3–4.2.8.4): Tắc ống Tremie, Kẹp bentonite thắt eo & Bùn đáy",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "7ae9163c-76f2-4b59-8ba6-1bde6ff4b1ba",
+      "slug": "ch4-bored-pile-dry-method",
+      "title": "Chương 4 (4.2.5 – Hình 4.19): Thi công Cọc khoan nhồi Phương pháp Khô / Toàn ống vách",
+      "chapter_number": 4,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch4_coc_nhoi_phuong_phap_kho/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch4_coc_nhoi_phuong_phap_kho.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch4_coc_nhoi_phuong_phap_kho.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Hình 4.19a: Khoan tạo lỗ khô hoặc Hạ ống vách suốt chiều sâu (Full Casing)",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Hình 4.19b: Hạ lồng cốt thép vào hố khoan sạch",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Hình 4.19c: Đổ bê tông cọc qua ống dẫn hướng đáy & Rút dần ống vách",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Hình 4.19d: Hoàn thiện đầu cọc sau khi rút hết ống vách",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "39bfd291-b83c-42a3-aa9e-2b0cae805197",
+      "slug": "ch4-bored-pile-qc-testing",
+      "title": "Chương 4 (4.2.7.3): Kiểm tra Chất lượng Cọc (Siêu âm, PIT, PDA & Nén tĩnh / Osterberg)",
+      "chapter_number": 4,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch4_kiem_tra_sieu_am_osterberg/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch4_kiem_tra_sieu_am_osterberg.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch4_kiem_tra_sieu_am_osterberg.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 3,
+      "animation_clips": [
+        {
+          "clip_name": "1. Siêu âm truyền qua (CSL) kiểm tra độ đồng nhất thân cọc",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "2. Thử biến dạng nhỏ PIT (Pile Integrity Test)",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "3. Thử biến dạng lớn PDA (CAPWAP) & Nén tĩnh cọc / Hộp kích Osterberg",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "f2ea7f2d-f5ad-4067-949c-7e0c30b67bff",
+      "slug": "ch4-driven-precast-pile",
+      "title": "Chương 4 (4.1.3): Hạ cọc BTCT đúc sẵn bằng Búa đóng cọc (Diezen / Thủy lực)",
+      "chapter_number": 4,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch4_dong_coc_bua_diesel/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch4_dong_coc_bua_diesel.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch4_dong_coc_bua_diesel.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Chế tạo, vận chuyển & móc cẩu cọc tại điểm chuẩn 0,21L",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Dựng đoạn cọc C1 vào giá búa & căn thẳng đứng bằng 2 máy kinh vĩ",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Đóng hạ đốt mũi C1 & hàn nối bản mã đối xứng (cách mặt đất ~0,5 m)",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đóng đạt độ chối thiết kế e & kiểm tra hiện tượng Chối giả tạo",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "a146cfad-1b25-4f3b-86cb-4b70c578c3f0",
+      "slug": "ch4-precast-driven-press-steel",
+      "title": "Chương 4: Cọc BTCT đúc sẵn (Đóng / Ép tĩnh / Rung) & Cọc Thép",
+      "chapter_number": 4,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch4_coc_duc_san_ep_dong/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch4_coc_duc_san_ep_dong.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch4_coc_duc_san_ep_dong.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 2,
+      "animation_clips": [
+        {
+          "clip_name": "Chế tạo, vận chuyển & cẩu lắp (0,21L)",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Hạ cọc (Đóng búa / Ép thủy lực / Búa rung) & Nối hàn",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "9c0d903f-7604-40ac-96af-a16a9b21160b",
+      "slug": "ch4-precast-lifting-splicing",
+      "title": "Chương 4 (4.1.2): Chế tạo, Vận chuyển, Cẩu lắp 2 điểm (0,21L) & Hàn nối bản mã Cọc BTCT",
+      "chapter_number": 4,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch4_cau_lap_han_noi_coc/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch4_cau_lap_han_noi_coc.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch4_cau_lap_han_noi_coc.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Đúc chế tạo cọc trên sân bãi phẳng & bảo dưỡng đạt cường độ",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Xếp kho, Vận chuyển trên rơ-moóc kê đúng 2 điểm (0,21L)",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Cẩu dựng 2 móc (0,21L) vào giá & Căn 2 máy kinh vĩ vuông góc",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Hàn nối bản mã cách mặt đất ~50 cm & Kiểm tra đường hàn",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "0ab62a41-3046-49ac-aaa0-043cb61b16e0",
+      "slug": "ch4-static-pile-pressing",
+      "title": "Chương 4 (4.1.4): Hạ cọc BTCT / PHC bằng Máy ép cọc tĩnh đối trọng",
+      "chapter_number": 4,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch4_ep_coc_tinh/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch4_ep_coc_tinh.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch4_ep_coc_tinh.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Đặt dầm sàn dàn ép & xếp đối trọng P_đt ≥ 1,2 × P_ep max",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Định vị đoạn cọc mũi C1 & tăng áp lực kích nhẹ giai đoạn dẫn hướng",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Ép tuần tự từng hành trình, ghi áp lực mỗi mét & hàn nối đốt cọc C2",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đạt lực ép thiết kế (P_ep min ≤ P_ep ≤ P_ep max) & giữ áp 5 giây nghiệm thu",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "21b8c8d4-a3b7-4dbb-8b96-bf9283778fc2",
+      "slug": "ch4-steel-pile-construction",
+      "title": "Chương 4 (4.3): Thi công Cọc thép hình H & Cọc ống thép (Steel Piles)",
+      "chapter_number": 4,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch4_thi_cong_coc_thep/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch4_thi_cong_coc_thep.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch4_thi_cong_coc_thep.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Gia công mũi tăng cứng, hàn vòng nối & sơn phủ chống ăn mòn",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Dựng khung dẫn hướng định vị cọc thép trên mặt bằng / cầu tạm",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Hạ cọc xuyên tầng đất cứng, nối ống tại chỗ & đạt độ sâu chối",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Cắt cao độ đầu cọc, lắp cốt thép râu & đổ nút bê tông ngàm đài",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "709f56ea-ddf6-4bf9-aa54-f7c09ff173d8",
+      "slug": "ch4-vibratory-pile-driving",
+      "title": "Chương 4 (4.1.5): Hạ cọc bằng Búa rung cao tần (Vibratory Pile Driver)",
+      "chapter_number": 4,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch4_rung_ha_coc/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch4_rung_ha_coc.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch4_rung_ha_coc.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 3,
+      "animation_clips": [
+        {
+          "clip_name": "Kiểm tra ngàm kẹp thủy lực búa rung & định vị cọc tại tim",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Bật chế độ khởi động mềm qua tần số cộng hưởng & rung hạ cọc",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Đóng chốt / rung đạt cao độ cuối hoặc kết hợp búa đóng chốt đáy",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "ac8c18d1-5d1d-4878-9a04-4b7949276085",
+      "slug": "ch5-barrette-diaphragm-wall",
+      "title": "Chương 5 (5.5): Thi công Tường trong đất (Tường Barrette / Diaphragm Wall)",
+      "chapter_number": 5,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch5_tuong_barrette/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch5_tuong_barrette.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch5_tuong_barrette.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Thi công tường dẫn hướng BTCT & trạm xử lý Bentonite tuần hoàn",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đào panel xen kẽ (Primary → Secondary) bằng Gầu ngoạm thủy lực",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Đặt thanh cữ khớp nối Stop-end & hạ lồng cốt thép tường Barrette",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đổ bê tông qua Hai ống Tremie song song & Rút dần thanh cừ Stop-end",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "84892669-6827-41a5-babc-a350882b225d",
+      "slug": "ch5-bottom-sealing-plug",
+      "title": "Chương 5 (5.7): Biện pháp Bảo vệ Đáy Hố móng (Bê tông bịt đáy dưới nước)",
+      "chapter_number": 5,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch5_be_tong_bit_day/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch5_be_tong_bit_day.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch5_be_tong_bit_day.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Kiểm tra điều kiện đẩy bục đáy & giữ cột nước cân bằng trong hố vây",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đào ngập nước đạt cao độ đáy thiết kế & làm sạch bùn bằng gầu ngoạm/thổi khí",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Bố trí dàn sàn công tác & hệ nhiều ống Tremie đổ bê tông chống phân tầng",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Dưỡng hộ dưới nước đạt ≥ 70–100% cường độ rồi Bơm hút cạn hoàn toàn hố móng",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "658c34fb-e47b-4b40-91c5-1b4494e7e963",
+      "slug": "ch5-deep-excavation-urban",
+      "title": "Chương 5: Công trường Hố móng Đô thị & Bảo vệ Công trình lân cận",
+      "chapter_number": 5,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch5_ho_mong_he_chong_do/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch5_ho_mong_he_chong_do.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch5_ho_mong_he_chong_do.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 3,
+      "animation_clips": [
+        {
+          "clip_name": "Hiện trạng công trường đô thị & điều kiện địa chất",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Thi công kết cấu chắn giữ thẳng đứng",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Đào từng đợt & lắp hệ giằng chống / neo đất / bịt đáy",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "ffeaca89-dd70-45f2-be22-75a140e3fdee",
+      "slug": "ch5-excavation-topdown-hazards",
+      "title": "Chương 5 (5.2.3.3 & 5.3.5): Biện pháp Top-Down & Nhận diện 3 Sự cố Hố móng Đô thị",
+      "chapter_number": 5,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch5_top_down_va_su_co_ho_mong/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch5_top_down_va_su_co_ho_mong.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch5_top_down_va_su_co_ho_mong.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 3,
+      "animation_clips": [
+        {
+          "clip_name": "Phương pháp Top-Down: Hạ cột Kingpost & Tường vây Barrette",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đào đất qua lỗ mở sàn tầng trệt -> hầm B1 -> hầm B2 (chống đỡ bằng bản sàn BTCT)",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Nhận diện Sự cố Mục 5.3.5: Rò khớp cừ chảy cát, Trồi đáy & Lún nhà lân cận",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "4d4b0daf-79d4-463f-a848-b17ca695b189",
+      "slug": "ch5-ground-anchors",
+      "title": "Chương 5 (5.6): Thi công Neo trong đất dự ứng lực (Ground Anchors)",
+      "chapter_number": 5,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch5_neo_trong_dat/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch5_neo_trong_dat.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch5_neo_trong_dat.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Đào tới tầng lắp neo & khoan lỗ xiên 15°–30° xuyên qua tường vây",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Thổi rửa lỗ, luồn bó cáp neo 3 vùng & bơm vữa tạo Bầu neo áp lực cao",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Lắp đặt dầm văng bản đệm & Kích thủy lực căng kéo thử tải 125%",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Khóa nêm neo ở lực thiết kế P0 & tiếp tục đào các tầng dưới",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "d2fca9e4-55de-40b6-92b7-4903cd71bd5c",
+      "slug": "ch5-larsen-sheet-pile-strut",
+      "title": "Chương 5 (5.2–5.3): Thi công Tường cừ thép Larsen & Hệ giằng chống ngang",
+      "chapter_number": 5,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch5_cu_larsen_giang_chong/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch5_cu_larsen_giang_chong.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch5_cu_larsen_giang_chong.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Đóng thử nghiệm & ép tĩnh/rung cừ thép Larsen có khung dẫn hướng",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đóng cột chống tạm H-Kingpost đỡ hệ thanh chống nhịp lớn",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Đào lớp đất đợt 1, lắp Văng biên (Wale) & Giằng chống H-Strut tầng 1",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đào đợt 2 sâu tới đáy, lắp tầng giằng chống 2 & quan trắc rò nước khớp",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "56a7b7e0-ae5a-4806-823d-0272c78f7cea",
+      "slug": "ch5-open-cut-slope-dewatering",
+      "title": "Chương 5 (5.1 – 5.2.1): Đào Hố móng Mái dốc tự nhiên / Bậc thang, Thoát nước & Rào chắn",
+      "chapter_number": 5,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch5_dao_mai_doc_thoat_nuoc/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch5_dao_mai_doc_thoat_nuoc.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch5_dao_mai_doc_thoat_nuoc.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 3,
+      "animation_clips": [
+        {
+          "clip_name": "Định vị trục móng, rào chắn an toàn & rãnh thoát nước mưa bề mặt",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Đào hố mở theo góc mái dốc 1:m hoặc Giật bậc thang (Benching)",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Đào rãnh thu nước chân mái dốc & Hố tụ bơm thoát nước",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "28956b97-fbe5-432a-970c-2f6c47e0fbe9",
+      "slug": "ch5-prestressed-concrete-sheet-pile",
+      "title": "Chương 5 (5.4): Thi công Cừ ván Bê tông Dự ứng lực (SW/SP) & Xói nước",
+      "chapter_number": 5,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch5_cu_bt_du_ung_luc/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch5_cu_bt_du_ung_luc.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch5_cu_bt_du_ung_luc.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Kiểm tra cọc ván BT DƯL, cẩu bằng đòn treo & dựng khung dẫn hướng 2 tầng",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Lắp đầu nối ống xói, kiểm tra bép phun mũi & kẹp búa rung có đệm đầu",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Hạ cừ bằng rung kết hợp xói nước & chốt cao độ bằng rung thuần",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Làm sạch rãnh khóa mạch & bơm vữa xi măng chống thấm mối nối",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "733ad8a0-19ef-4f85-b968-caaf75ef4524",
+      "slug": "ch6-bim4d-iot-digital-twin",
+      "title": "Chương 6: Mô hình BIM 4D, Clash Detection, PLAXIS & Digital Twin Quan trắc IoT",
+      "chapter_number": 6,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch6_bim_4d_digital_twin/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch6_bim_4d_digital_twin.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch6_bim_4d_digital_twin.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Tuần 1–2: Khảo sát số GIS/Drone & kiểm tra xung đột BIM",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Tuần 3–8: Thi công tường vây & cọc khoan nhồi (BIM 4D)",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Tuần 9–14: Đào đất phân tầng & theo dõi chuyển vị ngang/piezometer",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Tuần 15–16: Hoàn thiện bản sao số Digital Twin & bàn giao DMS",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "ebc02c9f-013c-4d11-aa40-7228597f34e7",
+      "slug": "ch6-iot-dms-gis-monitoring",
+      "title": "Chương 6 (6.4 – 6.5): Hệ thống Quan trắc IoT Công trường (Lún, Inclinometer, Piezometer) & Liên kết DMS–GIS",
+      "chapter_number": 6,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch6_giam_sat_iot_dms_gis/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch6_giam_sat_iot_dms_gis.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch6_giam_sat_iot_dms_gis.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 3,
+      "animation_clips": [
+        {
+          "clip_name": "Bố trí mạng cảm biến IoT tại các vị trí xung yếu nền móng",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Truyền dữ liệu LoRaWAN & Cơ chế Cảnh báo Sớm 3 cấp (Vàng/Cam/Đỏ)",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Liên kết hồ sơ số DMS – GIS – BIM cho truy xuất pháp lý vòng đời công trình",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    },
+    {
+      "simulation_id": "b4ff1e82-91b1-42c5-9a5b-4be9335a009c",
+      "slug": "ch6-plaxis-staged-analysis",
+      "title": "Chương 6 (6.3): Phân tích Giai đoạn Thi công & Chuyển vị Nền móng (Minh họa PLAXIS FEM)",
+      "chapter_number": 6,
+      "quality_tier": "preview",
+      "review_status": "pending_review",
+      "model_url": "/storage/models/ch6_plaxis_staged_analysis/model.glb",
+      "blender_blend_url": null,
+      "video_url": "/storage/videos/ch6_plaxis_staged_analysis.mp4",
+      "lecture_video_url": null,
+      "subtitle_vtt_url": "/storage/videos/ch6_plaxis_staged_analysis.vtt",
+      "camera_presets": [
+        {
+          "id": "overview",
+          "label": "Tổng thể"
+        },
+        {
+          "id": "front",
+          "label": "Chính diện"
+        },
+        {
+          "id": "section",
+          "label": "Mặt cắt địa chất"
+        },
+        {
+          "id": "plan",
+          "label": "Mặt bằng"
+        }
+      ],
+      "animation_clips_count": 4,
+      "animation_clips": [
+        {
+          "clip_name": "Initial Phase: Khai báo địa tầng, MNN & Khởi tạo ứng suất bản thân (K0)",
+          "stage_index": 1,
+          "start_sec": 0.0,
+          "end_sec": 1.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Phase 1–2: Kích hoạt tường vây, tải trọng nhà kế cận & đào đợt 1",
+          "stage_index": 2,
+          "start_sec": 1.5,
+          "end_sec": 3.0,
+          "camera_preset": "section"
+        },
+        {
+          "clip_name": "Phase 3–4: Kích hoạt Strut / Neo & đào phân tầng tới đáy hố",
+          "stage_index": 3,
+          "start_sec": 3.0,
+          "end_sec": 4.5,
+          "camera_preset": "overview"
+        },
+        {
+          "clip_name": "Phase 5: Kiểm tra Hệ số ổn định tổng thể (Phi–c reduction)",
+          "stage_index": 4,
+          "start_sec": 4.5,
+          "end_sec": 6.0,
+          "camera_preset": "section"
+        }
+      ],
+      "audit_notes": "Video baseline 960x540 không thoại — xếp hàng nâng cấp Full HD theo lộ trình V3."
+    }
+  ]
+}

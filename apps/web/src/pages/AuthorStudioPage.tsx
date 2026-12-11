@@ -33,6 +33,9 @@ export const AuthorStudioPage: React.FC = () => {
   const [newSlug, setNewSlug] = useState("");
   const [newDomain, setNewDomain] = useState("geotechnical_foundation");
   const [newAuthors, setNewAuthors] = useState("");
+  const [newAccessScope, setNewAccessScope] = useState<"public" | "authenticated" | "course" | "restricted">("authenticated");
+  const [wizardStep, setWizardStep] = useState<number>(1);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [ingestFile, setIngestFile] = useState<File | null>(null);
   const [ingestChapNum, setIngestChapNum] = useState(1);
   const [ingestChapTitle, setIngestChapTitle] = useState("Chương 1");
@@ -46,6 +49,8 @@ export const AuthorStudioPage: React.FC = () => {
   const [integrityReport, setIntegrityReport] = useState<any>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [dragBox, setDragBox] = useState<{ x1: number; y1: number; x2: number; y2: number } | null>(null);
+  const [shapeMode, setShapeMode] = useState<"rect" | "polygon">("rect");
+  const [polyPoints, setPolyPoints] = useState<[number, number][]>([]);
   const [newHsAnchor, setNewHsAnchor] = useState("");
   const [newHsType, setNewHsType] = useState("explanation");
   const [newHsExp, setNewHsExp] = useState("");
@@ -145,7 +150,7 @@ export const AuthorStudioPage: React.FC = () => {
           title: newTitle,
           domain: newDomain,
           authors: newAuthors.split(",").map((s) => s.trim()).filter(Boolean),
-          access_scope: "public",
+          access_scope: newAccessScope,
         }),
       });
       await loadBooks();
@@ -180,14 +185,25 @@ export const AuthorStudioPage: React.FC = () => {
   };
 
   const handleSaveDraggedHotspot = async () => {
-    if (!dragBox || !bookDetail || !newHsAnchor.trim()) {
-      showToast("Hãy kéo chọn vùng trên trang PDF và nhập văn bản neo trước.");
+    const hasPoly = shapeMode === "polygon" && polyPoints.length >= 3;
+    if ((!dragBox && !hasPoly) || !bookDetail || !newHsAnchor.trim()) {
+      showToast("Hãy kéo vùng chữ nhật hoặc chấm tối thiểu 3 đỉnh đa giác trên trang PDF và nhập văn bản neo.");
       return;
     }
-    const x = Math.min(dragBox.x1, dragBox.x2);
-    const y = Math.min(dragBox.y1, dragBox.y2);
-    const w = Math.max(0.03, Math.abs(dragBox.x2 - dragBox.x1));
-    const h = Math.max(0.02, Math.abs(dragBox.y2 - dragBox.y1));
+    let x = 0, y = 0, w = 0.05, h = 0.05;
+    if (hasPoly) {
+      const xs = polyPoints.map((p) => p[0]);
+      const ys = polyPoints.map((p) => p[1]);
+      x = Math.min(...xs);
+      y = Math.min(...ys);
+      w = Math.max(0.03, Math.max(...xs) - x);
+      h = Math.max(0.02, Math.max(...ys) - y);
+    } else if (dragBox) {
+      x = Math.min(dragBox.x1, dragBox.x2);
+      y = Math.min(dragBox.y1, dragBox.y2);
+      w = Math.max(0.03, Math.abs(dragBox.x2 - dragBox.x1));
+      h = Math.max(0.02, Math.abs(dragBox.y2 - dragBox.y1));
+    }
     try {
       await apiFetch("/hotspots", {
         method: "POST",
@@ -200,6 +216,7 @@ export const AuthorStudioPage: React.FC = () => {
           y: Number(y.toFixed(4)),
           w: Number(w.toFixed(4)),
           h: Number(h.toFixed(4)),
+          polygon: hasPoly ? polyPoints.map((p) => [Number(p[0].toFixed(4)), Number(p[1].toFixed(4))]) : undefined,
           hotspot_type: newHsType,
           resource_ids: newHsResId ? [newHsResId] : [],
           explanation: newHsExp || undefined,
@@ -207,12 +224,30 @@ export const AuthorStudioPage: React.FC = () => {
         }),
       });
       setDragBox(null);
+      setPolyPoints([]);
       setNewHsAnchor("");
       setNewHsExp("");
       await loadHotspotsOnPage();
       showToast("Đã tạo hotspot mới ở trạng thái Nháp (Draft).");
     } catch (err: any) {
       showToast(err.message);
+    }
+  };
+
+  const nudgeHotspotGeometry = async (hs: any, dx = 0, dy = 0, dw = 0, dh = 0) => {
+    const clamp = (v: number, mn: number, mx: number) => Number(Math.min(mx, Math.max(mn, v)).toFixed(4));
+    const nx = clamp((hs.x || 0) + dx, 0, 0.95);
+    const ny = clamp((hs.y || 0) + dy, 0, 0.95);
+    const nw = clamp((hs.w || 0.05) + dw, 0.02, 1 - nx);
+    const nh = clamp((hs.h || 0.03) + dh, 0.02, 1 - ny);
+    try {
+      await apiFetch(`/hotspots/${hs.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ x: nx, y: ny, w: nw, h: nh }),
+      });
+      await loadHotspotsOnPage();
+    } catch (err: any) {
+      showToast(err.message || "Không thể chỉnh tọa độ hotspot");
     }
   };
 
@@ -281,14 +316,59 @@ export const AuthorStudioPage: React.FC = () => {
           </select>
         </div>
 
+        {/* 7-Step Author Wizard Progress Bar + Mode Switcher */}
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="font-extrabold text-slate-800">Quy trình Biên soạn Chuẩn 7 Bước:</span>
+            <button
+              type="button"
+              onClick={() => setShowAdvanced(!showAdvanced)}
+              className="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-50"
+            >
+              {showAdvanced ? "Ẩn cài đặt kỹ thuật nâng cao" : "Hiện cài đặt kỹ thuật nâng cao"}
+            </button>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5 text-[11px] font-bold">
+            {[
+              { step: 1, label: "1. Tạo sách", goTab: "wizard" as const },
+              { step: 2, label: "2. Nhập tài liệu", goTab: "wizard" as const },
+              { step: 3, label: "3. Phân tích tự động", goTab: "wizard" as const },
+              { step: 4, label: "4. Phân loại học liệu", goTab: "coverage" as const },
+              { step: 5, label: "5. Biên tập Hotspot", goTab: "hotspots" as const },
+              { step: 6, label: "6. Kiểm duyệt", goTab: "hotspots" as const },
+              { step: 7, label: "7. Xuất bản", goTab: "wizard" as const },
+            ].map((s) => (
+              <button
+                key={s.step}
+                type="button"
+                onClick={() => {
+                  setWizardStep(s.step);
+                  setTab(s.goTab);
+                }}
+                className={`rounded-xl border px-2.5 py-2 text-left transition ${
+                  wizardStep === s.step
+                    ? "border-[#0B4F8A] bg-sky-50 text-[#0B4F8A]"
+                    : "border-slate-200 bg-slate-50 text-slate-600 hover:bg-white"
+                }`}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Sub-nav Tabs */}
         <div className="flex flex-wrap gap-2 text-xs font-bold">
           {[
             { id: "hotspots", label: "Biên tập Hotspot trực quan", icon: MousePointerClick },
             { id: "wizard", label: "Tạo sách mới & Nhập Word/PDF", icon: FileUp },
-            { id: "coverage", label: `Ma trận phạm vi học liệu (${coverage.length})`, icon: Layers },
-            { id: "flags", label: `Đề nghị tác giả rà soát (${flags.length})`, icon: AlertTriangle },
-            { id: "packages", label: "Gói .smartbook.zip & Antigravity Offline", icon: Archive },
+            ...(showAdvanced
+              ? [
+                  { id: "coverage", label: `Ma trận phạm vi học liệu (${coverage.length})`, icon: Layers },
+                  { id: "flags", label: `Đề nghị tác giả rà soát (${flags.length})`, icon: AlertTriangle },
+                  { id: "packages", label: "Gói .smartbook.zip & Antigravity Offline", icon: Archive },
+                ]
+              : []),
           ].map((t) => {
             const Icon = t.icon;
             return (
@@ -350,17 +430,50 @@ export const AuthorStudioPage: React.FC = () => {
                 </button>
               </div>
 
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-slate-50 rounded-xl px-3 py-2 border border-slate-200">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-bold text-slate-700">Chế độ vẽ vùng:</span>
+                  <button
+                    type="button"
+                    onClick={() => { setShapeMode("rect"); setPolyPoints([]); }}
+                    className={`rounded-lg px-2.5 py-1 font-semibold ${shapeMode === "rect" ? "bg-[#0B4F8A] text-white" : "bg-white border border-slate-200 text-slate-700"}`}
+                  >
+                    Hình chữ nhật (Kéo)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setShapeMode("polygon"); setDragBox(null); }}
+                    className={`rounded-lg px-2.5 py-1 font-semibold ${shapeMode === "polygon" ? "bg-[#0B4F8A] text-white" : "bg-white border border-slate-200 text-slate-700"}`}
+                  >
+                    Đa giác (Chấm {polyPoints.length} điểm)
+                  </button>
+                  {polyPoints.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => setPolyPoints([])}
+                      className="text-rose-600 font-semibold hover:underline ml-1"
+                    >
+                      Xóa điểm
+                    </button>
+                  )}
+                </div>
+              </div>
+
               <div className="relative inline-block border border-slate-300 rounded overflow-hidden select-none bg-slate-100">
                 <canvas
                   ref={canvasRef}
                   onMouseDown={(e) => {
                     const rect = e.currentTarget.getBoundingClientRect();
-                    const nx = (e.clientX - rect.left) / rect.width;
-                    const ny = (e.clientY - rect.top) / rect.height;
-                    setDragBox({ x1: nx, y1: ny, x2: nx, y2: ny });
+                    const nx = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+                    const ny = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+                    if (shapeMode === "polygon") {
+                      setPolyPoints((prev) => [...prev, [nx, ny]]);
+                    } else {
+                      setDragBox({ x1: nx, y1: ny, x2: nx, y2: ny });
+                    }
                   }}
                   onMouseMove={(e) => {
-                    if (!dragBox || e.buttons !== 1) return;
+                    if (shapeMode !== "rect" || !dragBox || e.buttons !== 1) return;
                     const rect = e.currentTarget.getBoundingClientRect();
                     const nx = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
                     const ny = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
@@ -393,6 +506,18 @@ export const AuthorStudioPage: React.FC = () => {
                     }}
                     className="pointer-events-none absolute border-2 border-dashed border-amber-600 bg-amber-300/25"
                   />
+                )}
+
+                {polyPoints.length > 0 && (
+                  <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
+                    <polygon
+                      points={polyPoints.map((p) => `${p[0] * 100},${p[1] * 100}`).join(" ")}
+                      fill="rgba(217, 119, 6, 0.25)"
+                      stroke="#D97706"
+                      strokeWidth="0.7"
+                      strokeDasharray="2 1"
+                    />
+                  </svg>
                 )}
               </div>
 
@@ -472,6 +597,17 @@ export const AuthorStudioPage: React.FC = () => {
                       <div className="text-[10px] font-mono text-slate-500">
                         x={h.x}, y={h.y}, w={h.w}, h={h.h} • {h.hotspot_type}
                       </div>
+                      <div className="flex flex-wrap items-center gap-1 text-[10px]">
+                        <span className="text-slate-500">Dịch/Cỡ:</span>
+                        <button type="button" onClick={() => nudgeHotspotGeometry(h, -0.02, 0)} className="rounded border px-1.5 py-0.5 hover:bg-slate-50">←</button>
+                        <button type="button" onClick={() => nudgeHotspotGeometry(h, 0.02, 0)} className="rounded border px-1.5 py-0.5 hover:bg-slate-50">→</button>
+                        <button type="button" onClick={() => nudgeHotspotGeometry(h, 0, -0.02)} className="rounded border px-1.5 py-0.5 hover:bg-slate-50">↑</button>
+                        <button type="button" onClick={() => nudgeHotspotGeometry(h, 0, 0.02)} className="rounded border px-1.5 py-0.5 hover:bg-slate-50">↓</button>
+                        <button type="button" onClick={() => nudgeHotspotGeometry(h, 0, 0, 0.02, 0)} className="rounded border px-1.5 py-0.5 hover:bg-slate-50">W+</button>
+                        <button type="button" onClick={() => nudgeHotspotGeometry(h, 0, 0, -0.02, 0)} className="rounded border px-1.5 py-0.5 hover:bg-slate-50">W-</button>
+                        <button type="button" onClick={() => nudgeHotspotGeometry(h, 0, 0, 0, 0.02)} className="rounded border px-1.5 py-0.5 hover:bg-slate-50">H+</button>
+                        <button type="button" onClick={() => nudgeHotspotGeometry(h, 0, 0, 0, -0.02)} className="rounded border px-1.5 py-0.5 hover:bg-slate-50">H-</button>
+                      </div>
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {["pending_review", "approved", "published"].map((st) => (
                           <button
@@ -545,6 +681,16 @@ export const AuthorStudioPage: React.FC = () => {
                 placeholder="Danh sách tác giả (phân cách bằng dấu phẩy)"
                 className="w-full rounded-lg border border-slate-200 px-3 py-2"
               />
+              <select
+                value={newAccessScope}
+                onChange={(e) => setNewAccessScope(e.target.value as any)}
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 font-semibold"
+              >
+                <option value="authenticated">Cần đăng nhập (Mặc định khuyến nghị)</option>
+                <option value="course">Theo học phần được ghi danh</option>
+                <option value="restricted">Giới hạn đơn vị / lớp</option>
+                <option value="public">Công khai toàn trường</option>
+              </select>
               <button type="submit" className="w-full rounded-xl bg-[#0B4F8A] py-2.5 font-bold text-white hover:bg-sky-800">
                 Tạo giáo trình & Phiên bản v1.0
               </button>

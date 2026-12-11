@@ -1,6 +1,6 @@
 import React, { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { Canvas, useThree } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, useGLTF } from "@react-three/drei";
 import {
   Camera,
@@ -18,61 +18,7 @@ import {
 import type { SimulationItem } from "../types";
 import type { GeotechSceneProps, ViewerPartInfo } from "./three/types";
 import { OutdoorSkyAndLighting } from "./three/SiteEnvironment";
-import {
-  Ch1ThreePhaseAndFoundationsScene,
-  Ch2OtherSoftGroundMethodsScene,
-  Ch2PvdPreloadingVacuumScene,
-  Ch2SoilCementDsmVsJetScene,
-  Ch3GroutCurtainSleevePipeScene,
-} from "./three/scenes/GroundImprovementAndDamScenes";
-import {
-  Ch4BoredPileScene,
-  Ch4PrecastDrivenPressSteelScene,
-  Ch5DeepExcavationUrbanScene,
-  Ch6Bim4DIotDigitalTwinScene,
-} from "./three/scenes/PileExcavationAndBimScenes";
-import {
-  Ch2BambooMelaleucaPilesScene,
-  Ch2DsmDeepSoilMixingScene,
-  Ch2DynamicCompactionScene,
-  Ch2JetGroutingScene,
-  Ch2SandPilesScene,
-  Ch2SoilReplacementCushionScene,
-  Ch2SurfaceCompactionScene,
-  Ch2VacuumConsolidationScene,
-  Ch2VibroCompactionScene,
-} from "./three/scenes/Ch2ExtendedSoftGroundScenes";
-import {
-  Ch3BentoniteSlurryTrenchScene,
-  Ch3RockGroutingCurtainScene,
-  Ch3SleevePipeSandGravelScene,
-  Ch4DrivenPrecastPileScene,
-  Ch4StaticPilePressingScene,
-  Ch4SteelPileConstructionScene,
-  Ch4VibratoryPileDrivingScene,
-  Ch5BarretteDiaphragmWallScene,
-  Ch5BottomSealingPlugScene,
-  Ch5GroundAnchorsScene,
-  Ch5LarsenSheetPileStrutScene,
-  Ch5PrestressedConcreteSheetPileScene,
-  Ch6PlaxisStagedAnalysisScene,
-} from "./three/scenes/Ch3To6ExtendedTechniqueScenes";
-import {
-  Ch1ShallowFoundationsStressScene,
-  Ch1WeakVsPermeableSoilScene,
-  Ch2PvdSandDrainageScene,
-  Ch2PvdSurchargeEmbankmentScene,
-  Ch2SoilCementQcScene,
-  Ch3GroutingIncidentsTable37Scene,
-  Ch3GroutingTopDownCirculatingScene,
-  Ch4BoredPileDefectsScene,
-  Ch4BoredPileDryMethodScene,
-  Ch4BoredPileQcTestingScene,
-  Ch4PrecastLiftingSplicingScene,
-  Ch5ExcavationTopDownHazardsScene,
-  Ch5OpenCutSlopeDewateringScene,
-  Ch6IotDmsGisMonitoringScene,
-} from "./three/scenes/Part2ExtendedScenes";
+import { resolveSimulationSceneComponent } from "./three/SimulationRegistry";
 
 export type { ViewerPartInfo };
 
@@ -127,10 +73,103 @@ const CameraRig: React.FC<{ preset: string; slug: string; controlsRef: React.Ref
   return null;
 };
 
-const GLBModelNode: React.FC<{ url: string; clippingPlanes: THREE.Plane[] }> = ({ url, clippingPlanes }) => {
-  const gltf = useGLTF(url);
+interface GLBModelProps {
+  url: string;
+  clippingPlanes: THREE.Plane[];
+  isPlaying: boolean;
+  speed: number;
+  stageIdx: number;
+  maxStage: number;
+  activeClipName: string;
+  showSoil: boolean;
+  showEquipment: boolean;
+  showStructure: boolean;
+  onClipsLoaded?: (names: string[]) => void;
+  onSelectPart?: (info: ViewerPartInfo) => void;
+}
+
+const GLBModelNode: React.FC<GLBModelProps> = ({
+  url,
+  clippingPlanes,
+  isPlaying,
+  speed,
+  stageIdx,
+  maxStage,
+  activeClipName,
+  showSoil,
+  showEquipment,
+  showStructure,
+  onClipsLoaded,
+  onSelectPart,
+}) => {
+  const gltf = useGLTF(url) as any;
+  const mixerRef = useRef<THREE.AnimationMixer | null>(null);
+  const actionsRef = useRef<Record<string, THREE.AnimationAction>>({});
+
+  useEffect(() => {
+    const names: string[] = (gltf.animations || []).map((c: THREE.AnimationClip) => c.name || "Clip");
+    onClipsLoaded?.(names);
+    if (!gltf.animations || gltf.animations.length === 0) return;
+
+    const mixer = new THREE.AnimationMixer(gltf.scene);
+    mixerRef.current = mixer;
+    const map: Record<string, THREE.AnimationAction> = {};
+    gltf.animations.forEach((clip: THREE.AnimationClip) => {
+      const act = mixer.clipAction(clip);
+      act.setLoop(THREE.LoopRepeat, Infinity);
+      map[clip.name || "Clip"] = act;
+    });
+    actionsRef.current = map;
+
+    const picked = map[activeClipName] || map[names[0]];
+    if (picked) {
+      Object.values(map).forEach((a) => a.stop());
+      picked.play();
+    }
+    return () => {
+      mixer.stopAllAction();
+    };
+  }, [gltf, activeClipName]);
+
+  useEffect(() => {
+    const actions = Object.values(actionsRef.current);
+    const activeAction = actionsRef.current[activeClipName] || actions[0];
+    if (!isPlaying && activeAction && mixerRef.current) {
+      const dur = activeAction.getClip().duration || 1.0;
+      const ratio = maxStage > 1 ? (stageIdx - 1) / (maxStage - 1) : 0;
+      mixerRef.current.setTime(dur * Math.max(0, Math.min(0.99, ratio)));
+    }
+  }, [stageIdx, maxStage, isPlaying, activeClipName]);
+
+  useFrame((_, delta) => {
+    if (mixerRef.current && isPlaying) {
+      mixerRef.current.update(delta * speed);
+    }
+  });
+
   useEffect(() => {
     gltf.scene.traverse((obj: any) => {
+      const lower = String(obj.name || "").toLowerCase();
+      if (lower.startsWith("soil_") || lower.includes("water_table") || lower.includes("plinth")) {
+        obj.visible = showSoil;
+      } else if (
+        lower.includes("rig") ||
+        lower.includes("crane") ||
+        lower.includes("mixer") ||
+        lower.includes("slurry") ||
+        lower.includes("desander") ||
+        lower.includes("excavator")
+      ) {
+        obj.visible = showEquipment;
+      } else if (
+        lower.includes("casing") ||
+        lower.includes("rebar") ||
+        lower.includes("tremie") ||
+        lower.includes("concrete") ||
+        lower.includes("sonic")
+      ) {
+        obj.visible = showStructure;
+      }
       if (obj.isMesh && obj.material) {
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
         mats.forEach((m: any) => {
@@ -141,111 +180,38 @@ const GLBModelNode: React.FC<{ url: string; clippingPlanes: THREE.Plane[] }> = (
         });
       }
     });
-  }, [gltf, clippingPlanes]);
-  return <primitive object={gltf.scene} />;
+  }, [gltf, clippingPlanes, showSoil, showEquipment, showStructure]);
+
+  return (
+    <primitive
+      object={gltf.scene}
+      rotation={[-Math.PI / 2, 0, 0]}
+      onClick={(e: any) => {
+        e.stopPropagation();
+        if (onSelectPart && e.object?.name) {
+          const lower = String(e.object.name).toLowerCase();
+          const cat: ViewerPartInfo["category"] =
+            lower.includes("soil") || lower.includes("water")
+              ? "Địa tầng"
+              : lower.includes("rig") || lower.includes("crane") || lower.includes("mixer") || lower.includes("slurry")
+              ? "Thiết bị"
+              : "Kết cấu";
+          onSelectPart({
+            id: String(e.object.name),
+            name: String(e.object.name).replace(/_/g, " "),
+            category: cat,
+            role: "Thành phần hình học trích xuất từ mô hình Blender PBR gốc.",
+            specs: "Hỗ trợ mặt cắt địa chất X/Y/Z và AnimationMixer theo giai đoạn.",
+          });
+        }
+      }}
+    />
+  );
 };
 
 const GeotechSceneRouter: React.FC<GeotechSceneProps> = (props) => {
-  const { slug } = props;
-  // Exact mapping for all 45 textbook techniques across Chapters 1-6
-  switch (slug) {
-    case "ch1-three-phase-soil-foundations":
-      return <Ch1ThreePhaseAndFoundationsScene {...props} />;
-    case "ch1-shallow-foundations-stress":
-      return <Ch1ShallowFoundationsStressScene {...props} />;
-    case "ch1-weak-vs-permeable-soil":
-      return <Ch1WeakVsPermeableSoilScene {...props} />;
-    case "ch2-surface-compaction":
-      return <Ch2SurfaceCompactionScene {...props} />;
-    case "ch2-dynamic-compaction":
-      return <Ch2DynamicCompactionScene {...props} />;
-    case "ch2-vibro-compaction":
-      return <Ch2VibroCompactionScene {...props} />;
-    case "ch2-soil-replacement-cushion":
-      return <Ch2SoilReplacementCushionScene {...props} />;
-    case "ch2-pvd-sand-drainage":
-      return <Ch2PvdSandDrainageScene {...props} />;
-    case "ch2-pvd-surcharge-embankment":
-      return <Ch2PvdSurchargeEmbankmentScene {...props} />;
-    case "ch2-pvd-preloading-vacuum":
-      return <Ch2PvdPreloadingVacuumScene {...props} />;
-    case "ch2-vacuum-consolidation":
-      return <Ch2VacuumConsolidationScene {...props} />;
-    case "ch2-sand-piles":
-      return <Ch2SandPilesScene {...props} />;
-    case "ch2-bamboo-melaleuca-piles":
-      return <Ch2BambooMelaleucaPilesScene {...props} />;
-    case "ch2-dsm-deep-soil-mixing":
-      return <Ch2DsmDeepSoilMixingScene {...props} />;
-    case "ch2-jet-grouting":
-      return <Ch2JetGroutingScene {...props} />;
-    case "ch2-soil-cement-qc":
-      return <Ch2SoilCementQcScene {...props} />;
-    case "ch2-soil-cement-dsm-vs-jet":
-      return <Ch2SoilCementDsmVsJetScene {...props} />;
-    case "ch2-other-soft-ground-methods":
-      return <Ch2OtherSoftGroundMethodsScene {...props} />;
-    case "ch3-rock-grouting-curtain":
-      return <Ch3RockGroutingCurtainScene {...props} />;
-    case "ch3-grouting-topdown-circulating":
-      return <Ch3GroutingTopDownCirculatingScene {...props} />;
-    case "ch3-sleeve-pipe-sand-gravel":
-      return <Ch3SleevePipeSandGravelScene {...props} />;
-    case "ch3-grouting-incidents-table37":
-      return <Ch3GroutingIncidentsTable37Scene {...props} />;
-    case "ch3-bentonite-slurry-trench":
-      return <Ch3BentoniteSlurryTrenchScene {...props} />;
-    case "ch3-grout-curtain-sleeve-pipe":
-      return <Ch3GroutCurtainSleevePipeScene {...props} />;
-    case "ch4-precast-lifting-splicing":
-      return <Ch4PrecastLiftingSplicingScene {...props} />;
-    case "ch4-driven-precast-pile":
-      return <Ch4DrivenPrecastPileScene {...props} />;
-    case "ch4-static-pile-pressing":
-      return <Ch4StaticPilePressingScene {...props} />;
-    case "ch4-vibratory-pile-driving":
-      return <Ch4VibratoryPileDrivingScene {...props} />;
-    case "ch4-bored-pile-construction":
-      return <Ch4BoredPileScene {...props} />;
-    case "ch4-bored-pile-dry-method":
-      return <Ch4BoredPileDryMethodScene {...props} />;
-    case "ch4-bored-pile-qc-testing":
-      return <Ch4BoredPileQcTestingScene {...props} />;
-    case "ch4-bored-pile-defects":
-      return <Ch4BoredPileDefectsScene {...props} />;
-    case "ch4-steel-pile-construction":
-      return <Ch4SteelPileConstructionScene {...props} />;
-    case "ch4-precast-driven-press-steel":
-      return <Ch4PrecastDrivenPressSteelScene {...props} />;
-    case "ch5-open-cut-slope-dewatering":
-      return <Ch5OpenCutSlopeDewateringScene {...props} />;
-    case "ch5-larsen-sheet-pile-strut":
-      return <Ch5LarsenSheetPileStrutScene {...props} />;
-    case "ch5-prestressed-concrete-sheet-pile":
-      return <Ch5PrestressedConcreteSheetPileScene {...props} />;
-    case "ch5-barrette-diaphragm-wall":
-      return <Ch5BarretteDiaphragmWallScene {...props} />;
-    case "ch5-ground-anchors":
-      return <Ch5GroundAnchorsScene {...props} />;
-    case "ch5-bottom-sealing-plug":
-      return <Ch5BottomSealingPlugScene {...props} />;
-    case "ch5-excavation-topdown-hazards":
-      return <Ch5ExcavationTopDownHazardsScene {...props} />;
-    case "ch5-deep-excavation-urban":
-      return <Ch5DeepExcavationUrbanScene {...props} />;
-    case "ch6-plaxis-staged-analysis":
-      return <Ch6PlaxisStagedAnalysisScene {...props} />;
-    case "ch6-iot-dms-gis-monitoring":
-      return <Ch6IotDmsGisMonitoringScene {...props} />;
-    case "ch6-bim4d-iot-digital-twin":
-      return <Ch6Bim4DIotDigitalTwinScene {...props} />;
-    default:
-      if (slug.includes("ch1")) return <Ch1ThreePhaseAndFoundationsScene {...props} />;
-      if (slug.includes("ch3")) return <Ch3GroutCurtainSleevePipeScene {...props} />;
-      if (slug.includes("ch5")) return <Ch5DeepExcavationUrbanScene {...props} />;
-      if (slug.includes("ch6")) return <Ch6Bim4DIotDigitalTwinScene {...props} />;
-      return <Ch4BoredPileScene {...props} />;
-  }
+  const SceneComp = resolveSimulationSceneComponent(props.slug);
+  return <SceneComp {...props} />;
 };
 
 const Engineering2DCrossSection: React.FC<{ simulation: SimulationItem; stageIdx: number; beforeMode: boolean }> = ({
@@ -396,13 +362,22 @@ const Engineering2DCrossSection: React.FC<{ simulation: SimulationItem; stageIdx
 interface Web3DViewerProps {
   simulation: SimulationItem;
   compact?: boolean;
+  externalStageIdx?: number;
+  externalCameraPreset?: string;
 }
 
-export const Web3DViewer: React.FC<Web3DViewerProps> = ({ simulation, compact = false }) => {
+export const Web3DViewer: React.FC<Web3DViewerProps> = ({
+  simulation,
+  compact = false,
+  externalStageIdx,
+  externalCameraPreset,
+}) => {
   const [webglOk] = useState(() => hasWebGLSupport());
   const [mode2D, setMode2D] = useState(!webglOk);
   const [highQuality, setHighQuality] = useState(true);
   const [useGlbMode, setUseGlbMode] = useState(false);
+  const [glbClips, setGlbClips] = useState<string[]>([]);
+  const [activeClipName, setActiveClipName] = useState("");
 
   const [preset, setPreset] = useState("overview");
   const [stageIdx, setStageIdx] = useState(1);
@@ -444,6 +419,19 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({ simulation, compact = 
     setClipY(8);
     setClipZ(8);
   }, [simulation.slug]);
+
+  useEffect(() => {
+    if (externalStageIdx !== undefined && externalStageIdx >= 1) {
+      setStageIdx(externalStageIdx);
+      setIsPlaying(false);
+    }
+  }, [externalStageIdx]);
+
+  useEffect(() => {
+    if (externalCameraPreset) {
+      setPreset(externalCameraPreset);
+    }
+  }, [externalCameraPreset]);
 
   const controlsRef = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -494,6 +482,20 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({ simulation, compact = 
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          {useGlbMode && glbClips.length > 0 && (
+            <select
+              aria-label="Chọn animation clip GLB"
+              value={activeClipName}
+              onChange={(e) => setActiveClipName(e.target.value)}
+              className="rounded-md border border-purple-200 bg-purple-50 px-2 py-1 font-semibold text-purple-900"
+            >
+              {glbClips.map((cn) => (
+                <option key={cn} value={cn}>
+                  Clip: {cn}
+                </option>
+              ))}
+            </select>
+          )}
           {simulation.glb_url && !mode2D && (
             <button
               type="button"
@@ -576,7 +578,23 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({ simulation, compact = 
                 }
               >
                 <Suspense fallback={null}>
-                  <GLBModelNode url={simulation.glb_url} clippingPlanes={clippingPlanes} />
+                  <GLBModelNode
+                    url={simulation.glb_url}
+                    clippingPlanes={clippingPlanes}
+                    isPlaying={isPlaying}
+                    speed={speed}
+                    stageIdx={stageIdx}
+                    maxStage={maxStage}
+                    activeClipName={activeClipName}
+                    showSoil={showSoil}
+                    showEquipment={showEquipment}
+                    showStructure={showStructure}
+                    onClipsLoaded={(names) => {
+                      setGlbClips(names);
+                      if (!activeClipName && names.length > 0) setActiveClipName(names[0]);
+                    }}
+                    onSelectPart={setSelectedPart}
+                  />
                 </Suspense>
               </GlbErrorBoundary>
             ) : (

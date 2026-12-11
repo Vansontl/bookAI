@@ -1,0 +1,73 @@
+{
+  "results": [
+    {
+      "check": "Backend RBAC rejects student token on Factory/Admin/Teaching mutations (403)",
+      "status": "PASS",
+      "detail": "factory=403, admin=403, teaching=403"
+    },
+    {
+      "check": "V3 Student Home clean design (no technical stats, auth gate intact)",
+      "status": "PASS",
+      "detail": "ok=True"
+    },
+    {
+      "check": "Guest blocked from Reader PDF canvases",
+      "status": "PASS",
+      "detail": "gate=True"
+    },
+    {
+      "check": "Student login mounts V3 3D FlipBook Reader with PDF.js canvases",
+      "status": "PASS",
+      "detail": "canvas=2"
+    },
+    {
+      "check": "SmartBook Reader V3 4 Modes (3D / Focus / Verbatim Listen / AI Tutor)",
+      "status": "PASS",
+      "detail": "focus=True, listen=True, tutor=True"
+    },
+    {
+      "check": "Smart Classroom 3D renders synchronized lesson stages + Avatar + WebGL canvas",
+      "status": "PASS",
+      "detail": "canvas=2"
+    },
+    {
+      "check": "Virtual Lab Ch.4 Flagship renders WebGL + Video 3D Blender + dynamic tabs",
+      "status": "PASS",
+      "detail": "lab_ok=True"
+    },
+    {
+      "check": "Oral Viva Exam Coach integrates TLU AI Tutor Minh Anh",
+      "status": "PASS",
+      "detail": "viva=True"
+    },
+    {
+      "check": "Avatar Studio loads MuseTalk GPU health, Flow character states & Pronunciation check",
+      "status": "PASS",
+      "detail": "av_ok=True"
+    },
+    {
+      "check": "Teaching Studio displays Smart Classroom & Lesson Studio Builder",
+      "status": "PASS",
+      "detail": "tch=True"
+    },
+    {
+      "check": "Author Studio 7-Step Wizard loads",
+      "status": "PASS",
+      "detail": "studio=True"
+    },
+    {
+      "check": "Admin Center loads V3 RBAC & SQLite Snapshot controls",
+      "status": "PASS",
+      "detail": "admin=True"
+    },
+    {
+      "check": "Mobile 390x844 layouts (Home, Classroom, Reader) have zero horizontal overflow",
+      "status": "PASS",
+      "detail": "home=(390<=390), cls=(390<=390), reader=(390<=390)"
+    }
+  ],
+  "unexpected_console_errors": [],
+  "page_errors": [],
+  "server_500s": [],
+  "all_passed": true
+}

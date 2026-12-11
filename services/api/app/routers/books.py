@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
-from ..auth import ensure_book_access, get_current_user_optional
+from ..auth import ensure_book_access, get_current_user_optional, is_privileged_editor
 from ..config import ROOT_DIR, settings
 from ..database import get_db
 from ..tts_service import (
@@ -75,7 +75,13 @@ def list_books(
 
     books = books_q.order_by(Book.created_at.asc()).all()
     results = []
+    is_editor = is_privileged_editor(roles)
     for b in books:
+        if b.access_scope == "restricted" and not is_editor:
+            try:
+                ensure_book_access(b.access_scope, ctx, db=db, book_obj=b)
+            except HTTPException:
+                continue
         if q:
             q_low = q.lower()
             hay = f"{b.title} {b.subtitle or ''} {b.description or ''} {' '.join(b.authors_json or [])}".lower()
@@ -86,7 +92,6 @@ def list_books(
             ver = db.query(BookVersion).filter(BookVersion.book_id == b.id).first()
 
         # Filter unpublished for guests/students unless allowed
-        is_editor = bool({"system_admin", "lecturer", "author", "editor", "reviewer"}.intersection(roles))
         if b.status != "published" and not is_editor:
             continue
 
@@ -163,7 +168,9 @@ def get_book_detail(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
+    _, roles = ctx
+    editor = is_privileged_editor(roles)
 
     ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     if not ver:
@@ -186,7 +193,10 @@ def get_book_detail(
         })
 
     sources = db.query(SourceFile).filter(SourceFile.book_version_id == ver.id).order_by(SourceFile.chapter_number).all()
-    sims = db.query(Simulation).filter(Simulation.book_id == book.id).all()
+    sim_q = db.query(Simulation).filter(Simulation.book_id == book.id)
+    if not editor:
+        sim_q = sim_q.filter(Simulation.status.in_(["approved", "published"]))
+    sims = sim_q.all()
     rq_count = db.query(func.count(ReviewQuestion.id)).filter(ReviewQuestion.book_version_id == ver.id).scalar()
     fig_count = db.query(func.count(Figure.id)).filter(Figure.book_version_id == ver.id).scalar()
     tbl_count = db.query(func.count(TableCatalog.id)).filter(TableCatalog.book_version_id == ver.id).scalar()
@@ -288,7 +298,7 @@ def stream_book_pdf(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     if not ver or not ver.approved_pdf_path:
         raise HTTPException(status_code=404, detail="Giáo trình chưa có bản PDF.")
@@ -307,7 +317,7 @@ def get_page_map(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     if not ver:
         return {"pages": []}
@@ -339,7 +349,7 @@ def get_page_bundle(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     if not ver:
         raise HTTPException(status_code=404, detail="Chưa có phiên bản.")
@@ -348,10 +358,10 @@ def get_page_bundle(
         raise HTTPException(status_code=404, detail=f"Không tồn tại trang PDF {pdf_page_index}.")
 
     _, roles = ctx
-    is_editor = bool({"system_admin", "lecturer", "author", "editor", "reviewer"}.intersection(roles))
+    is_editor = is_privileged_editor(roles)
     hs_q = db.query(Hotspot).filter(Hotspot.book_version_id == ver.id, Hotspot.pdf_page_index == pdf_page_index)
     if not (include_draft_hotspots and is_editor):
-        hs_q = hs_q.filter(Hotspot.status.in_(["approved", "published", "pending_review"]))
+        hs_q = hs_q.filter(Hotspot.status.in_(["approved", "published"]))
     hotspots = hs_q.all()
 
     res_ids = []
@@ -360,7 +370,13 @@ def get_page_bundle(
     links = db.query(ResourceLink).filter(ResourceLink.book_version_id == ver.id, ResourceLink.pdf_page_index == pdf_page_index).all()
     for l in links:
         res_ids.append(l.resource_id)
-    resources = db.query(Resource).filter(Resource.id.in_(list(set(res_ids)))).all() if res_ids else []
+    if res_ids:
+        rq = db.query(Resource).filter(Resource.id.in_(list(set(res_ids))))
+        if not (include_draft_hotspots and is_editor):
+            rq = rq.filter(Resource.status.in_(["approved", "published"]))
+        resources = rq.all()
+    else:
+        resources = []
     res_map = {
         r.id: {
             "id": r.id,
@@ -407,6 +423,7 @@ def get_page_bundle(
                 "explanation": h.explanation,
                 "source_ref": h.source_ref,
                 "status": h.status,
+                "expert_verified": bool(getattr(h, "expert_verified", False)),
             }
             for h in hotspots
         ],
@@ -450,7 +467,7 @@ def _resolve_accessible_page(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     if not ver:
         raise HTTPException(status_code=404, detail="Chưa có phiên bản.")
@@ -601,7 +618,7 @@ def search_inside_book(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     user, _ = ctx
     return search_book_content(db, q, book_id=book.id, has_user=user is not None)
 
@@ -615,7 +632,7 @@ def get_author_review_flags(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     if not ver:
         return {"items": []}
@@ -645,7 +662,7 @@ def get_coverage_matrix(
     book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not book:
         raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
-    ensure_book_access(book.access_scope, ctx)
+    ensure_book_access(book.access_scope, ctx, db=db, book_obj=book)
     ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     if not ver:
         return {"items": []}

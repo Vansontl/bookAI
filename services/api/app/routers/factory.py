@@ -52,7 +52,10 @@ def list_assets(category: str | None = None, db: Session = Depends(get_db)):
 
 
 @router.get("/scenes")
-def list_scene_specs(db: Session = Depends(get_db)):
+def list_scene_specs(
+    _ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "producer", "author", "editor", "reviewer", "system_admin", "unit_admin")),
+    db: Session = Depends(get_db),
+):
     rows = db.query(SceneSpecRecord).order_by(SceneSpecRecord.chapter_ref, SceneSpecRecord.scene_id).all()
     return {
         "items": [
@@ -115,7 +118,10 @@ def upsert_scene_spec(
 
 
 @router.get("/jobs")
-def list_render_jobs(db: Session = Depends(get_db)):
+def list_render_jobs(
+    _ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "producer", "author", "editor", "reviewer", "system_admin", "unit_admin")),
+    db: Session = Depends(get_db),
+):
     rows = db.query(RenderJob, SceneSpecRecord).join(SceneSpecRecord, RenderJob.scene_spec_id == SceneSpecRecord.id).order_by(RenderJob.created_at.desc()).all()
     return {
         "items": [

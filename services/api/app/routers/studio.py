@@ -29,6 +29,8 @@ from ..models import (
     Resource,
     ReviewQuestion,
     Section,
+    Simulation,
+    SmartLesson,
     SourceFile,
     User,
 )
@@ -99,6 +101,11 @@ async def ingest_book_document(
     ver = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).first()
     if not ver:
         raise HTTPException(status_code=404, detail="Không tìm thấy phiên bản giáo trình.")
+    if ver.status in {"approved", "published"}:
+        raise HTTPException(
+            status_code=409,
+            detail="Phiên bản đã phê duyệt/xuất bản là bất biến. Hãy tạo phiên bản mới (/studio/books/{book_id}/versions) để cập nhật.",
+        )
 
     raw = await file.read()
     if len(raw) > 80 * 1024 * 1024:
@@ -274,8 +281,35 @@ async def ingest_book_document(
     }
 
 
+class NewVersionBody(BaseModel):
+    version_label: str
+
+
+@router.post("/studio/books/{book_id}/versions", status_code=201)
+def create_book_version(
+    book_id: str,
+    body: NewVersionBody,
+    ctx: tuple[User, list[str]] = Depends(require_roles("lecturer", "author", "editor", "system_admin")),
+    db: Session = Depends(get_db),
+):
+    """Create a new mutable draft version while keeping previously published versions immutable."""
+    user, _ = ctx
+    book = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
+    if not book:
+        raise HTTPException(status_code=404, detail="Không tìm thấy giáo trình.")
+    existing = db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.version_label == body.version_label.strip()).first()
+    if existing:
+        raise HTTPException(status_code=400, detail="Nhãn phiên bản đã tồn tại.")
+    db.query(BookVersion).filter(BookVersion.book_id == book.id, BookVersion.is_current.is_(True)).update({"is_current": False})
+    nv = BookVersion(book_id=book.id, version_label=body.version_label.strip(), status="draft", is_current=True)
+    db.add(nv)
+    db.add(AuditLog(actor_user_id=user.id, action="create_book_version", entity_type="book_version", entity_id=nv.id, details_json={"version_label": nv.version_label}))
+    db.commit()
+    return {"book_id": book.id, "version_id": nv.id, "version_label": nv.version_label, "status": nv.status}
+
+
 class ReviewTransitionBody(BaseModel):
-    target_type: str  # book_version | hotspot | resource | simulation | review_question | practice_question
+    target_type: str  # book_version | hotspot | resource | simulation | smart_lesson | review_question
     target_id: str
     to_status: str  # draft | pending_review | revision_required | approved | published | archived
     comment: str | None = None
@@ -298,6 +332,8 @@ def transition_review_status(
         "book_version": BookVersion,
         "hotspot": Hotspot,
         "resource": Resource,
+        "simulation": Simulation,
+        "smart_lesson": SmartLesson,
         "review_question": ReviewQuestion,
     }
     cls = model_map.get(body.target_type)
@@ -312,8 +348,12 @@ def transition_review_status(
         obj.status = body.to_status
     if hasattr(obj, "review_status"):
         obj.review_status = body.to_status
+    if hasattr(obj, "expert_verified"):
+        obj.expert_verified = body.to_status in {"approved", "published"} and bool({"reviewer", "lecturer", "system_admin"}.intersection(roles))
     if hasattr(obj, "reviewed_by"):
         obj.reviewed_by = user.id
+    if hasattr(obj, "approved_by") and body.to_status in {"approved", "published"}:
+        obj.approved_by = user.id
     if body.target_type == "book_version" and body.to_status == "published":
         bk = db.query(Book).filter(Book.id == obj.book_id).first()
         if bk:

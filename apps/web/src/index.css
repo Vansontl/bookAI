@@ -1,12 +1,8 @@
+@import "./styles/tokens.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-:root {
-  --brand-primary: #0b4f8a;
-  --brand-secondary: #1e3a5f;
-  --brand-accent: #0ea5e9;
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

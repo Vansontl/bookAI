@@ -263,6 +263,7 @@ interface ReaderProps {
   highlightQuery?: string;
   onReadPageAudio?: (pageNum: number) => void;
   isAudioReading?: boolean;
+  externalFocusMode?: boolean;
 }
 
 export const Book3DFlipReader: React.FC<ReaderProps> = ({
@@ -280,6 +281,7 @@ export const Book3DFlipReader: React.FC<ReaderProps> = ({
   highlightQuery,
   onReadPageAudio,
   isAudioReading = false,
+  externalFocusMode = false,
 }) => {
   const [pdfDoc, setPdfDoc] = useState<pdfjsLib.PDFDocumentProxy | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -305,7 +307,20 @@ export const Book3DFlipReader: React.FC<ReaderProps> = ({
 
   useEffect(() => {
     setJumpInput(String(currentPage));
-  }, [currentPage]);
+    if (externalFocusMode) {
+      setZoomPage(currentPage);
+    }
+  }, [currentPage, externalFocusMode]);
+
+  useEffect(() => {
+    if (externalFocusMode) {
+      setBookOpen(true);
+      setZoomPage(currentPage);
+      setViewMode("zoom");
+    } else {
+      setViewMode("book");
+    }
+  }, [externalFocusMode]);
 
   useEffect(() => {
     let cancelled = false;

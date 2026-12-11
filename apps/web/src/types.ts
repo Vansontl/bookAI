@@ -126,6 +126,7 @@ export interface SimulationItem {
   simplification_note?: string;
   source_ref?: string;
   status: string;
+  expert_verified?: boolean;
   youtube_refs?: {
     video_id: string;
     title: string;
@@ -135,3 +136,23 @@ export interface SimulationItem {
     embed_url: string;
   }[];
 }
+
+export type WorkspaceMode = "student" | "lecturer" | "admin";
+
+export type AvatarStateName =
+  | "greeting"
+  | "idle"
+  | "listening"
+  | "thinking"
+  | "preparing"
+  | "speaking"
+  | "explaining"
+  | "presenting"
+  | "questioning"
+  | "waiting"
+  | "clarifying"
+  | "paused"
+  | "interrupted"
+  | "error";
+
+export type AvatarPlacement = "sidebar" | "floating_pip" | "collapsed" | "fullscreen" | "audio_only" | "hidden";

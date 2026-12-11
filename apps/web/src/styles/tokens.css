@@ -1,0 +1,66 @@
+/* TLU SmartBook Studio V3.0 Design Tokens */
+:root {
+  --tlu-primary: #0b4f8a;
+  --tlu-secondary: #1565a8;
+  --tlu-accent: #0284c7;
+  --tlu-red: #b71c1c;
+  --tlu-bg: #f8fafc;
+  --tlu-surface: #ffffff;
+  --tlu-surface-muted: #f1f5f9;
+  --tlu-text: #0f172a;
+  --tlu-text-muted: #475569;
+  --tlu-border: #e2e8f0;
+  --tlu-success: #15803d;
+  --tlu-warning: #b45309;
+  --tlu-error: #b91c1c;
+
+  --brand-primary: var(--tlu-primary);
+  --brand-secondary: var(--tlu-secondary);
+  --brand-accent: var(--tlu-accent);
+
+  --tlu-font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tlu-radius-sm: 0.5rem;
+  --tlu-radius-md: 0.75rem;
+  --tlu-radius-lg: 1rem;
+  --tlu-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --tlu-shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --tlu-shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="dark"] {
+  --tlu-bg: #0f172a;
+  --tlu-surface: #1e293b;
+  --tlu-surface-muted: #334155;
+  --tlu-text: #f1f5f9;
+  --tlu-text-muted: #94a3b8;
+  --tlu-border: #334155;
+  --tlu-success: #4ade80;
+  --tlu-warning: #fbbf24;
+  --tlu-error: #f87171;
+  --tlu-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --tlu-shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+body {
+  font-family: var(--tlu-font-sans);
+  background-color: var(--tlu-bg);
+  color: var(--tlu-text);
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: var(--tlu-surface) !important;
+}
+[data-theme="dark"] .bg-slate-50 {
+  background-color: var(--tlu-bg) !important;
+}
+[data-theme="dark"] .border-slate-200 {
+  border-color: var(--tlu-border) !important;
+}
+[data-theme="dark"] .text-slate-900,
+[data-theme="dark"] .text-slate-800 {
+  color: var(--tlu-text) !important;
+}
+[data-theme="dark"] .text-slate-600,
+[data-theme="dark"] .text-slate-500 {
+  color: var(--tlu-text-muted) !important;
+}

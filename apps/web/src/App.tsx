@@ -12,6 +12,8 @@ import { EquipmentLibraryPage } from "./pages/EquipmentLibraryPage";
 import { Factory3DPage } from "./pages/Factory3DPage";
 import { TeachingStudioPage } from "./pages/TeachingStudioPage";
 import { AdminCenterPage } from "./pages/AdminCenterPage";
+import { AvatarStudioPage } from "./pages/AvatarStudioPage";
+import { ClassroomPage } from "./pages/ClassroomPage";
 
 export const App: React.FC = () => {
   return (
@@ -19,7 +21,7 @@ export const App: React.FC = () => {
       <BrowserRouter>
         <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
           <Navbar />
-          <div className="flex-1">
+          <div className="flex-1 pb-16 md:pb-0">
             <Routes>
               <Route path="/" element={<LibraryPage />} />
               <Route path="/books/:bookId" element={<BookDetailPage />} />
@@ -30,6 +32,8 @@ export const App: React.FC = () => {
               <Route path="/studio" element={<AuthorStudioPage />} />
               <Route path="/factory" element={<Factory3DPage />} />
               <Route path="/teaching" element={<TeachingStudioPage />} />
+              <Route path="/classroom" element={<ClassroomPage />} />
+              <Route path="/avatar-studio" element={<AvatarStudioPage />} />
               <Route path="/admin" element={<AdminCenterPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

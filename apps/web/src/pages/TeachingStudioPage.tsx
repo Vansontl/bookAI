@@ -9,6 +9,7 @@ import {
   Plus,
   Presentation,
   QrCode,
+  Sparkles,
   Trash2,
   Users,
 } from "lucide-react";
@@ -16,6 +17,8 @@ import { apiFetch, getAuthToken } from "../lib/api";
 import { useApp } from "../context/AppContext";
 import { Web3DViewer } from "../components/Web3DViewer";
 import { AuthGateCard } from "../components/AuthGateCard";
+import { LessonStudioBuilder } from "../components/classroom/LessonStudioBuilder";
+import { SmartClassroomPlayer } from "../components/classroom/SmartClassroomPlayer";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
@@ -25,7 +28,7 @@ export const TeachingStudioPage: React.FC = () => {
   const [sims, setSims] = useState<any[]>([]);
   const [lessons, setLessons] = useState<any[]>([]);
   const [classes, setClasses] = useState<any[]>([]);
-  const [tab, setTab] = useState<"projector" | "lessons" | "classes">("projector");
+  const [tab, setTab] = useState<"projector" | "smart_classroom" | "lesson_studio" | "lessons" | "classes">("projector");
 
   // Projector annotation pen canvas
   const projContainerRef = useRef<HTMLDivElement | null>(null);
@@ -194,7 +197,9 @@ export const TeachingStudioPage: React.FC = () => {
           <div className="flex flex-wrap gap-2 text-xs font-bold">
             {[
               { id: "projector", label: "Trình chiếu lớp học (Bút vẽ)", icon: Presentation },
-              { id: "lessons", label: `Kế hoạch Bài giảng (${lessons.length})`, icon: BookOpen },
+              { id: "smart_classroom", label: "Lớp học Thông minh 3D", icon: Sparkles },
+              { id: "lesson_studio", label: "Lesson Studio & Render", icon: BookOpen },
+              { id: "lessons", label: `Kế hoạch & Xuất (${lessons.length})`, icon: BookOpen },
               { id: "classes", label: `Lớp học & Giao bài (${classes.length})`, icon: Users },
             ].map((t) => {
               const Icon = t.icon;
@@ -608,6 +613,10 @@ export const TeachingStudioPage: React.FC = () => {
             </div>
           </div>
         )}
+
+        {tab === "smart_classroom" && <SmartClassroomPlayer initialBookId={projBookId} />}
+
+        {tab === "lesson_studio" && <LessonStudioBuilder />}
       </div>
     </div>
   );

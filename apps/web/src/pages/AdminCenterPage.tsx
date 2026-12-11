@@ -3,6 +3,7 @@ import { Download, Palette, Save, Shield, Users } from "lucide-react";
 import { apiFetch, getAuthToken } from "../lib/api";
 import { useApp } from "../context/AppContext";
 import { AuthGateCard } from "../components/AuthGateCard";
+import { AdminBackupPanel, AdminUserRoleControl } from "../components/admin/AdminV3Controls";
 
 export const AdminCenterPage: React.FC = () => {
   const { user, branding, refreshBranding, showToast } = useApp();
@@ -253,6 +254,7 @@ export const AdminCenterPage: React.FC = () => {
                   <option value="public">Công khai (public)</option>
                   <option value="authenticated">Cần đăng nhập (authenticated)</option>
                   <option value="course">Theo lớp học phần (course)</option>
+                  <option value="restricted">Giới hạn đơn vị/lớp (restricted)</option>
                 </select>
               </div>
             ))}
@@ -264,19 +266,24 @@ export const AdminCenterPage: React.FC = () => {
             </h2>
             <div className="space-y-2 max-h-64 overflow-y-auto">
               {users.map((u) => (
-                <div key={u.id} className="flex items-center justify-between rounded-xl border border-slate-200 p-2.5">
+                <div key={u.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 p-2.5">
                   <div>
                     <div className="font-bold">{u.full_name}</div>
                     <div className="text-slate-500">{u.email}</div>
                   </div>
-                  <span className="rounded bg-sky-50 border border-sky-200 px-2 py-0.5 font-bold text-sky-800">
-                    {u.roles.join(", ")}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="rounded bg-sky-50 border border-sky-200 px-2 py-0.5 font-bold text-sky-800">
+                      {u.roles.join(", ")}
+                    </span>
+                    <AdminUserRoleControl targetUser={u} onUpdated={loadAdminData} />
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </div>
+
+        <AdminBackupPanel />
 
         {/* Audit Logs */}
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3 text-xs">

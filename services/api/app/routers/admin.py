@@ -1,6 +1,10 @@
 """SmartBook Admin Center: dashboard, users/roles, access control, audit logs, Excel exports."""
 from __future__ import annotations
 
+from datetime import datetime, timezone
+from pathlib import Path
+import sqlite3
+
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
@@ -9,8 +13,8 @@ from sqlalchemy.orm import Session
 
 from ..auth import require_roles
 from ..calculations import list_calculation_modules
-from ..config import settings
-from ..database import get_db
+from ..config import ROOT_DIR, settings
+from ..database import engine, get_db
 from ..exporters import export_review_workbook
 from ..models import (
     AuditLog,
@@ -96,7 +100,7 @@ def assign_role(
 
 
 class UpdateBookAccessBody(BaseModel):
-    access_scope: str  # public | authenticated | course
+    access_scope: str  # public | authenticated | course | restricted
     status: str | None = None
 
 
@@ -108,7 +112,7 @@ def update_book_access(
     db: Session = Depends(get_db),
 ):
     actor, _ = ctx
-    if body.access_scope not in {"public", "authenticated", "course"}:
+    if body.access_scope not in {"public", "authenticated", "course", "restricted"}:
         raise HTTPException(status_code=400, detail="Phạm vi truy cập không hợp lệ.")
     b = db.query(Book).filter((Book.id == book_id) | (Book.slug == book_id)).first()
     if not b:
@@ -168,3 +172,86 @@ def export_expert_review_excel(
     out_path = settings.storage_path / "exports" / "expert_review_workbook.xlsx"
     export_review_workbook(out_path, hotspots, sims, list_calculation_modules(), rqs, pqs)
     return FileResponse(str(out_path), media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", filename="TLU_SmartBook_Expert_Review.xlsx")
+
+
+@router.get("/backups")
+def list_backups(
+    _ctx: tuple[User, list[str]] = Depends(require_roles("system_admin")),
+):
+    bdir = ROOT_DIR / "backups"
+    bdir.mkdir(parents=True, exist_ok=True)
+    files = sorted(bdir.glob("*.sqlite"), key=lambda p: p.stat().st_mtime, reverse=True)
+    return {
+        "items": [
+            {
+                "filename": f.name,
+                "size_bytes": f.stat().st_size,
+                "created_at": datetime.fromtimestamp(f.stat().st_mtime, tz=timezone.utc).isoformat(),
+            }
+            for f in files
+        ]
+    }
+
+
+@router.post("/backup")
+def create_db_backup(
+    ctx: tuple[User, list[str]] = Depends(require_roles("system_admin")),
+    db: Session = Depends(get_db),
+):
+    actor, _ = ctx
+    if not settings.database_url.startswith("sqlite"):
+        raise HTTPException(status_code=400, detail="Sao lưu nhanh qua API hiện hỗ trợ SQLite cục bộ (PostgreSQL dùng pg_dump).")
+    bdir = ROOT_DIR / "backups"
+    bdir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
+    dst = bdir / f"manual_{stamp}.sqlite"
+    db_path = Path(engine.url.database or (ROOT_DIR / "tlu_smartbook.db"))
+    src_conn = sqlite3.connect(str(db_path))
+    dst_conn = sqlite3.connect(str(dst))
+    try:
+        src_conn.backup(dst_conn)
+    finally:
+        dst_conn.close()
+        src_conn.close()
+    db.add(AuditLog(actor_user_id=actor.id, action="create_backup", entity_type="database", entity_id=dst.name))
+    db.commit()
+    return {"filename": dst.name, "size_bytes": dst.stat().st_size}
+
+
+class RestoreBackupBody(BaseModel):
+    filename: str
+
+
+@router.post("/restore")
+def restore_db_backup(
+    body: RestoreBackupBody,
+    ctx: tuple[User, list[str]] = Depends(require_roles("system_admin")),
+    db: Session = Depends(get_db),
+):
+    actor, _ = ctx
+    if not settings.database_url.startswith("sqlite"):
+        raise HTTPException(status_code=400, detail="Khôi phục qua API hiện hỗ trợ SQLite cục bộ.")
+    bdir = (ROOT_DIR / "backups").resolve()
+    safe_name = Path(body.filename).name
+    src = (bdir / safe_name).resolve()
+    if not safe_name.endswith(".sqlite") or not src.is_relative_to(bdir) or not src.is_file():
+        raise HTTPException(status_code=404, detail="Không tìm thấy tệp sao lưu hợp lệ.")
+    db_path = Path(engine.url.database or (ROOT_DIR / "tlu_smartbook.db"))
+    # Safety pre-restore snapshot
+    pre = bdir / f"pre_restore_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}.sqlite"
+    live_conn = sqlite3.connect(str(db_path))
+    pre_conn = sqlite3.connect(str(pre))
+    live_conn.backup(pre_conn)
+    pre_conn.close()
+    live_conn.close()
+    # Close pooled sessions cleanly before restoring
+    db.close()
+    engine.dispose()
+    src_conn = sqlite3.connect(str(src))
+    dst_conn = sqlite3.connect(str(db_path))
+    try:
+        src_conn.backup(dst_conn)
+    finally:
+        dst_conn.close()
+        src_conn.close()
+    return {"restored": safe_name, "pre_restore_snapshot": pre.name}

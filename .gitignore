@@ -16,8 +16,13 @@ test-results/
 .env
 .env.local
 *.db
+*.db-shm
+*.db-wal
 *.sqlite
 *.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+tsconfig.tsbuildinfo
 
 # Large generated media / proprietary textbook originals (strict copyright protection on public GitHub)
 source_documents/**/*.docx
@@ -42,6 +47,13 @@ storage/models/*/preview.png
 storage/models/*/thumbnail.png
 AUDIT_PACKAGE/
 TLU_SmartBook_Studio_Audit.zip
+backups/
+storage/backups/
+storage/voices/
+storage/avatar_cache/
+storage/models/*/frames_hd/
+scratch/
+test-results/
 
 # Additional local env files
 .env.*.local

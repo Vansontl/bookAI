@@ -1229,7 +1229,7 @@ def generate_bored_pile(
     _link_obj(casing_shell, col, casing_mat)
     _attach(casing_shell, casing_root)
 
-    # Top collar flange + lifting lugs on casing
+    # Top collar flange + 15cm elevated guide sleeve collar (ống dẫn hướng miệng hố khoan) + lifting lugs
     bpy.ops.mesh.primitive_torus_add(
         major_radius=r + 0.09,
         minor_radius=0.045,
@@ -1241,6 +1241,29 @@ def generate_bored_pile(
     flange.name = "Casing_Top_Flange"
     _link_obj(flange, col, casing_mat)
     _attach(flange, casing_root)
+
+    collar_sleeve = _add_cylinder(
+        "Casing_Guide_Sleeve",
+        radius=r + 0.14,
+        depth=0.18,
+        location=(center_xy[0], center_xy[1], 0.09),
+        col=col,
+        mat=make_material("Mat_GuideCollar", (0.42, 0.44, 0.46, 1.0), roughness=0.78, style="concrete"),
+        vertices=32,
+    )
+    _attach(collar_sleeve, casing_root)
+
+    # Rubber / mortar Tremie stopper plug (independent object descending inside Tremie before concrete)
+    plug_mat = make_material("Mat_TremieStopperPlug", (0.78, 0.14, 0.08, 1.0), roughness=0.45, metallic=0.1, style="painted_metal")
+    stopper_plug = _add_cylinder(
+        "Tremie_Stopper_Plug",
+        radius=0.11,
+        depth=0.28,
+        location=(center_xy[0], center_xy[1], 2.05),
+        col=col,
+        mat=plug_mat,
+        vertices=18,
+    )
 
     # Translucent bentonite slurry column inside borehole
     slurry = _add_cylinder(
@@ -1320,6 +1343,7 @@ def generate_bored_pile(
         "slurry": slurry,
         "rebar_cage": cage,
         "tremie": tremie_parent,
+        "stopper_plug": stopper_plug,
         "concrete": concrete,
     }
 
@@ -1587,9 +1611,9 @@ def build_concrete_mixer_truck(
     front_cone = _add_cone("Mixer_DrumFrontCone", 1.08, 0.62, 0.95, (dlx + 1.38, dly, dlz), col, drum_mat, 26, rotation_rad=(0.0, math.pi * 0.5, 0.0))
     _attach(front_cone, drum_root)
 
-    # Rear charge hopper & angled discharge chute reaching toward borehole Tremie hopper
+    # Rear charge hopper & angled discharge chute reaching accurately into borehole Tremie hopper rim
     _attach(_add_cone("Mixer_ChargeFunnel", 0.30, 0.56, 0.55, (lx - 2.48, ly, lz + 2.75), col, chassis_mat, 20), root)
-    chute = _add_strut_between("Mixer_Chute", (lx - 2.35, ly, lz + 2.35), (lx - 3.75, ly + 0.25, lz + 2.48), 0.16, col, drum_mat, 14)
+    chute = _add_strut_between("Mixer_Chute", (lx - 2.38, ly, lz + 2.42), (lx - 4.05, ly + 0.32, lz + 2.86), 0.16, col, drum_mat, 14)
     _attach(chute, root)
 
     if abs(yaw_deg - 180.0) > 1.0 and abs(yaw_deg) > 1.0:
@@ -1614,7 +1638,8 @@ def build_slurry_plant(
         _attach(_add_cylinder(f"Bentonite_Tank_{idx+1}", 0.92, 3.2, (lx + dx, ly, lz + 1.6), col, tank_mat, 24, bevel=0.02), root)
         _attach(_add_cylinder(f"Bentonite_Cap_{idx+1}", 0.96, 0.14, (lx + dx, ly, lz + 3.25), col, pipe_mat, 24), root)
     _attach(_add_box("Desander_Unit", (lx, ly - 1.35, lz + 0.95), (2.2, 1.1, 1.7), col, tank_mat, bevel=0.03), root)
-    _attach(_add_strut_between("Slurry_SupplyPipe", (lx + 0.8, ly - 1.5, lz + 0.45), (0.4, 0.4, lz + 0.35), 0.065, col, pipe_mat, 10), root)
+    _attach(_add_strut_between("Slurry_SupplyPipe", (lx + 0.8, ly - 1.5, lz + 0.45), (0.35, 0.45, lz + 0.38), 0.065, col, pipe_mat, 10), root)
+    _attach(_add_strut_between("Slurry_ReturnPipe", (0.45, -0.35, lz + 0.32), (lx + 0.2, ly - 1.5, lz + 0.32), 0.055, col, tank_mat, 10), root)
     return root
 
 

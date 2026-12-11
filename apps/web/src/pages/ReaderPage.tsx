@@ -15,13 +15,13 @@ import {
   Layers,
   ListTree,
   MessageSquare,
+  MoreHorizontal,
   Network,
   PanelLeftClose,
   PanelLeftOpen,
   PanelRightClose,
   PanelRightOpen,
   Search,
-  Send,
   Sparkles,
   Trash2,
 } from "lucide-react";
@@ -33,6 +33,7 @@ import { Book3DFlipReader } from "../components/Book3DFlipReader";
 import { BookAudioPlayer, type CustomSnippetRequest } from "../components/BookAudioPlayer";
 import { AuthGateCard } from "../components/AuthGateCard";
 import { Transparent3DFigureOverlay, type Figure3DTarget } from "../components/three/Transparent3DFigureOverlay";
+import { ReaderTutorPanel } from "../components/reader/ReaderTutorPanel";
 
 export const ReaderPage: React.FC = () => {
   const { bookId } = useParams<{ bookId: string }>();
@@ -46,8 +47,8 @@ export const ReaderPage: React.FC = () => {
   );
   const [bookClosed, setBookClosed] = useState(false);
 
-  const [leftOpen, setLeftOpen] = useState(true);
-  const [rightOpen, setRightOpen] = useState(true);
+  const [leftOpen, setLeftOpen] = useState(() => (typeof window !== "undefined" ? window.innerWidth >= 1024 : true));
+  const [rightOpen, setRightOpen] = useState(() => (typeof window !== "undefined" ? window.innerWidth >= 1024 : true));
   const [leftTab, setLeftTab] = useState<"toc" | "search" | "bookmarks">("toc");
   const [rightTab, setRightTab] = useState<"resources" | "ai" | "glossary" | "notes">("resources");
 
@@ -55,6 +56,9 @@ export const ReaderPage: React.FC = () => {
   const [hotspotsByPage, setHotspotsByPage] = useState<Record<number, HotspotItem[]>>({});
   const [selectedHotspot, setSelectedHotspot] = useState<HotspotItem | null>(null);
   const [figure3DOverlay, setFigure3DOverlay] = useState<Figure3DTarget | null>(null);
+  const [readerMode, setReaderMode] = useState<"3d" | "focus" | "listen" | "tutor">("3d");
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const [pendingTutorSnippet, setPendingTutorSnippet] = useState<CustomSnippetRequest | null>(null);
 
   // Audio Read-Aloud state
   const [audioOpen, setAudioOpen] = useState(false);
@@ -272,9 +276,9 @@ export const ReaderPage: React.FC = () => {
     showToast("Đã lưu ghi chú cục bộ trên trình duyệt (IndexedDB).");
   };
 
-  const sendAiMessage = async (customPrompt?: string, snippet?: string) => {
+  const sendAiMessage = async (customPrompt?: string, snippet?: string): Promise<any> => {
     const qText = (customPrompt ?? aiQuery).trim();
-    if (!book || !qText) return;
+    if (!book || !qText) return null;
     setAiLoading(true);
     setAiMessages((prev) => [...prev, { role: "user", text: qText, page: currentPage }]);
     if (!customPrompt) setAiQuery("");
@@ -294,8 +298,10 @@ export const ReaderPage: React.FC = () => {
         }),
       });
       setAiMessages((prev) => [...prev, { role: "assistant", data: resp }]);
+      return resp;
     } catch (err: any) {
       setAiMessages((prev) => [...prev, { role: "error", text: err.message }]);
+      return null;
     } finally {
       setAiLoading(false);
     }
@@ -303,8 +309,10 @@ export const ReaderPage: React.FC = () => {
 
   const handleTextSelectionAction = (action: string, text: string, pageNum: number) => {
     if (action === "speak") {
-      setCustomAudioSnippet({ id: Date.now(), text, pageNum });
-      setAudioOpen(true);
+      setReaderMode("listen");
+      setRightOpen(true);
+      setRightTab("ai");
+      setPendingTutorSnippet({ id: Date.now(), text, pageNum });
       return;
     }
     setRightOpen(true);
@@ -312,6 +320,7 @@ export const ReaderPage: React.FC = () => {
       setRightTab("notes");
       setNoteSelectedText(text);
     } else if (action === "ask_ai" || action === "explain") {
+      setReaderMode("tutor");
       setRightTab("ai");
       sendAiMessage(
         action === "explain" ? `Giải thích dễ hiểu đoạn sau ở trang ${pageNum}: "${text}"` : `Hỏi về nội dung trang ${pageNum}: "${text}"`,
@@ -409,90 +418,179 @@ export const ReaderPage: React.FC = () => {
 
   return (
     <div className="flex h-[calc(100vh-58px)] flex-col bg-slate-100">
-      {/* Sub-header Reader Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-white px-3 py-1.5 text-xs">
+      {/* Clean V3 Sub-header Reader Bar (4 Modes + Primary Tools + Overflow) */}
+      <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-[var(--tlu-border)] bg-[var(--tlu-surface)] px-3 py-1.5 text-xs">
         <div className="flex items-center gap-2 min-w-0">
-          <Link to={`/books/${book.id}`} className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-sky-700">
-            <ArrowLeft className="h-3.5 w-3.5" /> Chi tiết sách
+          <Link to={`/books/${book.id}`} className="inline-flex items-center gap-1 font-semibold text-slate-600 hover:text-[var(--tlu-primary)]">
+            <ArrowLeft className="h-3.5 w-3.5" /> <span className="hidden sm:inline">Chi tiết sách</span>
           </Link>
           <span className="text-slate-300">|</span>
           <button
             type="button"
-            onClick={() => setLeftOpen(!leftOpen)}
-            className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-1 font-medium text-slate-700 hover:bg-slate-50"
+            onClick={() => {
+              const next = !leftOpen;
+              setLeftOpen(next);
+              if (next && typeof window !== "undefined" && window.innerWidth < 1024) {
+                setRightOpen(false);
+              }
+            }}
+            title="Mở hoặc ẩn Mục lục & Tìm kiếm"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-50"
           >
             {leftOpen ? <PanelLeftClose className="h-3.5 w-3.5" /> : <PanelLeftOpen className="h-3.5 w-3.5" />}
             Mục lục
           </button>
-          <span className="hidden md:inline font-bold text-slate-800 truncate">
+          <span className="hidden xl:inline font-bold text-slate-800 truncate max-w-xs">
             {currentChapter ? `Chương ${currentChapter.chapter_number}: ${currentChapter.title}` : book.title}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          <Link
-            to={`/learning?book=${book.id}&tab=mindmap&chapter=${currentChapter?.chapter_number || 1}`}
-            className="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-indigo-50 px-2.5 py-1 font-semibold text-indigo-800 hover:bg-indigo-100"
+        {/* 4 Core Reading Modes */}
+        <div className="flex items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-[11px] font-bold">
+          {[
+            { id: "3d", label: "Sách 3D", icon: BookOpen },
+            { id: "focus", label: "Tập trung", icon: FileText },
+            { id: "listen", label: "Nghe đọc", icon: Headphones },
+            { id: "tutor", label: "Học cùng AI", icon: Bot },
+          ].map((m) => {
+            const Icon = m.icon;
+            const active = readerMode === m.id;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => {
+                  const nextMode = m.id as "3d" | "focus" | "listen" | "tutor";
+                  setReaderMode(nextMode);
+                  setBookClosed(false);
+                  if (nextMode === "focus") {
+                    setLeftOpen(false);
+                    setRightOpen(false);
+                  } else if (nextMode === "listen" || nextMode === "tutor") {
+                    if (typeof window !== "undefined" && window.innerWidth < 1024) setLeftOpen(false);
+                    setRightOpen(true);
+                    setRightTab("ai");
+                  }
+                }}
+                className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 transition ${
+                  active ? "bg-[var(--tlu-primary)] text-white shadow-sm" : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">{m.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            title="Mở bảng Ghi chú học tập"
+            onClick={() => {
+              if (typeof window !== "undefined" && window.innerWidth < 1024) setLeftOpen(false);
+              setRightOpen(true);
+              setRightTab("notes");
+            }}
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-50"
           >
-            <Network className="h-3.5 w-3.5" />
-            Sơ đồ tư duy C{currentChapter?.chapter_number || 1}
-          </Link>
-          <Link
-            to={`/learning?book=${book.id}&tab=ai_exam&chapter=${currentChapter?.chapter_number || 1}`}
-            className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 font-semibold text-emerald-800 hover:bg-emerald-100"
-          >
-            <GraduationCap className="h-3.5 w-3.5" />
-            Ôn thi AI C{currentChapter?.chapter_number || 1}
-          </Link>
+            <MessageSquare className="h-3.5 w-3.5 text-sky-700" />
+            <span className="hidden md:inline">Ghi chú</span>
+          </button>
+
           <button
             type="button"
             onClick={() => {
-              setBookClosed(false);
-              setCustomAudioSnippet(null);
-              setAudioOpen(true);
-              setAudioPlayTrigger((t) => t + 1);
+              const next = !rightOpen;
+              setRightOpen(next);
+              if (next && typeof window !== "undefined" && window.innerWidth < 1024) {
+                setLeftOpen(false);
+              }
             }}
-            className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-1 font-semibold transition ${
-              isAudioPlaying
-                ? "border-emerald-300 bg-emerald-50 text-emerald-800"
-                : "border-sky-200 bg-sky-50 text-[#0B4F8A] hover:bg-sky-100"
-            }`}
-          >
-            <Headphones className="h-3.5 w-3.5" />
-            {isAudioPlaying ? "Đang đọc Audio" : "Nghe đọc sách"}
-          </button>
-          <button
-            type="button"
-            onClick={() => setBookClosed(!bookClosed)}
-            className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-semibold text-slate-700 hover:bg-sky-50"
-          >
-            <BookOpen className="h-3.5 w-3.5 text-sky-700" />
-            {bookClosed ? "Mở bìa sách 3D" : "Đóng sách (Xem bìa)"}
-          </button>
-          <button
-            type="button"
-            onClick={addBookmark}
-            className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-1 font-medium text-slate-700 hover:bg-amber-50"
-          >
-            <Bookmark className="h-3.5 w-3.5 text-amber-600" />
-            Đánh dấu
-          </button>
-          <button
-            type="button"
-            onClick={() => setRightOpen(!rightOpen)}
-            className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-1 font-medium text-slate-700 hover:bg-slate-50"
+            title="Ẩn/Hiện bảng Học liệu & Trợ giảng"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 font-medium text-slate-700 hover:bg-slate-50"
           >
             {rightOpen ? <PanelRightClose className="h-3.5 w-3.5" /> : <PanelRightOpen className="h-3.5 w-3.5" />}
-            Học liệu & AI
+            <span className="hidden sm:inline">Học liệu</span>
           </button>
+
+          {/* Overflow Menu (...) for Secondary Tools */}
+          <div className="relative">
+            <button
+              type="button"
+              aria-label="Công cụ mở rộng"
+              onClick={() => setMoreMenuOpen(!moreMenuOpen)}
+              className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
+            >
+              <MoreHorizontal className="h-4 w-4" />
+            </button>
+            {moreMenuOpen && (
+              <div
+                onClick={() => setMoreMenuOpen(false)}
+                className="absolute right-0 mt-1.5 w-56 rounded-2xl border border-slate-200 bg-white p-1.5 shadow-xl z-50 space-y-0.5 text-xs"
+              >
+                <button
+                  type="button"
+                  onClick={addBookmark}
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  <Bookmark className="h-3.5 w-3.5 text-amber-600" /> Đánh dấu trang này
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBookClosed(!bookClosed)}
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  <BookOpen className="h-3.5 w-3.5 text-sky-700" /> {bookClosed ? "Mở bìa sách 3D" : "Đóng sách (Xem bìa)"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBookClosed(false);
+                    setCustomAudioSnippet(null);
+                    setAudioOpen(true);
+                    setAudioPlayTrigger((t) => t + 1);
+                  }}
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  <Headphones className="h-3.5 w-3.5 text-emerald-700" /> Phát Audio MP3 cổ điển
+                </button>
+                <Link
+                  to={`/learning?book=${book.id}&tab=mindmap&chapter=${currentChapter?.chapter_number || 1}`}
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 font-medium text-indigo-800 hover:bg-indigo-50"
+                >
+                  <Network className="h-3.5 w-3.5" /> Sơ đồ tư duy Chương {currentChapter?.chapter_number || 1}
+                </Link>
+                <Link
+                  to={`/learning?book=${book.id}&tab=ai_exam&chapter=${currentChapter?.chapter_number || 1}`}
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 font-medium text-emerald-800 hover:bg-emerald-50"
+                >
+                  <GraduationCap className="h-3.5 w-3.5" /> Luyện tập & Ôn thi Chương {currentChapter?.chapter_number || 1}
+                </Link>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
       {/* Main 3-Pane Workspace */}
-      <div className="flex flex-1 min-h-0 overflow-hidden">
-        {/* LEFT PANE: TOC, Search, Bookmarks */}
+      <div className="relative flex flex-1 min-h-0 overflow-hidden">
+        {(leftOpen || rightOpen) && (
+          <div
+            onClick={() => {
+              setLeftOpen(false);
+              setRightOpen(false);
+            }}
+            className="fixed inset-0 z-30 bg-slate-900/40 lg:hidden"
+          />
+        )}
+        {/* LEFT PANE: TOC, Search, Bookmarks (Sidebar on lg+, BottomSheet drawer on mobile) */}
         {leftOpen && (
-          <aside className="w-72 shrink-0 border-r border-slate-200 bg-white flex flex-col min-h-0">
+          <aside className="fixed inset-x-0 bottom-0 z-40 h-[76vh] w-full rounded-t-2xl border-t border-slate-200 bg-white shadow-2xl lg:static lg:h-auto lg:w-72 lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-r lg:shadow-none flex flex-col min-h-0">
+            <div className="flex items-center justify-between border-b border-slate-200 px-3 py-2 lg:hidden">
+              <span className="text-xs font-extrabold text-slate-900">Mục lục · Tìm kiếm · Đánh dấu</span>
+              <button type="button" onClick={() => setLeftOpen(false)} className="rounded-lg px-2 py-1 text-xs font-bold text-slate-500">Đóng</button>
+            </div>
             <div className="grid grid-cols-3 border-b border-slate-200 text-[11px] font-bold">
               {[
                 { id: "toc", label: "Mục lục", icon: ListTree },
@@ -652,6 +750,7 @@ export const ReaderPage: React.FC = () => {
               onSelectHotspot={(h) => {
                 setSelectedHotspot(h);
                 setRightOpen(true);
+                if (typeof window !== "undefined" && window.innerWidth < 1024) setLeftOpen(false);
                 setRightTab("resources");
                 if (
                   h.hotspot_type === "figure" ||
@@ -666,11 +765,12 @@ export const ReaderPage: React.FC = () => {
               onTextAction={handleTextSelectionAction}
               reduceMotion={reduceMotion}
               highlightQuery={highlightQuery}
+              externalFocusMode={readerMode === "focus"}
               onReadPageAudio={(pg) => {
-                setCustomAudioSnippet(null);
+                setReaderMode("listen");
+                setRightOpen(true);
+                setRightTab("ai");
                 jumpToPage(pg);
-                setAudioOpen(true);
-                setAudioPlayTrigger((t) => t + 1);
               }}
               isAudioReading={isAudioPlaying}
             />
@@ -697,7 +797,11 @@ export const ReaderPage: React.FC = () => {
 
         {/* RIGHT PANE: Hotspots/Resources, Context AI, Glossary, Notes */}
         {rightOpen && (
-          <aside className="w-80 xl:w-96 shrink-0 border-l border-slate-200 bg-white flex flex-col min-h-0">
+          <aside className="fixed inset-x-0 bottom-0 z-40 h-[78vh] w-full rounded-t-2xl border-t border-slate-200 bg-white shadow-2xl lg:static lg:h-auto lg:w-80 xl:w-96 lg:shrink-0 lg:rounded-none lg:border-t-0 lg:border-l lg:shadow-none flex flex-col min-h-0">
+            <div className="flex items-center justify-between border-b border-slate-200 px-3 py-2 lg:hidden">
+              <span className="text-xs font-extrabold text-slate-900">Học liệu · Trợ giảng · Thuật ngữ</span>
+              <button type="button" onClick={() => setRightOpen(false)} className="rounded-lg px-2 py-1 text-xs font-bold text-slate-500">Đóng</button>
+            </div>
             <div className="grid grid-cols-4 border-b border-slate-200 text-[11px] font-bold">
               {[
                 { id: "resources", label: "Học liệu", icon: Layers },
@@ -886,127 +990,35 @@ export const ReaderPage: React.FC = () => {
               )}
 
               {rightTab === "ai" && (
-                <div className="flex flex-col h-full space-y-3">
-                  <div className="rounded-xl bg-sky-50 border border-sky-200 p-2.5 space-y-2">
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-bold text-sky-900">Chế độ AI: {branding.ai_mode}</span>
-                      <span className="text-slate-500">Trang PDF {currentPage}</span>
-                    </div>
-                    <select
-                      value={learningMode}
-                      onChange={(e) => setLearningMode(e.target.value)}
-                      className="w-full rounded-lg border border-sky-200 bg-white px-2 py-1 text-xs font-medium"
-                    >
-                      <option value="quick">Chế độ: Học nhanh</option>
-                      <option value="deep">Chế độ: Học chuyên sâu</option>
-                      <option value="visual">Chế độ: Học trực quan</option>
-                      <option value="case_study">Chế độ: Học qua tình huống</option>
-                      <option value="exam_prep">Chế độ: Ôn tập trước kỳ thi</option>
-                    </select>
-                  </div>
-
-                  <div className="flex-1 space-y-2.5 overflow-y-auto min-h-[240px]">
-                    {aiMessages.length === 0 && (
-                      <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-600 space-y-2">
-                        <p>
-                          Hỏi về đoạn văn, nguyên lý hoặc thuật ngữ đang đọc ở trang {currentPage}. Hệ thống ưu tiên trích nguồn trang thực tế từ giáo trình và không giải bài tập hộ sinh viên.
-                        </p>
-                        <div className="flex flex-wrap gap-1.5">
-                          {[
-                            "Nguyên lý làm việc phần đang đọc?",
-                            "Gợi ý mô hình 3D liên quan",
-                            "So sánh phương pháp xử lý",
-                          ].map((q) => (
-                            <button
-                              key={q}
-                              type="button"
-                              onClick={() => sendAiMessage(q)}
-                              className="rounded-full bg-white border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-sky-800 hover:bg-sky-50"
-                            >
-                              {q}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {aiMessages.map((msg, idx) => (
-                      <div key={idx} className={`rounded-xl p-2.5 ${msg.role === "user" ? "bg-[#0B4F8A] text-white ml-6" : "bg-slate-100 text-slate-800 mr-2"}`}>
-                        {msg.role === "user" && <div>{msg.text}</div>}
-                        {msg.role === "error" && <div className="text-rose-700">{msg.text}</div>}
-                        {msg.role === "assistant" && msg.data && (
-                          <div className="space-y-2">
-                            <div className="whitespace-pre-line leading-relaxed">{msg.data.answer}</div>
-                            {msg.data.citations?.length > 0 && (
-                              <div className="flex flex-wrap gap-1 pt-1">
-                                {msg.data.citations.map((c: any, ci: number) => (
-                                  <button
-                                    key={ci}
-                                    type="button"
-                                    onClick={() => jumpToPage(c.pdf_page_index)}
-                                    className="rounded bg-white px-2 py-0.5 text-[10px] font-bold text-sky-800 border border-sky-200 hover:bg-sky-100"
-                                  >
-                                    Mở Trang PDF {c.pdf_page_index}
-                                  </button>
-                                ))}
-                              </div>
-                            )}
-                            {msg.data.related_simulations?.length > 0 && (
-                              <div className="flex flex-wrap gap-1 pt-1">
-                                {msg.data.related_simulations.map((s: any) => (
-                                  <Link
-                                    key={s.slug}
-                                    to={`/lab?sim=${s.slug}`}
-                                    className="rounded bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-800 border border-indigo-200 hover:bg-indigo-100"
-                                  >
-                                    3D: {s.title}
-                                  </Link>
-                                ))}
-                              </div>
-                            )}
-                            {msg.data.suggestions?.length > 0 && (
-                              <div className="flex flex-wrap gap-1 pt-1.5 border-t border-slate-200/80">
-                                {msg.data.suggestions.map((sg: string, si: number) => (
-                                  <button
-                                    key={si}
-                                    type="button"
-                                    onClick={() => sendAiMessage(sg)}
-                                    className="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-700 border border-slate-200 hover:bg-sky-50"
-                                  >
-                                    {sg}
-                                  </button>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      sendAiMessage();
-                    }}
-                    className="flex gap-1.5 pt-2 border-t border-slate-200"
-                  >
-                    <input
-                      type="text"
-                      value={aiQuery}
-                      onChange={(e) => setAiQuery(e.target.value)}
-                      placeholder="Hỏi trợ lý về trang đang đọc..."
-                      className="flex-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs focus:border-sky-500 focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      disabled={aiLoading}
-                      className="rounded-lg bg-[#0B4F8A] px-3 py-1.5 text-white hover:bg-sky-800 disabled:opacity-50"
-                    >
-                      <Send className="h-3.5 w-3.5" />
-                    </button>
-                  </form>
-                </div>
+                <ReaderTutorPanel
+                  mode={readerMode === "listen" ? "listen" : "tutor"}
+                  bookId={book.id}
+                  bookVersionId={book.version.id}
+                  currentPage={currentPage}
+                  printedPageNumber={pageBundle?.page?.printed_page_number}
+                  chapterNumber={currentChapter?.chapter_number}
+                  totalPages={book.version.total_pdf_pages}
+                  pageTextSnippet={pageBundle?.page?.text_content}
+                  aiModeLabel={branding.ai_mode}
+                  aiMessages={aiMessages}
+                  aiLoading={aiLoading}
+                  onSendQuery={sendAiMessage}
+                  onJumpToPage={jumpToPage}
+                  pendingSnippetToRead={pendingTutorSnippet}
+                  onClearPendingSnippet={() => setPendingTutorSnippet(null)}
+                  onTriggerPage3D={
+                    pageBundle?.figures?.some(
+                      (f: any) => f.media_3d?.glb_url || f.media_3d?.asset_glb_url || f.media_3d?.scene_glb_url
+                    )
+                      ? () => {
+                          const fig3d = pageBundle.figures.find(
+                            (f: any) => f.media_3d?.glb_url || f.media_3d?.asset_glb_url || f.media_3d?.scene_glb_url
+                          );
+                          if (fig3d) open3DOverlayFromFigure(fig3d);
+                        }
+                      : undefined
+                  }
+                />
               )}
 
               {rightTab === "glossary" && (

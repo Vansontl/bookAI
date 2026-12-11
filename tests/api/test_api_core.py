@@ -444,11 +444,19 @@ def test_teaching_exports_and_qr():
     assert qr.status_code == 200
     assert "<svg" in qr.text
 
-    lessons = client.get("/api/v1/teaching/lessons").json()["items"]
+    # Unauthenticated access to lessons & export must be blocked (401)
+    assert client.get("/api/v1/teaching/lessons").status_code == 401
+
+    admin_tok = login_admin()
+    headers = {"Authorization": f"Bearer {admin_tok}"}
+    lessons = client.get("/api/v1/teaching/lessons", headers=headers).json()["items"]
     assert len(lessons) >= 1
-    pptx = client.get(f"/api/v1/teaching/lessons/{lessons[0]['id']}/export", params={"format": "pptx"})
+    pptx = client.get(f"/api/v1/teaching/lessons/{lessons[0]['id']}/export", headers=headers, params={"format": "pptx"})
     assert pptx.status_code == 200
     assert len(pptx.content) > 5000
+    pdf = client.get(f"/api/v1/teaching/lessons/{lessons[0]['id']}/export", headers=headers, params={"format": "pdf"})
+    assert pdf.status_code == 200
+    assert pdf.content[:4] == b"%PDF"
 
 
 def test_true_figure_3d_mappings_and_youtube_refs():

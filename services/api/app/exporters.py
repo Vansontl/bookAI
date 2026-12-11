@@ -13,7 +13,32 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from reportlab.lib.pagesizes import A4
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
+
+
+def _register_unicode_pdf_fonts() -> tuple[str, str]:
+    """Register Unicode TrueType font (Vietnamese diacritics safe) for ReportLab PDF export."""
+    registered = set(pdfmetrics.getRegisteredFontNames())
+    if "TLU-Sans" in registered and "TLU-Sans-Bold" in registered:
+        return "TLU-Sans", "TLU-Sans-Bold"
+    candidates = [
+        (Path(r"C:\Windows\Fonts\arial.ttf"), Path(r"C:\Windows\Fonts\arialbd.ttf")),
+        (Path(r"C:\Windows\Fonts\tahoma.ttf"), Path(r"C:\Windows\Fonts\tahomabd.ttf")),
+        (Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"), Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")),
+    ]
+    for reg_path, bold_path in candidates:
+        if reg_path.is_file():
+            try:
+                pdfmetrics.registerFont(TTFont("TLU-Sans", str(reg_path)))
+                if bold_path.is_file():
+                    pdfmetrics.registerFont(TTFont("TLU-Sans-Bold", str(bold_path)))
+                    return "TLU-Sans", "TLU-Sans-Bold"
+                return "TLU-Sans", "TLU-Sans"
+            except Exception:
+                continue
+    return "Helvetica", "Helvetica-Bold"
 
 
 def generate_qr_svg(url: str) -> str:
@@ -99,23 +124,24 @@ def export_lesson_to_docx(lesson_title: str, book_title: str, items: list[dict[s
 
 def export_lesson_to_pdf(lesson_title: str, book_title: str, items: list[dict[str, Any]], out_path: Path) -> Path:
     out_path.parent.mkdir(parents=True, exist_ok=True)
+    font_reg, font_bold = _register_unicode_pdf_fonts()
     c = canvas.Canvas(str(out_path), pagesize=A4)
     y = 790
-    c.setFont("Helvetica-Bold", 14)
+    c.setFont(font_bold, 14)
     c.drawString(50, y, lesson_title[:80])
     y -= 24
-    c.setFont("Helvetica", 10)
-    c.drawString(50, y, f"Book: {book_title[:90]}")
+    c.setFont(font_reg, 10)
+    c.drawString(50, y, f"Giáo trình: {book_title[:90]}")
     y -= 30
     for idx, item in enumerate(items, 1):
         if y < 90:
             c.showPage()
             y = 790
-        c.setFont("Helvetica-Bold", 11)
+        c.setFont(font_bold, 11)
         c.drawString(50, y, f"{idx}. {str(item.get('title', ''))[:85]}")
         y -= 16
-        c.setFont("Helvetica", 9)
-        c.drawString(65, y, f"Type: {item.get('item_type')} | Ref: {str(item.get('source_ref', ''))[:70]}")
+        c.setFont(font_reg, 9)
+        c.drawString(65, y, f"Loại: {item.get('item_type')} | Nguồn: {str(item.get('source_ref', ''))[:70]}")
         y -= 14
         desc = str(item.get("summary") or item.get("description") or "")[:100]
         c.drawString(65, y, desc)
