@@ -13,6 +13,7 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from services.api.app.config import settings
+from services.api.app.audio_tickets import issue_audio_ticket
 from services.api.app.models import AvatarRenderJob, AvatarRenderOutput
 from .avatar_cache import (
     CACHE_ENGINE_VERSION,
@@ -150,6 +151,11 @@ def generate_avatar_speech_response(
         printed_page=printed_page,
         prefer_edge=prefer_edge,
     )
+    raw_audio_url = tts["audio_url"]
+    if owner_user_id:
+        filename = Path(tts["wav_path"]).name
+        ticket = issue_audio_ticket(settings.jwt_secret_key, filename, owner_user_id, book_id)
+        tts["audio_url"] = f"/api/v1/avatar/tts/{filename}?ticket={ticket}"
     content_hash = hashlib.sha256(tts["spoken_text"].encode("utf-8")).hexdigest()[:24]
     req_mode = (mode or "auto").lower()
 
@@ -262,7 +268,7 @@ def generate_avatar_speech_response(
                 is_personal=is_personal,
                 owner_user_id=owner_user_id,
                 media_path=out_mp4,
-                audio_url=tts["audio_url"],
+                audio_url=raw_audio_url,
                 subtitle_vtt_path=out_vtt,
                 alignment_json={"chunks": tts["chunks"]},
                 duration_sec=sync_stats.get("video_duration_sec") or tts["duration_sec"],
@@ -311,6 +317,8 @@ def generate_streaming_segments(
     db: Session,
     *,
     session: StreamSession,
+    book_id: str | None = None,
+    access_scope: str = "authenticated",
     original_text: str,
     avatar_id: str = DEFAULT_AVATAR_CODE,
     use_musetalk_chunks: bool = True,
@@ -327,6 +335,8 @@ def generate_streaming_segments(
             mode="prerender" if (use_musetalk_chunks and seq_idx == 0) else "viseme_bank",
             avatar_id=avatar_id,
             content_id=f"stream:{session.session_id}:{seq_idx}",
+            book_id=book_id,
+            access_scope=access_scope,
             is_personal=True,
             owner_user_id=session.user_id,
             rate=rate,

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { BookOpen, Box, CheckCircle2, Clock, Film, HelpCircle, Layers, Pause, Play, SkipForward } from "lucide-react";
 import { apiFetch, withMediaToken } from "../../lib/api";
@@ -33,6 +33,7 @@ export const SmartClassroomPlayer: React.FC<SmartClassroomPlayerProps> = ({
   const [stageMediaMode, setStageMediaMode] = useState<"3d" | "video">("3d");
   const [authBlocked, setAuthBlocked] = useState<boolean>(false);
   const [loadingLessons, setLoadingLessons] = useState<boolean>(true);
+  const lessonRun = useRef(0);
 
   useEffect(() => {
     setLoadingLessons(true);
@@ -58,9 +59,13 @@ export const SmartClassroomPlayer: React.FC<SmartClassroomPlayerProps> = ({
 
   useEffect(() => {
     if (!activeLessonId) return;
-    tutor.controller.stop("idle");
+    const run = ++lessonRun.current;
+    void tutor.interrupt();
+    setActiveLesson(null);
+    setIsPlayingLesson(false);
     apiFetch(`/classroom/lessons/${activeLessonId}`)
       .then((res) => {
+        if (run !== lessonRun.current) return;
         setActiveLesson(res);
         setSegIdx(0);
         setIsPlayingLesson(false);
@@ -71,13 +76,13 @@ export const SmartClassroomPlayer: React.FC<SmartClassroomPlayerProps> = ({
 
   const segments: any[] = activeLesson?.segments || [];
   const curSeg = segments[segIdx];
-  const matchedSim =
-    sims.find((s) => s.slug === curSeg?.simulation_slug) ||
-    sims.find((s) => s.chapter_number === activeLesson?.chapter_number) ||
-    sims[0];
+  const matchedSim = curSeg?.simulation_slug
+    ? sims.find((s) => s.slug === curSeg.simulation_slug && s.book_id === activeLesson?.book_id)
+    : undefined;
 
   const playSegment = async (idx: number) => {
     if (!activeLesson || !segments[idx]) return;
+    const run = ++lessonRun.current;
     const seg = segments[idx];
     setSegIdx(idx);
     setAwaitingQuestionAnswer(false);
@@ -89,21 +94,25 @@ export const SmartClassroomPlayer: React.FC<SmartClassroomPlayerProps> = ({
         body: JSON.stringify({
           current_segment_index: idx,
           current_time_sec: seg.start_sec || 0,
-          status: idx >= segments.length - 1 ? "completed" : "in_progress",
+          status: "in_progress",
         }),
       }).catch(() => undefined);
     }
 
     try {
-      await tutor.speakText(seg.narration_text, {
+      const played = await tutor.speakText(seg.narration_text, {
         mode: seg.avatar_video_url ? "prerender" : "viseme",
         bookId: activeLesson.book_id,
         speakingState: (seg.avatar_state as any) || "explaining",
       });
+      if (run !== lessonRun.current) return;
+      if (!played) { setIsPlayingLesson(false); return; }
     } catch {
-      // ignore if interrupted
+      if (run === lessonRun.current) setIsPlayingLesson(false);
+      return;
     }
 
+    if (run !== lessonRun.current) return;
     if (seg.pause_for_question && seg.question_prompt) {
       setIsPlayingLesson(false);
       setAwaitingQuestionAnswer(true);
@@ -111,10 +120,16 @@ export const SmartClassroomPlayer: React.FC<SmartClassroomPlayerProps> = ({
       return;
     }
 
+    if (user && idx === segments.length - 1) {
+      apiFetch(`/classroom/sessions/${activeLesson.id}/progress`, {
+        method: "POST", body: JSON.stringify({ current_segment_index: idx, current_time_sec: seg.end_sec || seg.start_sec || 0, status: "completed" }),
+      }).catch(() => undefined);
+    }
     setIsPlayingLesson(false);
   };
 
   const pauseLesson = async () => {
+    lessonRun.current += 1;
     setIsPlayingLesson(false);
     await tutor.interrupt();
   };

@@ -1,7 +1,7 @@
 import React, { Component, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, useGLTF } from "@react-three/drei";
+import { Html, OrbitControls, useGLTF } from "@react-three/drei";
 import {
   Camera,
   Eye,
@@ -212,7 +212,7 @@ const GLBModelNode: React.FC<GLBModelProps> = ({
 
 const GeotechSceneRouter: React.FC<GeotechSceneProps> = (props) => {
   const SceneComp = resolveSimulationSceneComponent(props.slug);
-  return <SceneComp {...props} />;
+  return SceneComp ? <SceneComp {...props} /> : <Html center><div className="w-64 rounded-lg bg-white p-3 text-center text-sm text-slate-800 shadow">Chưa có mô hình tương tác cho học liệu này. Vui lòng chọn video hoặc mô hình Blender nếu có.</div></Html>;
 };
 
 const Engineering2DCrossSection: React.FC<{ simulation: SimulationItem; stageIdx: number; beforeMode: boolean }> = ({
@@ -223,6 +223,7 @@ const Engineering2DCrossSection: React.FC<{ simulation: SimulationItem; stageIdx
   const s = simulation.slug;
   const ch = simulation.chapter_number || 1;
   const curStep = simulation.steps?.[stageIdx - 1];
+  if (!resolveSimulationSceneComponent(s)) return <div className="flex h-full flex-col items-center justify-center gap-2 bg-slate-50 p-6 text-center text-slate-700"><strong>{simulation.title}</strong><p>{curStep?.title}</p><p className="text-sm">Chưa có sơ đồ 2D được xác định cho học liệu này. Hãy chọn video hoặc GLB nếu có.</p></div>;
 
   return (
     <div className="h-full w-full flex flex-col items-center justify-center p-3 bg-slate-50 text-slate-800">
@@ -376,7 +377,7 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
   const [webglOk] = useState(() => hasWebGLSupport());
   const [mode2D, setMode2D] = useState(!webglOk);
   const [highQuality, setHighQuality] = useState(true);
-  const [useGlbMode, setUseGlbMode] = useState(false);
+  const [useGlbMode, setUseGlbMode] = useState(() => !resolveSimulationSceneComponent(simulation.slug) && Boolean(simulation.glb_url));
   const [glbClips, setGlbClips] = useState<string[]>([]);
   const [activeClipName, setActiveClipName] = useState("");
 
@@ -413,7 +414,9 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
     setStageIdx(1);
     setIsPlaying(true);
     setBeforeMode(false);
-    setUseGlbMode(false);
+    setUseGlbMode(!resolveSimulationSceneComponent(simulation.slug) && Boolean(simulation.glb_url));
+    setGlbClips([]);
+    setActiveClipName("");
     setSelectedPart(null);
     setPreset("overview");
     setClipX(8);
@@ -426,13 +429,13 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
       setStageIdx(externalStageIdx);
       setIsPlaying(false);
     }
-  }, [externalStageIdx]);
+  }, [externalStageIdx, simulation.slug]);
 
   useEffect(() => {
     if (externalCameraPreset) {
       setPreset(externalCameraPreset);
     }
-  }, [externalCameraPreset]);
+  }, [externalCameraPreset, simulation.slug]);
 
   const controlsRef = useRef<any>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -558,7 +561,7 @@ export const Web3DViewer: React.FC<Web3DViewerProps> = ({
             <CameraRig preset={preset} slug={simulation.slug} controlsRef={controlsRef} />
 
             {useGlbMode && simulation.glb_url ? (
-              <GlbErrorBoundary
+              <GlbErrorBoundary key={simulation.slug + ":" + simulation.glb_url}
                 fallback={
                   <GeotechSceneRouter
                     slug={simulation.slug}

@@ -350,7 +350,12 @@ def render_single_lesson_segment(
         raise HTTPException(status_code=404, detail="Không tìm thấy bài giảng.")
     bk = db.query(Book).filter(Book.id == lsn.book_id).first()
     user = require_book_editor(db, ctx, bk)
-    seg = db.query(LessonSegment).filter(LessonSegment.id == body.segment_id).first()
+    seg = (
+        db.query(LessonSegment)
+        .join(LessonVersion, LessonVersion.id == LessonSegment.lesson_version_id)
+        .filter(LessonSegment.id == body.segment_id, LessonVersion.lesson_id == lsn.id)
+        .first()
+    )
     if not seg:
         raise HTTPException(status_code=404, detail="Không tìm thấy phân đoạn bài giảng.")
 
@@ -361,6 +366,7 @@ def render_single_lesson_segment(
         book_id=lsn.book_id,
         book_version_id=lsn.book_version_id,
         content_id=f"lesson_seg:{seg.id}",
+        access_scope=bk.access_scope,
         is_personal=False,
         owner_user_id=user.id,
     )

@@ -106,13 +106,7 @@ export const SIMULATION_SCENE_REGISTRY: Record<string, SimulationSceneComponent>
   "ch6-bim4d-iot-digital-twin": Ch6Bim4DIotDigitalTwinScene,
 };
 
-export function resolveSimulationSceneComponent(slug: string): SimulationSceneComponent {
-  if (SIMULATION_SCENE_REGISTRY[slug]) {
-    return SIMULATION_SCENE_REGISTRY[slug];
-  }
-  if (slug.includes("ch1")) return Ch1ThreePhaseAndFoundationsScene;
-  if (slug.includes("ch3")) return Ch3GroutCurtainSleevePipeScene;
-  if (slug.includes("ch5")) return Ch5DeepExcavationUrbanScene;
-  if (slug.includes("ch6")) return Ch6Bim4DIotDigitalTwinScene;
-  return Ch4BoredPileScene;
+export function resolveSimulationSceneComponent(slug: string): SimulationSceneComponent | undefined {
+  return Object.prototype.hasOwnProperty.call(SIMULATION_SCENE_REGISTRY, slug)
+    ? SIMULATION_SCENE_REGISTRY[slug] : undefined;
 }

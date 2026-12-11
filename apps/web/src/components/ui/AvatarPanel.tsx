@@ -36,7 +36,7 @@ export interface AvatarPanelProps {
   videoBRef?: React.RefObject<HTMLVideoElement>;
   canvasRef?: React.RefObject<HTMLCanvasElement>;
   prerenderedVideoUrl?: string | null;
-  onPrerenderEnded?: () => void;
+  onPrerenderEnded?: (ok?: boolean) => void;
   onPrerenderTimeUpdate?: (sec: number) => void;
   children?: React.ReactNode;
 }
@@ -187,7 +187,8 @@ export const AvatarPanel: React.FC<AvatarPanelProps> = ({
               autoPlay
               controls
               playsInline
-              onEnded={() => onPrerenderEnded?.()}
+              onEnded={() => onPrerenderEnded?.(true)}
+              onError={() => onPrerenderEnded?.(false)}
               onTimeUpdate={(e) => onPrerenderTimeUpdate?.(e.currentTarget.currentTime)}
               className="h-full w-full object-cover object-[center_20%]"
             />
